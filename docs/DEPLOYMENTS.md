@@ -4,15 +4,15 @@ This file records externally observed deployment state. Update it after every
 release or distribution change. It is a ledger, not a substitute for querying
 the live services before a new release.
 
-**Last verified:** 2026-11-28, after v0.98.0
+**Last verified:** 2026-12-01, after v0.99.0
 
 ## Current public state
 
 | Surface | Deployed state | Verification |
 |---|---|---|
-| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.98.0` at `5bdee1c` | [Repository](https://github.com/CynaCons/PowerScroll) |
-| Application release | `v0.98.0`, published 2026-11-28, non-draft, latest; app reports `0.98.0` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.98.0) |
-| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `5bdee1c` (run 46113191335 succeeded 2026-11-28); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
+| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.99.0` at `d30f700` | [Repository](https://github.com/CynaCons/PowerScroll) |
+| Application release | `v0.99.0`, published 2026-12-01, non-draft, latest; app reports `0.99.0` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.99.0) |
+| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `d30f700` (run 46693666886 succeeded 2026-12-01); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
 | npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 and 0.71.0 (0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
 | Official MCP Registry | `io.github.CynaCons/powerscroll@0.67.1`, active (re-checked 2026-10-28). 0.71.0 waits for npm (Registry validation queries npm) | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
 
@@ -24,14 +24,26 @@ them, and the release carries the 0.70.0 tarball as an asset.
 
 ## GitHub release assets
 
-The `v0.98.0` release contains (digests reported by the GitHub API; the HTML
+The `v0.99.0` release contains (digests reported by the GitHub API; the HTML
 digest equals the committed and locally tested `dist-template/index.html`):
 
 | Asset | Size | SHA-256 | Meaning |
 |---|---:|---|---|
-| `PowerScroll.html` | 3,123,655 bytes | `6c48b2573dc0c230908d118c8cd8f18352e68886585f7f3d53d60ee3753f5398` | Primary self-contained notebook application |
-| `PowerNote.html` | 3,123,655 bytes | `6c48b2573dc0c230908d118c8cd8f18352e68886585f7f3d53d60ee3753f5398` | Byte-identical compatibility alias for legacy updates |
+| `PowerScroll.html` | 3,136,385 bytes | `8fb8ffea5c4065a1b41a57d6e443f29977cd47f0d6aaff2f26adba66d6a668eb` | Primary self-contained notebook application |
+| `PowerNote.html` | 3,136,385 bytes | `8fb8ffea5c4065a1b41a57d6e443f29977cd47f0d6aaff2f26adba66d6a668eb` | Byte-identical compatibility alias for legacy updates |
 | `powerscroll-mcp.tgz` | 34,530 bytes | `af4d3c3d175c7cabeeff83aaf179b23eabab2a0eb2f092dcbe1f5d02c5651a2e` | MCP package snapshot, version `0.72.0` (committed `9b030a7`); not on npm yet (npm serves `0.67.1`) |
+
+## Verified for v0.99.0
+
+- Owner pick 2026-12-01 (prototype C, "Now cards"): Lanes view beside Cards
+  and Tree, one lane per agent with its own colour, the held card on the right,
+  finished cards as fading chips on the left (REQ-BOARD-074, T257). App-only;
+  MCP `server.js` unchanged.
+- Merged as PR #29 (`d30f700`); `Build & Release` dispatched with tag `v0.99.0`
+  (run 46693680305), Pages 46693666886 and CI 46693666724 succeeded. Release
+  non-draft and latest; both HTML assets 3,136,385 bytes, sha256
+  `8fb8ffea...a668eb`, equal to the committed `dist-template/index.html`. MCP
+  tarball `af4d3c3d...5651a2e` unchanged.
 
 ## Verified for v0.98.0
 
