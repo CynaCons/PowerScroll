@@ -35,6 +35,8 @@ import { agentChips, AgentsStrip } from './AgentsStrip';
 import { BoardColumn, type CardLanding } from './BoardColumn';
 import { BoardCardFace } from './BoardCardFace';
 import { BoardTree } from './BoardTree';
+import { AgentLanes } from './AgentLanes';
+import { agentLanes } from '../../board/agentLanes';
 import type { TreeAgent } from '../../board/treeLayout';
 import { CardOverlay } from './CardOverlay';
 import { useSearchStore } from '../../stores/useSearchStore';
@@ -94,12 +96,13 @@ function writeVisit(pageId: string, at: number) {
   }
 }
 
-type BoardViewMode = 'cards' | 'tree';
+type BoardViewMode = 'cards' | 'tree' | 'lanes';
 
 // A device preference, so it lives in localStorage and not in the notebook.
 function readViewMode(): BoardViewMode {
   try {
-    return localStorage.getItem(VIEW_KEY) === 'tree' ? 'tree' : 'cards';
+    const saved = localStorage.getItem(VIEW_KEY);
+    return saved === 'tree' || saved === 'lanes' ? saved : 'cards';
   } catch {
     return 'cards';
   }
@@ -571,7 +574,7 @@ export function BoardView() {
           </div>
           <div className="board-view__controls">
             <div className="board-view-switch" role="group" aria-label="Board view" data-testid="board-view-switch">
-              {(['cards', 'tree'] as const).map((mode) => (
+              {(['cards', 'tree', 'lanes'] as const).map((mode) => (
                 <button
                   key={mode}
                   type="button"
@@ -583,7 +586,7 @@ export function BoardView() {
                     writeViewMode(mode);
                   }}
                 >
-                  {mode === 'cards' ? 'Cards' : 'Tree'}
+                  {mode === 'cards' ? 'Cards' : mode === 'tree' ? 'Tree' : 'Lanes'}
                 </button>
               ))}
             </div>
@@ -736,7 +739,22 @@ export function BoardView() {
             activityCollapsed ? ' board-view__content--activity-collapsed' : ''
           }`}
         >
-          {viewMode === 'tree' ? (
+          {viewMode === 'lanes' ? (
+            <AgentLanes
+              lanes={agentLanes({
+                cards: board.cards,
+                events: board.events,
+                actors,
+                connected: connected.filter((agent) => agent.label !== 'you').map((agent) => agent.label),
+                left,
+                now,
+                agentsGone,
+              })}
+              now={now}
+              boardTitle={page.title}
+              onOpenCard={(card) => setOpened(card)}
+            />
+          ) : viewMode === 'tree' ? (
             <BoardTree
               cards={treeCards}
               recentKey={recentKey}

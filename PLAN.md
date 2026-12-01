@@ -1910,6 +1910,17 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Tree: unchanged cards fade, branches stay put [agent: claude]
 - [x] REQ-BOARD-073, T256, checks, release v0.98.0 [agent: claude]
 
+## v0.99 — What each agent is doing
+
+### v0.99.0 — Lanes: one lane per agent, what it holds now
+**Goal:** Owner request 2026-12-01: a swim-lane view of the agent team, one lane per agent, showing what each agent is working on now and what it finished. Five animated prototypes were shown; the owner picked C, "Now cards": the held card spelled out on the right of the lane (context, title, the checklist item in progress, progress, elapsed time, or the question when it waits on the owner), with finished cards trailing to the left as chips that fade with age.
+- [x] Owner request 2026-12-01: "every registered agent gets a swim lane ... a quick overview where I can see what each agent is working on right now"; picked prototype C
+- [x] Lanes beside Cards and Tree in the board view switch, kept per browser [agent: claude]
+- [x] One lane per agent that acted on the board, plus connected agents; own colour per lane (the avatar hash collides) [agent: claude]
+- [x] Now card: working, needs you (question in place), quiet after 10 min, between cards [agent: claude]
+- [x] Tape of finished cards from the event log, newest next to the now card, fading with age [agent: claude]
+- [x] REQ-BOARD-074, T257, checks, release v0.99.0 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
@@ -1932,6 +1943,7 @@ See `docs/VISION.md` for deferred post-MVP items (cloud sync, collaboration, pai
 - Stencil-pack extension: vendor common drawio stencil XMLs (aws4, azure, cisco) so mxStencilRegistry can resolve library icons offline (v0.64 renders them as styled box + label, dynamicLoading=false). Also: math typesetting in drawio labels is disabled offline (DRAW_MATH_URL no-op) — could ship MathJax as an extension later.
 - Recent notebooks: show the linked file name on each browser copy - autosave calls saveRecovery(workspace) without the handle name, so RecoveryEntry.fileName stays empty (REQ-FILE-033). Found in the v0.81.0 showcase, left out to keep the release equal to the tested build
 - Top bar: while a stored link needs permission (hosted app), the path still reads 'Not linked to a file' next to 'Reconnect to <file>' - show the linked file name instead
+- React warns "Maximum update depth exceeded" in the dev console when a script creates ~18 cards and claims, ticks and moves them in a burst on a board (Cards or Tree view; reproduced on main at v0.98.0, found while capturing the v0.99.0 showcase). Find the effect that loops
 - Dependabot reports 40 alerts on main after the v0.81.0 push (1 critical, 18 high, 20 moderate, 1 low) - triage which ship in the single-file build vs dev-only, and merge the open bump PRs (2026-10-14)
 - Reload shows an empty page while the top bar says saved
 - Ctrl+V of outside text on the canvas creates a text block

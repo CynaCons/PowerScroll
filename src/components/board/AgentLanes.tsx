@@ -1,0 +1,141 @@
+import type { CSSProperties } from 'react';
+import type { BoardCard } from '../../types/data';
+import { laneDuration, type AgentLane } from '../../board/agentLanes';
+import { displayName } from './boardUi';
+
+/** Finished cards fade with age down to this, reached after six hours. */
+const TAPE_FLOOR = 0.4;
+const TAPE_FADE_MS = 6 * 60 * 60_000;
+
+interface AgentLanesProps {
+  lanes: AgentLane[];
+  now: number;
+  boardTitle: string;
+  onOpenCard: (card: BoardCard) => void;
+}
+
+function ago(ms: number): string {
+  const text = laneDuration(ms);
+  return text === 'just now' ? text : `${text} ago`;
+}
+
+const STATUS_TEXT: Record<AgentLane['status'], string> = {
+  working: 'working',
+  needs: 'needs you',
+  quiet: 'quiet',
+  idle: 'no card',
+};
+
+function statusLine(lane: AgentLane, now: number): string {
+  if (lane.status === 'working') return `working · #${lane.card?.number}`;
+  if (lane.status === 'needs') return `needs you · ${laneDuration(now - lane.since)}`;
+  if (lane.status === 'quiet') return `quiet ${laneDuration(now - lane.since)}`;
+  if (!lane.lastAt) return 'connected';
+  return now - lane.lastAt <= 10 * 60_000 ? 'between cards' : `quiet ${laneDuration(now - lane.lastAt)}`;
+}
+
+/** REQ-BOARD-074: one lane per agent, the card it holds now on the right, finished cards to the left. */
+export function AgentLanes({ lanes, now, boardTitle, onOpenCard }: AgentLanesProps) {
+  if (!lanes.length) {
+    return (
+      <div className="agent-lanes agent-lanes--empty" data-testid="agent-lanes">
+        <p>No agent has worked on this board yet. Each agent gets a lane here once it creates, claims or moves a card.</p>
+      </div>
+    );
+  }
+  return (
+    <div className="agent-lanes" data-testid="agent-lanes" role="list" aria-label="Agent lanes">
+      {lanes.map((lane) => (
+        <div
+          key={lane.name}
+          className={`agent-lane agent-lane--${lane.status}`}
+          role="listitem"
+          data-testid={`agent-lane-${lane.name}`}
+          data-status={lane.status}
+          style={{ '--lane-color': lane.color } as CSSProperties}
+        >
+          <div className="agent-lane__head">
+            <span className="agent-lane__avatar" aria-hidden="true">{displayName(lane.name).slice(0, 1).toUpperCase()}</span>
+            <span className="agent-lane__name">{lane.name}</span>
+            <span className="agent-lane__status" data-testid={`agent-lane-status-${lane.name}`}>
+              {lane.status === 'working' && <i className="agent-lane__pulse" aria-hidden="true" />}
+              {statusLine(lane, now)}
+            </span>
+          </div>
+
+          <ol className="agent-lane__tape" data-testid={`agent-lane-tape-${lane.name}`} aria-label={`Cards ${lane.name} finished`}>
+            {lane.finished.map(({ card, at }) => (
+              <li key={card.id} style={{ opacity: Math.max(TAPE_FLOOR, 1 - (now - at) / TAPE_FADE_MS) }}>
+                <button type="button" className="agent-lane__chip" data-testid={`agent-lane-chip-${card.number}`} onClick={() => onOpenCard(card)}>
+                  <span className="agent-lane__check" aria-hidden="true">✓</span>
+                  <span className="agent-lane__chip-title">#{card.number} {card.title}</span>
+                </button>
+                <span className="agent-lane__ago">{ago(now - at)}</span>
+              </li>
+            ))}
+          </ol>
+
+          <NowCard lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function NowCard({ lane, now, boardTitle, onOpenCard }: { lane: AgentLane; now: number; boardTitle: string; onOpenCard: (card: BoardCard) => void }) {
+  const { card } = lane;
+  if (!card) {
+    const last = lane.finished[0];
+    return (
+      <div className="agent-lane__now agent-lane__now--idle" data-testid={`agent-lane-now-${lane.name}`}>
+        <strong>{lane.lastAt ? statusLine(lane, now).replace(/^quiet/, 'Quiet for').replace(/^between/, 'Between') : 'Connected, no card yet'}</strong>
+        {last && <span>Last: #{last.card.number} {last.card.title} ✓</span>}
+      </div>
+    );
+  }
+  const total = card.checklist.length;
+  const ticked = card.checklist.filter((item) => item.done).length;
+  const context = [boardTitle, ...card.labels].join(' · ');
+  return (
+    <button
+      type="button"
+      className={`agent-lane__now agent-lane__now--${lane.status}`}
+      data-testid={`agent-lane-now-${lane.name}`}
+      onClick={() => onOpenCard(card)}
+      aria-label={`#${card.number} ${card.title}, ${STATUS_TEXT[lane.status]}`}
+    >
+      <span className="agent-lane__context">
+        <span>{context}</span>
+        {lane.status !== 'needs' && lane.startedAt !== undefined && <span>{laneDuration(now - lane.startedAt)}</span>}
+      </span>
+      <span className="agent-lane__title">#{card.number} {card.title}</span>
+      {lane.status === 'needs' ? (
+        <span className="agent-lane__line">
+          <span className="agent-lane__badge">Needs you</span>
+          <span className="agent-lane__question" data-testid={`agent-lane-question-${lane.name}`}>
+            {card.question ? `“${card.question}”` : 'Waiting on you'}
+          </span>
+        </span>
+      ) : (
+        <span className="agent-lane__line" data-testid={`agent-lane-item-${lane.name}`}>
+          {lane.status === 'working' && <i className="agent-lane__spinner" aria-hidden="true" />}
+          {lane.status === 'quiet' && <span className="agent-lane__quiet">Quiet {laneDuration(now - lane.since)} ·</span>}
+          <span>{lane.item ? lane.item.text : total ? 'All items ticked' : 'No checklist'}</span>
+        </span>
+      )}
+      <span className="agent-lane__foot">
+        <span className="agent-lane__pips" aria-hidden="true">
+          {card.checklist.map((item, index) => (
+            <i
+              key={item.id}
+              className={item.done ? 'agent-lane__pip agent-lane__pip--done' : index === ticked && lane.status === 'working' ? 'agent-lane__pip agent-lane__pip--now' : 'agent-lane__pip'}
+            />
+          ))}
+        </span>
+        <span className="agent-lane__count" data-testid={`agent-lane-count-${lane.name}`}>
+          {lane.status === 'needs' ? `asked ${ago(now - lane.since)}` : total ? `${ticked}/${total} items` : ''}
+        </span>
+      </span>
+    </button>
+  );
+}
