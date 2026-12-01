@@ -141,3 +141,44 @@ export function laneDuration(ms: number): string {
   if (hours < 24) return `${hours} h ${String(minutes % 60).padStart(2, '0')}`;
   return `${Math.floor(hours / 24)} d`;
 }
+
+export interface LaneScope {
+  /** Agents with no sign of life since this time fold away (the Recent window, else 24 h). */
+  activeSince: number;
+  /** Agents connected to PowerScroll right now; they always keep a lane. */
+  connected: string[];
+  /** Needs me: only lanes whose card waits on the owner. */
+  needsMe?: boolean;
+  /** Recent filter on: finished cards older than `activeSince` leave the tape. */
+  recentOn?: boolean;
+  /** Label filter on: lanes with nothing left to show drop out. */
+  labelsOn?: boolean;
+}
+
+export interface ScopedLanes {
+  shown: AgentLane[];
+  /** Agents with no recent sign of life, folded into one row (REQ-BOARD-075). */
+  inactive: AgentLane[];
+}
+
+/**
+ * Which lanes show (REQ-BOARD-075). A lane stays when its agent is connected, has acted since
+ * `activeSince`, or holds a card that waits on the owner; the others fold away. The board's
+ * Needs me, Recent and label filters narrow the lanes the same way they narrow the cards.
+ */
+export function scopeLanes(lanes: AgentLane[], scope: LaneScope): ScopedLanes {
+  const { activeSince, connected, needsMe, recentOn, labelsOn } = scope;
+  const trimmed = lanes.map((lane) => (recentOn
+    ? { ...lane, finished: lane.finished.filter((entry) => entry.at >= activeSince) }
+    : lane));
+  const relevant = trimmed.filter((lane) => {
+    if (needsMe) return lane.status === 'needs';
+    if (labelsOn) return Boolean(lane.card || lane.finished.length);
+    return true;
+  });
+  if (needsMe) return { shown: relevant, inactive: [] };
+  const live = (lane: AgentLane) => lane.status === 'needs'
+    || connected.includes(lane.name)
+    || lane.lastAt >= activeSince;
+  return { shown: relevant.filter(live), inactive: relevant.filter((lane) => !live(lane)) };
+}

@@ -1921,6 +1921,13 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Tape of finished cards from the event log, newest next to the now card, fading with age [agent: claude]
 - [x] REQ-BOARD-074, T257, checks, release v0.99.0 [agent: claude]
 
+### v0.99.1 — Lanes: only the agents at work, filters apply
+**Goal:** Owner report 2026-12-01 after v0.99.0: "too many old deprecated agents are showing" in Lanes. Agreed fix: a lane only for agents connected now or active in the Recent window (24 h by default), the rest folded into an "N inactive" row, and the board's filters applied to Lanes.
+- [x] Owner report 2026-12-01: "The new lanes is good, but too many old deprecated agents are showing"; "we need the recent filters as well"
+- [x] Lanes for agents connected, active in the window, or waiting on the owner; the rest fold into "N inactive agents" [agent: claude]
+- [x] Recent narrows the window and the finished cards; Needs me and labels narrow the lanes [agent: claude]
+- [x] REQ-BOARD-075, T258, checks, release v0.99.1 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 

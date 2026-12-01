@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import type { BoardCard } from '../../types/data';
 import { laneDuration, type AgentLane } from '../../board/agentLanes';
 import { displayName } from './boardUi';
@@ -9,6 +9,12 @@ const TAPE_FADE_MS = 6 * 60 * 60_000;
 
 interface AgentLanesProps {
   lanes: AgentLane[];
+  /** Agents with no sign of life in the window, folded into one row (REQ-BOARD-075). */
+  inactive?: AgentLane[];
+  /** "in the last 24 hours": the window the fold is about. */
+  windowPhrase?: string;
+  /** What to say when no lane is left; a filter can make this happen. */
+  emptyText?: string;
   now: number;
   boardTitle: string;
   onOpenCard: (card: BoardCard) => void;
@@ -35,49 +41,76 @@ function statusLine(lane: AgentLane, now: number): string {
 }
 
 /** REQ-BOARD-074: one lane per agent, the card it holds now on the right, finished cards to the left. */
-export function AgentLanes({ lanes, now, boardTitle, onOpenCard }: AgentLanesProps) {
-  if (!lanes.length) {
+export function AgentLanes({ lanes, inactive = [], windowPhrase = 'in the last 24 hours', emptyText, now, boardTitle, onOpenCard }: AgentLanesProps) {
+  const [unfolded, setUnfolded] = useState(false);
+  if (!lanes.length && !inactive.length) {
     return (
       <div className="agent-lanes agent-lanes--empty" data-testid="agent-lanes">
-        <p>No agent has worked on this board yet. Each agent gets a lane here once it creates, claims or moves a card.</p>
+        <p>{emptyText ?? 'No agent has worked on this board yet. Each agent gets a lane here once it creates, claims or moves a card.'}</p>
       </div>
     );
   }
+  const lastSeen = inactive.reduce((latest, lane) => Math.max(latest, lane.lastAt), 0);
   return (
     <div className="agent-lanes" data-testid="agent-lanes" role="list" aria-label="Agent lanes">
-      {lanes.map((lane) => (
-        <div
-          key={lane.name}
-          className={`agent-lane agent-lane--${lane.status}`}
+      {lanes.map((lane) => <Lane key={lane.name} lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} />)}
+      {!lanes.length && (
+        <p className="agent-lanes__none" role="listitem">No agent has been active {windowPhrase}.</p>
+      )}
+      {inactive.length > 0 && (
+        <button
+          type="button"
+          className="agent-lanes__fold"
           role="listitem"
-          data-testid={`agent-lane-${lane.name}`}
-          data-status={lane.status}
-          style={{ '--lane-color': lane.color } as CSSProperties}
+          data-testid="agent-lanes-inactive"
+          aria-expanded={unfolded}
+          onClick={() => setUnfolded((open) => !open)}
         >
-          <div className="agent-lane__head">
-            <span className="agent-lane__avatar" aria-hidden="true">{displayName(lane.name).slice(0, 1).toUpperCase()}</span>
-            <span className="agent-lane__name">{lane.name}</span>
-            <span className="agent-lane__status" data-testid={`agent-lane-status-${lane.name}`}>
-              {lane.status === 'working' && <i className="agent-lane__pulse" aria-hidden="true" />}
-              {statusLine(lane, now)}
-            </span>
-          </div>
-
-          <ol className="agent-lane__tape" data-testid={`agent-lane-tape-${lane.name}`} aria-label={`Cards ${lane.name} finished`}>
-            {lane.finished.map(({ card, at }) => (
-              <li key={card.id} style={{ opacity: Math.max(TAPE_FLOOR, 1 - (now - at) / TAPE_FADE_MS) }}>
-                <button type="button" className="agent-lane__chip" data-testid={`agent-lane-chip-${card.number}`} onClick={() => onOpenCard(card)}>
-                  <span className="agent-lane__check" aria-hidden="true">✓</span>
-                  <span className="agent-lane__chip-title">#{card.number} {card.title}</span>
-                </button>
-                <span className="agent-lane__ago">{ago(now - at)}</span>
-              </li>
-            ))}
-          </ol>
-
-          <NowCard lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} />
-        </div>
+          <span className="agent-lanes__fold-caret" aria-hidden="true">{unfolded ? '▾' : '▸'}</span>
+          {inactive.length} inactive {inactive.length === 1 ? 'agent' : 'agents'}
+          <span className="agent-lanes__fold-note">
+            no activity {windowPhrase}{lastSeen ? ` · last seen ${ago(now - lastSeen)}` : ''}
+          </span>
+        </button>
+      )}
+      {unfolded && inactive.map((lane) => (
+        <Lane key={lane.name} lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} inactive />
       ))}
+    </div>
+  );
+}
+
+function Lane({ lane, now, boardTitle, onOpenCard, inactive }: { lane: AgentLane; now: number; boardTitle: string; onOpenCard: (card: BoardCard) => void; inactive?: boolean }) {
+  return (
+    <div
+      className={`agent-lane agent-lane--${lane.status}${inactive ? ' agent-lane--inactive' : ''}`}
+      role="listitem"
+      data-testid={`agent-lane-${lane.name}`}
+      data-status={lane.status}
+      style={{ '--lane-color': lane.color } as CSSProperties}
+    >
+      <div className="agent-lane__head">
+        <span className="agent-lane__avatar" aria-hidden="true">{displayName(lane.name).slice(0, 1).toUpperCase()}</span>
+        <span className="agent-lane__name">{lane.name}</span>
+        <span className="agent-lane__status" data-testid={`agent-lane-status-${lane.name}`}>
+          {lane.status === 'working' && <i className="agent-lane__pulse" aria-hidden="true" />}
+          {statusLine(lane, now)}
+        </span>
+      </div>
+
+      <ol className="agent-lane__tape" data-testid={`agent-lane-tape-${lane.name}`} aria-label={`Cards ${lane.name} finished`}>
+        {lane.finished.map(({ card, at }) => (
+          <li key={card.id} style={{ opacity: Math.max(TAPE_FLOOR, 1 - (now - at) / TAPE_FADE_MS) }}>
+            <button type="button" className="agent-lane__chip" data-testid={`agent-lane-chip-${card.number}`} onClick={() => onOpenCard(card)}>
+              <span className="agent-lane__check" aria-hidden="true">✓</span>
+              <span className="agent-lane__chip-title">#{card.number} {card.title}</span>
+            </button>
+            <span className="agent-lane__ago">{ago(now - at)}</span>
+          </li>
+        ))}
+      </ol>
+
+      <NowCard lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} />
     </div>
   );
 }

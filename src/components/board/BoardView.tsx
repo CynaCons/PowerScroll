@@ -36,7 +36,10 @@ import { BoardColumn, type CardLanding } from './BoardColumn';
 import { BoardCardFace } from './BoardCardFace';
 import { BoardTree } from './BoardTree';
 import { AgentLanes } from './AgentLanes';
-import { agentLanes } from '../../board/agentLanes';
+import { agentLanes, scopeLanes } from '../../board/agentLanes';
+
+/** Lanes fold away agents with no sign of life for this long while Recent is off (REQ-BOARD-075). */
+const LANES_ACTIVE_MS = 24 * 60 * 60_000;
 import type { TreeAgent } from '../../board/treeLayout';
 import { CardOverlay } from './CardOverlay';
 import { useSearchStore } from '../../stores/useSearchStore';
@@ -393,6 +396,31 @@ export function BoardView() {
   const windowPhrase = recentWindowId === 'visit'
     ? (lastVisit === null ? 'in the last 24 hours' : 'since your last visit')
     : `in the ${windowInfo.label.toLowerCase()}`;
+  const connectedNames = connected.map((agent) => agent.label).filter((name) => name !== 'you' && !left[name]);
+  const agentLaneScope = viewMode === 'lanes'
+    ? scopeLanes(
+      agentLanes({
+        // The label filter narrows the cards a lane shows; the log still names every agent.
+        cards: labelFilter.length
+          ? board.cards.filter((card) => card.labels.some((label) => labelFilter.includes(label)))
+          : board.cards,
+        events: board.events,
+        actors,
+        connected: connectedNames,
+        left,
+        now,
+        agentsGone,
+      }),
+      {
+        // Agents quiet for longer than the Recent window (24 h while Recent is off) fold away.
+        activeSince: recentOn ? since : now - LANES_ACTIVE_MS,
+        connected: connectedNames,
+        needsMe,
+        recentOn,
+        labelsOn: labelFilter.length > 0,
+      },
+    )
+    : null;
   const lanes = boardLanes(live, visibleCards, labelFilter);
   const collapsed = collapsedLanes[page.id] ?? [];
   const collapsedNow = (key: string) => collapsed.includes(key);
@@ -741,15 +769,14 @@ export function BoardView() {
         >
           {viewMode === 'lanes' ? (
             <AgentLanes
-              lanes={agentLanes({
-                cards: board.cards,
-                events: board.events,
-                actors,
-                connected: connected.filter((agent) => agent.label !== 'you').map((agent) => agent.label),
-                left,
-                now,
-                agentsGone,
-              })}
+              lanes={agentLaneScope?.shown ?? []}
+              inactive={agentLaneScope?.inactive ?? []}
+              windowPhrase={recentOn ? windowPhrase : 'in the last 24 hours'}
+              emptyText={needsMe
+                ? 'No agent is waiting on you.'
+                : labelFilter.length
+                  ? 'No agent has worked on cards with these labels.'
+                  : undefined}
               now={now}
               boardTitle={page.title}
               onOpenCard={(card) => setOpened(card)}
