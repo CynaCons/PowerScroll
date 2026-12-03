@@ -9,6 +9,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { runBridge, stubBridgeUrl, waitForBridgeReady, waitForCanvasReady } from '../helpers';
 
 async function openBoard(page: Page) {
+  // Lanes in order of first appearance; the Active lanes first ordering is T259.
+  await page.addInitScript(() => localStorage.setItem('powerscroll-lanes-bubble', 'off'));
   await stubBridgeUrl(page);
   await page.goto('/');
   await waitForCanvasReady(page);

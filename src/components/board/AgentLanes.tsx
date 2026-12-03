@@ -1,7 +1,56 @@
-import { useState, type CSSProperties } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import type { BoardCard } from '../../types/data';
-import { laneDuration, type AgentLane } from '../../board/agentLanes';
-import { displayName } from './boardUi';
+import { bubbleLanes, laneDuration, type AgentLane } from '../../board/agentLanes';
+import { displayName, prefersReducedMotion } from './boardUi';
+
+/** Active lanes first is a viewer preference, kept in this browser (REQ-BOARD-076). On by default. */
+const BUBBLE_KEY = 'powerscroll-lanes-bubble';
+
+function readBubble(): boolean {
+  try {
+    return localStorage.getItem(BUBBLE_KEY) !== 'off';
+  } catch {
+    return true;
+  }
+}
+
+function writeBubble(on: boolean) {
+  try {
+    localStorage.setItem(BUBBLE_KEY, on ? 'on' : 'off');
+  } catch {
+    // not kept
+  }
+}
+
+/**
+ * Lanes that change place glide there (FLIP): each lane is measured after the render and
+ * starts from where it was before.
+ */
+function useGlide(order: string) {
+  const box = useRef<HTMLDivElement>(null);
+  const tops = useRef(new Map<string, number>());
+  useLayoutEffect(() => {
+    const root = box.current;
+    if (!root) return;
+    const next = new Map<string, number>();
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-lane-name]')];
+    for (const row of rows) next.set(row.dataset.laneName!, row.offsetTop);
+    if (!prefersReducedMotion()) {
+      for (const row of rows) {
+        const before = tops.current.get(row.dataset.laneName!);
+        const shift = before === undefined ? 0 : before - row.offsetTop;
+        if (!shift) continue;
+        row.style.transition = 'none';
+        row.style.transform = `translateY(${shift}px)`;
+        void row.offsetHeight;
+        row.style.transition = 'transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1)';
+        row.style.transform = '';
+      }
+    }
+    tops.current = next;
+  }, [order]);
+  return box;
+}
 
 /** Finished cards fade with age down to this, reached after six hours. */
 const TAPE_FLOOR = 0.4;
@@ -43,6 +92,9 @@ function statusLine(lane: AgentLane, now: number): string {
 /** REQ-BOARD-074: one lane per agent, the card it holds now on the right, finished cards to the left. */
 export function AgentLanes({ lanes, inactive = [], windowPhrase = 'in the last 24 hours', emptyText, now, boardTitle, onOpenCard }: AgentLanesProps) {
   const [unfolded, setUnfolded] = useState(false);
+  const [bubble, setBubble] = useState(readBubble);
+  const ordered = bubble ? bubbleLanes(lanes) : lanes;
+  const box = useGlide(ordered.map((lane) => lane.name).join('|') + (unfolded ? '+' : ''));
   if (!lanes.length && !inactive.length) {
     return (
       <div className="agent-lanes agent-lanes--empty" data-testid="agent-lanes">
@@ -52,8 +104,25 @@ export function AgentLanes({ lanes, inactive = [], windowPhrase = 'in the last 2
   }
   const lastSeen = inactive.reduce((latest, lane) => Math.max(latest, lane.lastAt), 0);
   return (
-    <div className="agent-lanes" data-testid="agent-lanes" role="list" aria-label="Agent lanes">
-      {lanes.map((lane) => <Lane key={lane.name} lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} />)}
+    <div className="agent-lanes" data-testid="agent-lanes">
+      <div className="agent-lanes__bar">
+        <span>{lanes.length} {lanes.length === 1 ? 'agent' : 'agents'} at work</span>
+        <label className="agent-lanes__switch">
+          <input
+            type="checkbox"
+            role="switch"
+            data-testid="agent-lanes-bubble"
+            checked={bubble}
+            onChange={(event) => {
+              setBubble(event.target.checked);
+              writeBubble(event.target.checked);
+            }}
+          />
+          Active lanes first
+        </label>
+      </div>
+      <div ref={box} role="list" aria-label="Agent lanes">
+      {ordered.map((lane) => <Lane key={lane.name} lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} />)}
       {!lanes.length && (
         <p className="agent-lanes__none" role="listitem">No agent has been active {windowPhrase}.</p>
       )}
@@ -76,6 +145,7 @@ export function AgentLanes({ lanes, inactive = [], windowPhrase = 'in the last 2
       {unfolded && inactive.map((lane) => (
         <Lane key={lane.name} lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} inactive />
       ))}
+      </div>
     </div>
   );
 }
@@ -86,6 +156,7 @@ function Lane({ lane, now, boardTitle, onOpenCard, inactive }: { lane: AgentLane
       className={`agent-lane agent-lane--${lane.status}${inactive ? ' agent-lane--inactive' : ''}`}
       role="listitem"
       data-testid={`agent-lane-${lane.name}`}
+      data-lane-name={lane.name}
       data-status={lane.status}
       style={{ '--lane-color': lane.color } as CSSProperties}
     >

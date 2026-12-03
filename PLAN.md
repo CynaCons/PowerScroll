@@ -1928,6 +1928,13 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Recent narrows the window and the finished cards; Needs me and labels narrow the lanes [agent: claude]
 - [x] REQ-BOARD-075, T258, checks, release v0.99.1 [agent: claude]
 
+### v0.99.2 — Lanes: active lanes rise to the top
+**Goal:** Owner request 2026-12-03: "in lane mode, can we have active lanes pushed to the top like bubbles? Great would be that this bubble behavior is a setting for the user." Lanes waiting on the owner come first, then working, then quiet, then those holding no card; lanes glide to their new place; an "Active lanes first" switch over the lanes turns it off, kept per browser.
+- [x] Owner request 2026-12-03: active lanes bubble to the top, as a user setting
+- [x] Order needs → working → quiet → no card, stable within each kind, lanes glide when they move [agent: claude]
+- [x] "Active lanes first" switch over the lanes, on by default, kept in the browser [agent: claude]
+- [x] REQ-BOARD-076, T259, checks, release v0.99.2 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
