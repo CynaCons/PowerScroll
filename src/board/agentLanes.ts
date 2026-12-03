@@ -182,3 +182,17 @@ export function scopeLanes(lanes: AgentLane[], scope: LaneScope): ScopedLanes {
     || lane.lastAt >= activeSince;
   return { shown: relevant.filter(live), inactive: relevant.filter((lane) => !live(lane)) };
 }
+
+const BUBBLE_RANK: Record<LaneStatus, number> = { needs: 0, working: 1, quiet: 2, idle: 3 };
+
+/**
+ * Active lanes first (REQ-BOARD-076): waiting on the owner, then working, then holding a card
+ * but quiet, then holding nothing. Lanes of the same kind keep their order of first appearance,
+ * so a lane moves only when its agent's state changes.
+ */
+export function bubbleLanes(lanes: AgentLane[]): AgentLane[] {
+  return lanes
+    .map((lane, index) => ({ lane, index }))
+    .sort((a, b) => BUBBLE_RANK[a.lane.status] - BUBBLE_RANK[b.lane.status] || a.index - b.index)
+    .map((entry) => entry.lane);
+}

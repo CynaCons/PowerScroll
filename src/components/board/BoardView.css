@@ -2346,6 +2346,59 @@
   color: var(--lanes-faint);
 }
 
+/* REQ-BOARD-076: a bar over the lanes with the "Active lanes first" switch. */
+.agent-lanes__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 14px 7px 16px;
+  border-bottom: 1px solid var(--lanes-rule);
+  background: var(--lanes-bg);
+  color: var(--lanes-muted);
+  font-size: 12px;
+}
+
+.agent-lanes__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--lanes-ink);
+  font-weight: 500;
+}
+
+.agent-lanes__switch input {
+  appearance: none;
+  position: relative;
+  width: 28px;
+  height: 16px;
+  margin: 0;
+  border-radius: 8px;
+  background: var(--lanes-rule);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.agent-lanes__switch input::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lanes-paper);
+  transition: transform 0.15s;
+}
+
+.agent-lanes__switch input:checked { background: var(--lanes-ink); }
+.agent-lanes__switch input:checked::after { transform: translateX(12px); }
+.agent-lanes__switch input:focus-visible { outline: 2px solid var(--lanes-ink); outline-offset: 2px; }
+
+.agent-lane { position: relative; background: var(--lanes-paper); }
+
 /* REQ-BOARD-075: agents with no recent sign of life fold into one row. */
 .agent-lanes__fold {
   display: flex;
