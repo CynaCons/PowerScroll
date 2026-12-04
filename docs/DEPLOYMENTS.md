@@ -4,16 +4,16 @@ This file records externally observed deployment state. Update it after every
 release or distribution change. It is a ledger, not a substitute for querying
 the live services before a new release.
 
-**Last verified:** 2026-12-04, after v0.99.3
+**Last verified:** 2026-12-04, after v0.99.4
 
 ## Current public state
 
 | Surface | Deployed state | Verification |
 |---|---|---|
-| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.99.3` at `3796875` | [Repository](https://github.com/CynaCons/PowerScroll) |
-| Application release | `v0.99.3`, published 2026-12-04, non-draft, latest; app reports `0.99.3` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.99.3) |
-| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `3796875` (run 47235301521 succeeded 2026-12-04); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
-| npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 and 0.71.0 (0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
+| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.99.4` at `02feec8` | [Repository](https://github.com/CynaCons/PowerScroll) |
+| Application release | `v0.99.4`, published 2026-12-04, non-draft, latest; app reports `0.99.4` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.99.4) |
+| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `02feec8` (run 47267244297 succeeded 2026-12-04); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
+| npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.73.0 (0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
 | Official MCP Registry | `io.github.CynaCons/powerscroll@0.67.1`, active (re-checked 2026-10-28). 0.71.0 waits for npm (Registry validation queries npm) | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
 
 The surfaces diverge on purpose at this snapshot: the app ships the board UI
@@ -24,14 +24,30 @@ them, and the release carries the 0.70.0 tarball as an asset.
 
 ## GitHub release assets
 
-The `v0.99.3` release contains (digests reported by the GitHub API; the HTML
+The `v0.99.4` release contains (digests reported by the GitHub API; the HTML
 digest equals the committed and locally tested `dist-template/index.html`):
 
 | Asset | Size | SHA-256 | Meaning |
 |---|---:|---|---|
-| `PowerScroll.html` | 3,141,296 bytes | `6a92edd05502559b5e7f08ec18150827e2f9087b687aed5484717da26612b6f4` | Primary self-contained notebook application |
-| `PowerNote.html` | 3,141,296 bytes | `6a92edd05502559b5e7f08ec18150827e2f9087b687aed5484717da26612b6f4` | Byte-identical compatibility alias for legacy updates |
-| `powerscroll-mcp.tgz` | 34,530 bytes | `af4d3c3d175c7cabeeff83aaf179b23eabab2a0eb2f092dcbe1f5d02c5651a2e` | MCP package snapshot, version `0.72.0` (committed `9b030a7`); not on npm yet (npm serves `0.67.1`) |
+| `PowerScroll.html` | 3,141,489 bytes | `bbee5f7978cdbe9c56084d51084d224011c26da40b958d89f90f4fbfc54e43b6` | Primary self-contained notebook application |
+| `PowerNote.html` | 3,141,489 bytes | `bbee5f7978cdbe9c56084d51084d224011c26da40b958d89f90f4fbfc54e43b6` | Byte-identical compatibility alias for legacy updates |
+| `powerscroll-mcp.tgz` | 34,685 bytes | `dead4fb277afccee3dced9876eb39839bc221fe45f4b06a94c543111d84ce820` | MCP package snapshot, version `0.73.0` (committed `02feec8`); not on npm yet (npm serves `0.67.1`) |
+
+## Verified for v0.99.4
+
+- Owner request 2026-12-04, asked for by his agents: a card an agent creates
+  in doing, waiting or done is assigned to that agent; todo cards stay
+  unassigned; an explicit `assignee` wins (REQ-BOARD-078, T261). The default
+  runs in the app; the `assignee` argument needs powerscroll-mcp 0.73.0
+  (committed, in the release tarball, not on npm).
+- Merged as PR #37 (`02feec8`); `Build & Release` dispatched with tag `v0.99.4`
+  (run 47267263115), Pages 47267244297 and CI 47267244320 succeeded. Release
+  non-draft and latest; both HTML assets 3,141,489 bytes, sha256
+  `bbee5f79...fc54e43b6`, equal to the committed `dist-template/index.html`.
+  MCP tarball `dead4fb2...bc221fe45` (0.73.0).
+- Local campaign: 1073 passed, 2 failed (T191:120 rotation snap, T200:76
+  storefront screenshot width); both fail the same way on `main` 8782fd3 in
+  the cloud container.
 
 ## Verified for v0.99.3
 
