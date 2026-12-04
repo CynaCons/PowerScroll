@@ -4,15 +4,15 @@ This file records externally observed deployment state. Update it after every
 release or distribution change. It is a ledger, not a substitute for querying
 the live services before a new release.
 
-**Last verified:** 2026-12-04, after v0.99.4
+**Last verified:** 2026-12-04, after v0.99.5
 
 ## Current public state
 
 | Surface | Deployed state | Verification |
 |---|---|---|
-| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.99.4` at `02feec8` | [Repository](https://github.com/CynaCons/PowerScroll) |
-| Application release | `v0.99.4`, published 2026-12-04, non-draft, latest; app reports `0.99.4` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.99.4) |
-| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `02feec8` (run 47267244297 succeeded 2026-12-04); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
+| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.99.5` at `ba226d0` | [Repository](https://github.com/CynaCons/PowerScroll) |
+| Application release | `v0.99.5`, published 2026-12-04, non-draft, latest; app reports `0.99.5` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.99.5) |
+| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `ba226d0` (run 47274337759 succeeded 2026-12-04); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
 | npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.73.0 (0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
 | Official MCP Registry | `io.github.CynaCons/powerscroll@0.67.1`, active (re-checked 2026-10-28). 0.71.0 waits for npm (Registry validation queries npm) | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
 
@@ -24,14 +24,29 @@ them, and the release carries the 0.70.0 tarball as an asset.
 
 ## GitHub release assets
 
-The `v0.99.4` release contains (digests reported by the GitHub API; the HTML
+The `v0.99.5` release contains (digests reported by the GitHub API; the HTML
 digest equals the committed and locally tested `dist-template/index.html`):
 
 | Asset | Size | SHA-256 | Meaning |
 |---|---:|---|---|
-| `PowerScroll.html` | 3,141,489 bytes | `bbee5f7978cdbe9c56084d51084d224011c26da40b958d89f90f4fbfc54e43b6` | Primary self-contained notebook application |
-| `PowerNote.html` | 3,141,489 bytes | `bbee5f7978cdbe9c56084d51084d224011c26da40b958d89f90f4fbfc54e43b6` | Byte-identical compatibility alias for legacy updates |
-| `powerscroll-mcp.tgz` | 34,685 bytes | `dead4fb277afccee3dced9876eb39839bc221fe45f4b06a94c543111d84ce820` | MCP package snapshot, version `0.73.0` (committed `02feec8`); not on npm yet (npm serves `0.67.1`) |
+| `PowerScroll.html` | 3,141,443 bytes | `aa5b5a0241458eb09638a94ad597d8a817b50a4cb9b2faf4a88ec26c62afc186` | Primary self-contained notebook application |
+| `PowerNote.html` | 3,141,443 bytes | `aa5b5a0241458eb09638a94ad597d8a817b50a4cb9b2faf4a88ec26c62afc186` | Byte-identical compatibility alias for legacy updates |
+| `powerscroll-mcp.tgz` | 34,685 bytes | `dead4fb277afccee3dced9876eb39839bc221fe45f4b06a94c543111d84ce820` | MCP package snapshot, version `0.73.0` (committed `02feec8`, unchanged in v0.99.5); not on npm yet (npm serves `0.67.1`) |
+
+## Verified for v0.99.5
+
+- Owner report 2026-12-04: the board's top controls were clumsy and on a big
+  board the Tree never showed every task (a saved Recent mode faded most of
+  them). The time window is one "All time / Last 24 h" menu, Needs me is its
+  own toggle, and "Show all N" beside the count turns every filter off
+  (REQ-BOARD-079, T263). App-only; MCP unchanged.
+- Merged as PR #39 (`ba226d0`); `Build & Release` dispatched with tag `v0.99.5`
+  (run 47274347971), Pages 47274337759 and CI 47274337766 succeeded. Release
+  non-draft and latest; both HTML assets 3,141,443 bytes, sha256
+  `aa5b5a02...c62afc186`, equal to the committed `dist-template/index.html`.
+  MCP tarball `dead4fb2...bc221fe45` (0.73.0).
+- Cloud campaign: 1075 passed, 2 failed (T191:120, T200:76), the same two that
+  fail on `main` in the cloud container.
 
 ## Verified for v0.99.4
 
