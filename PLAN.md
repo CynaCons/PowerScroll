@@ -1956,6 +1956,14 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] "Show all N" beside the count clears time, Needs me and labels; empty window offers both a wider window and all cards [agent: claude]
 - [x] REQ-BOARD-079, T263, checks, release v0.99.5 [agent: claude]
 
+### v0.99.6 — Tab / Shift+Tab move exactly the selected lines
+**Goal:** Owner report 2026-12-04: in a note, nested bullets typed with Tab, then two lines selected and Shift+Tab, could not be indented back properly; he had to delete and retype lines. Cause: ProseMirror's lift makes the rows after the lifted lines their children, so the next Tab dragged them deeper too; a selection over two depths also lifted the shared parent instead of the selected lines. Tab / Shift+Tab are now line-based: the selected rows move one level, the rows nested under a row Shift+Tab moves come with it, nothing else moves.
+- [x] Owner report 2026-12-04: "doing the Shift Tab is breaking something ... I cannot really re-indent them"
+- [x] Reproduced in the app: Shift+Tab B, C to the left edge, then Tab drags D and E one level deeper per press [agent: claude]
+- [x] Line-based indent engine for list rows (adjacent bullet / numbered / task lists are one run of rows) [agent: claude]
+- [x] Randomized check: 26,000 Tab / Shift+Tab runs on random lists and selections (valid document, depths, text, caret, markdown round trip, Shift+Tab then Tab restores) [agent: claude]
+- [x] REQ-TEXT-077, T262 (7 tests incl. an 80-step in-app stress run), checks, release v0.99.6 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
