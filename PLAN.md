@@ -1964,6 +1964,13 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Randomized check: 26,000 Tab / Shift+Tab runs on random lists and selections (valid document, depths, text, caret, markdown round trip, Shift+Tab then Tab restores) [agent: claude]
 - [x] REQ-TEXT-077, T262 (7 tests incl. an 80-step in-app stress run), checks, release v0.99.6 [agent: claude]
 
+### v0.99.7 — Tree: newest work near the centre
+**Goal:** Owner request 2026-12-04: "a mode for the tree where new agents are pushing toward the center and not outwards". Three mockups drawn in the real tree view (https://claude.ai/artifact/23kkkF8Qcsj4K6StbB3zXa); owner picked C. A Show menu switch, off by default, flips each branch: waiting and in-progress cards next to the topic, finished cards newest to oldest outward, queued cards at the rim. Each topic keeps its 3 newest finished cards at full ink; older ones fade and shrink as they move out.
+- [x] Owner request 2026-12-04: newest work toward the centre; mockups A/B/C, owner pick C
+- [x] Inward order in the tree layout, kept per browser with the Show switches [agent: claude]
+- [x] Older finished cards faded and smaller; no "now" marks inward [agent: claude]
+- [x] REQ-BOARD-080, T264, checks, release v0.99.7 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
