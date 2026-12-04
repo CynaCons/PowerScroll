@@ -91,9 +91,8 @@ test('old agents fold into an inactive row; Recent, Needs me and labels narrow t
 
   // Recent, last hour: feature-1's three-hour-old card leaves its tape; a lane waiting on you stays.
   await expect(page.getByTestId(`agent-lane-chip-${earlier}`)).toBeVisible();
-  await page.getByTestId('board-filter-recent').click();
-  await page.getByTestId('board-recent-window').click();
-  await page.getByTestId('board-recent-window-hour').click();
+  await page.getByTestId('board-time').click();
+  await page.getByTestId('board-time-hour').click();
   await expect.poll(() => laneNames(page)).toEqual(['planner', 'feature-1', 'sonnet-1']);
   await expect(page.getByTestId(`agent-lane-chip-${earlier}`)).toHaveCount(0);
   await expect(fold).toContainText('1 inactive agent');
@@ -105,7 +104,7 @@ test('old agents fold into an inactive row; Recent, Needs me and labels narrow t
   await expect(page.getByTestId('agent-lanes-inactive')).toHaveCount(0);
 
   // Labels: only agents with cards carrying the label.
-  await page.getByTestId('board-filter-all').click();
+  await page.getByTestId('board-show-all').click();
   await page.getByTestId('board-label-filter').click();
   await page.getByRole('option', { name: /lanes/ }).click();
   await page.keyboard.press('Escape');

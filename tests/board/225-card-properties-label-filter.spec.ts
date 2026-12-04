@@ -134,7 +134,7 @@ test('the label filter shows only cards with the chosen labels and clears with x
   // Combined with Needs me: nothing is waiting, so nothing shows.
   await page.getByTestId('board-filter-needs-me').click();
   await expect(count).toHaveText('Board · 0 of 4 cards');
-  await page.getByRole('button', { name: 'All', exact: true }).click();
+  await page.getByTestId('board-filter-needs-me').click();
 
   await page.getByTestId('board-label-filter-clear').click();
   await expect(count).toHaveText('Board · 4 cards');

@@ -55,7 +55,6 @@ const VIEW_KEY = 'powerscroll-board-view';
 const RECENT_KEY = 'powerscroll-board-recent';
 const VISIT_KEY = 'powerscroll-board-visit:';
 
-type BoardScope = 'all' | 'needs' | 'recent';
 
 interface RecentPref {
   on: boolean;
@@ -163,18 +162,16 @@ export function BoardView() {
   const actors = useAgentPresenceStore((state) => state.actors);
   const left = useAgentPresenceStore((state) => state.left);
   const now = useAgentPresenceStore((state) => state.now);
-  const [scope, setScopeState] = useState<BoardScope>(() => (readRecent().on ? 'recent' : 'all'));
+  // Two independent filters (REQ-BOARD-079): a time window ("All time" or a Recent window) and Needs me.
+  const [recentOn, setRecentOn] = useState(() => readRecent().on);
   const [recentWindowId, setRecentWindowId] = useState<RecentWindow>(() => readRecent().window);
-  const needsMe = scope === 'needs';
-  const recentOn = scope === 'recent';
-  const setScope = (next: BoardScope) => {
-    setScopeState(next);
-    writeRecent({ on: next === 'recent', window: recentWindowId });
-  };
-  const chooseWindow = (id: RecentWindow) => {
-    setRecentWindowId(id);
-    setScopeState('recent');
-    writeRecent({ on: true, window: id });
+  const [needsMe, setNeedsMe] = useState(false);
+  const chooseTime = (id: RecentWindow | 'all') => {
+    const on = id !== 'all';
+    const window = on ? id : recentWindowId;
+    setRecentOn(on);
+    setRecentWindowId(window);
+    writeRecent({ on, window });
   };
   const pageId = page?.id ?? '';
   // Read before this visit's effects run, so leaving (and StrictMode's rehearsal) cannot overwrite it.
@@ -392,6 +389,12 @@ export function BoardView() {
   const visibleCards = recentOn ? treeCards.filter((card) => isRecent(card, changes, since)) : treeCards;
   const recentKey = recentOn ? visibleCards.map((card) => card.id).sort().join(',') : null;
   const filtered = needsMe || recentOn || labelFilter.length > 0;
+  // One click back to the whole board: every filter off (REQ-BOARD-079).
+  const showEverything = () => {
+    setNeedsMe(false);
+    chooseTime('all');
+    setLabelFilter([]);
+  };
   const windowInfo = recentWindow(recentWindowId);
   const windowPhrase = recentWindowId === 'visit'
     ? (lastVisit === null ? 'in the last 24 hours' : 'since your last visit')
@@ -596,8 +599,18 @@ export function BoardView() {
         <header className="board-view__header">
           <div>
             <h1>{page.title}</h1>
-            <p data-testid="board-card-count">
-              Board · {filtered ? `${visibleCards.length} of ${live.length}` : live.length} cards
+            <p className="board-view__count">
+              <span data-testid="board-card-count">
+                Board · {filtered ? `${visibleCards.length} of ${live.length}` : live.length} cards
+              </span>
+              {filtered && (
+                <>
+                  {' · '}
+                  <button type="button" className="board-show-all" data-testid="board-show-all" onClick={showEverything}>
+                    Show all {live.length}
+                  </button>
+                </>
+              )}
             </p>
           </div>
           <div className="board-view__controls">
@@ -620,17 +633,11 @@ export function BoardView() {
             </div>
             <button
               type="button"
-              className={scope === 'all' ? 'board-filter board-filter--active' : 'board-filter'}
-              data-testid="board-filter-all"
-              onClick={() => setScope('all')}
-            >
-              All
-            </button>
-            <button
-              type="button"
               className={needsMe ? 'board-filter board-filter--active' : 'board-filter'}
               data-testid="board-filter-needs-me"
-              onClick={() => setScope('needs')}
+              aria-pressed={needsMe}
+              title={needsMe ? 'Showing only cards waiting on you. Click to show every card.' : 'Show only cards waiting on you'}
+              onClick={() => setNeedsMe((current) => !current)}
             >
               Needs me
               {waitingCount > 0 && (
@@ -639,54 +646,45 @@ export function BoardView() {
                 </span>
               )}
             </button>
-            <div className={`board-recent${recentOn ? ' board-recent--active' : ''}`}>
-              <button
-                type="button"
-                className={recentOn ? 'board-filter board-filter--active board-recent__toggle' : 'board-filter board-recent__toggle'}
-                data-testid="board-filter-recent"
-                aria-pressed={recentOn}
-                onClick={() => setScope('recent')}
-              >
-                <Clock size={14} />
-                Recent
-              </button>
-              <BoardMenu
-                label="Recent window"
-                testId="board-recent-window"
-                align="end"
-                triggerClassName={`board-filter board-recent__window${recentOn ? ' board-filter--active' : ''}`}
-                trigger={(
-                  <>
-                    {windowInfo.short}
-                    <ChevronDown size={14} className="board-property__chevron" />
-                  </>
-                )}
-              >
-                {(close) => (
-                  <div role="listbox" aria-label="Recent window">
-                    {RECENT_WINDOWS.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        role="option"
-                        aria-selected={recentOn && item.id === recentWindowId}
-                        className="board-menu__option"
-                        data-testid={`board-recent-window-${item.id}`}
-                        onClick={() => {
-                          chooseWindow(item.id);
-                          close();
-                        }}
-                      >
-                        <span className="board-label-filter__box">
-                          {item.id === recentWindowId && <Check size={12} />}
-                        </span>
-                        <span className="board-menu__option-text">{item.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </BoardMenu>
-            </div>
+            <BoardMenu
+              label="Changed in"
+              testId="board-time"
+              align="end"
+              triggerClassName={`board-filter board-time${recentOn ? ' board-filter--active' : ''}`}
+              trigger={(
+                <>
+                  <Clock size={14} />
+                  {recentOn ? windowInfo.short : 'All time'}
+                  <ChevronDown size={14} className="board-property__chevron" />
+                </>
+              )}
+            >
+              {(close) => (
+                <div role="listbox" aria-label="Changed in">
+                  {([{ id: 'all', label: 'All time' }, ...RECENT_WINDOWS] as const).map((item, index) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="option"
+                      aria-selected={item.id === 'all' ? !recentOn : recentOn && item.id === recentWindowId}
+                      className={`board-menu__option${index === 1 ? ' board-menu__option--rule' : ''}`}
+                      data-testid={`board-time-${item.id}`}
+                      onClick={() => {
+                        chooseTime(item.id);
+                        close();
+                      }}
+                    >
+                      <span className="board-label-filter__box">
+                        {(item.id === 'all' ? !recentOn : recentOn && item.id === recentWindowId) && <Check size={12} />}
+                      </span>
+                      <span className="board-menu__option-text">
+                        {item.id === 'all' ? 'All time' : `Changed: ${item.label.toLowerCase()}`}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </BoardMenu>
             <LabelFilter labels={labels} selected={labelFilter} onChange={setLabelFilter} />
             {archivedCards.length > 0 && (
               <button
@@ -704,7 +702,7 @@ export function BoardView() {
               className="board-button board-button--primary"
               data-testid="board-new-card"
               onClick={() => {
-                setScope('all');
+                showEverything();
                 document.querySelector<HTMLButtonElement>('[data-testid="board-add-card-todo"]')?.click();
               }}
             >
@@ -746,20 +744,19 @@ export function BoardView() {
         {recentOn && visibleCards.length === 0 && treeCards.length > 0 && (
           <div className="board-recent-empty" data-testid="board-recent-empty">
             <span>Nothing changed {windowPhrase}.</span>
-            {recentWindowId !== 'week' ? (
+            {recentWindowId !== 'week' && (
               <button
                 type="button"
                 className="board-button"
                 data-testid="board-recent-widen"
-                onClick={() => chooseWindow('week')}
+                onClick={() => chooseTime('week')}
               >
                 Show the last 7 days
               </button>
-            ) : (
-              <button type="button" className="board-button" data-testid="board-recent-widen" onClick={() => setScope('all')}>
-                Show all cards
-              </button>
             )}
+            <button type="button" className="board-button" data-testid="board-recent-all" onClick={showEverything}>
+              Show all cards
+            </button>
           </div>
         )}
         <div

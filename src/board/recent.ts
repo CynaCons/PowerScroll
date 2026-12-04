@@ -10,11 +10,11 @@ const HOUR = 60 * 60_000;
 const DAY = 24 * HOUR;
 
 export const RECENT_WINDOWS: ReadonlyArray<{ id: RecentWindow; label: string; short: string; ms: number }> = [
-  { id: 'hour', label: 'Last hour', short: '1 h', ms: HOUR },
-  { id: 'day', label: 'Last 24 hours', short: '24 h', ms: DAY },
-  { id: 'week', label: 'Last 7 days', short: '7 days', ms: 7 * DAY },
+  { id: 'hour', label: 'Last hour', short: 'Last hour', ms: HOUR },
+  { id: 'day', label: 'Last 24 hours', short: 'Last 24 h', ms: DAY },
+  { id: 'week', label: 'Last 7 days', short: 'Last 7 days', ms: 7 * DAY },
   // Since my last visit: the start comes from the stored visit; 24 hours when there is none.
-  { id: 'visit', label: 'Since my last visit', short: 'since last visit', ms: DAY },
+  { id: 'visit', label: 'Since my last visit', short: 'Since last visit', ms: DAY },
 ];
 
 export function recentWindow(id: RecentWindow) {
