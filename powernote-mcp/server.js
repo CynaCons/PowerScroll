@@ -1740,6 +1740,8 @@ const TOOLS = [
     name: 'card_create',
     description:
       'Create a card on a board. Returns the card including its number. Default column is todo. ' +
+      'A card created in doing, waiting or done is assigned to you; a todo card stays unassigned ' +
+      'so anyone can pick it up. Pass "assignee" to choose otherwise ("" leaves it unassigned). ' +
       BOARD_WORKFLOW,
     inputSchema: {
       type: 'object',
@@ -1760,6 +1762,12 @@ const TOOLS = [
           type: 'array',
           items: { type: ['integer', 'string'] },
           description: 'Cards this one waits on, by number or id. It cannot be started until they are done.',
+        },
+        assignee: {
+          type: ['string', 'null'],
+          description:
+            'Who holds the card. Default: you, unless the column is todo (then nobody). ' +
+            '"" or null leaves it unassigned.',
         },
         me: ME_PROP,
       },
@@ -2226,7 +2234,7 @@ async function writeReadImageFile(result, params) {
 }
 
 const server = new Server(
-  { name: 'powerscroll-mcp', version: '0.72.0' },
+  { name: 'powerscroll-mcp', version: '0.73.0' },
   { capabilities: { tools: {} } },
 );
 

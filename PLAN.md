@@ -1941,6 +1941,13 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Drop the 1510 px cap on header, agents strip, archived bar and content [agent: claude]
 - [x] REQ-BOARD-077, T260, checks, release v0.99.3 [agent: claude]
 
+### v0.99.4 — Cards an agent creates are its own
+**Goal:** Owner request 2026-12-04, asked for by his agents: "when agents are creating a card the card is now assigned to that agent, except if the card is in to-do." An agent that creates a card in In progress, Waiting or Done holds it at once; a To do card stays unassigned so anyone can pick it up. An explicit `assignee` on `card_create` still wins ("" or null leaves it unassigned).
+- [x] Owner request 2026-12-04: auto-assign cards agents create, except in To do
+- [x] `card_create` assigns the creating agent outside To do; explicit `assignee` overrides [agent: claude]
+- [x] MCP `card_create` schema and description gain `assignee` (powerscroll-mcp 0.73.0, committed) [agent: claude]
+- [x] REQ-BOARD-078, T261, checks, release v0.99.4 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
