@@ -2010,33 +2010,35 @@
   margin-top: 14px;
 }
 
-/* Recent filter (REQ-BOARD-073): the toggle and its window menu read as one control. */
-.board-recent {
-  display: inline-flex;
-  align-items: center;
-}
-
-.board-recent .board-recent__toggle {
+/* Time filter (REQ-BOARD-079): one menu, "All time" or a Recent window (REQ-BOARD-073). */
+.board-time {
   gap: 6px;
-}
-
-.board-recent--active .board-recent__toggle {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.board-recent .board-recent__window {
-  gap: 4px;
-  padding: 0 8px;
-  color: #5c6467;
   font-variant-numeric: tabular-nums;
 }
 
-.board-recent--active .board-recent__window {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  border-left: 1px solid #c3cbc9;
+/* A filter that hides cards wears a hairline, so a narrowed board never looks like the whole one. */
+.board-view__controls .board-filter--active {
+  border-color: #c3cbc9;
+}
+
+.board-menu__option--rule {
+  border-top: 1px solid #dbe0de;
+}
+
+.board-show-all {
+  padding: 0;
+  border: 0;
+  background: none;
   color: #14181a;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.board-show-all:hover {
+  text-decoration-thickness: 2px;
 }
 
 .board-card__change {
