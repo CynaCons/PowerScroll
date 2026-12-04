@@ -1948,13 +1948,13 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] MCP `card_create` schema and description gain `assignee` (powerscroll-mcp 0.73.0, committed) [agent: claude]
 - [x] REQ-BOARD-078, T261, checks, release v0.99.4 [agent: claude]
 
-### v0.99.6 — Board filters: see everything in one click
+### v0.99.5 — Board filters: see everything in one click
 **Goal:** Owner report 2026-12-04: "the controls at the top are a bit clumsy ... I have a very big board, and I was not able to see in the tree all the tasks at once. It was always showing me the recent." Cause: Recent was a sticky mode saved in the browser, shown as a third pill beside All and Needs me with its window in a separate "24 h" button, so on arrival nothing said the board was narrowed; in the Tree, unchanged cards fade to 25 % and only the changed cards' paths stay lit. Fix: the time window becomes one menu that reads "All time" or "Last 24 h" (filled and outlined when it narrows the board), Needs me becomes its own toggle that combines with it, and "Show all N" sits beside the card count whenever any filter hides cards, turning every filter off in one click.
 - [x] Owner report 2026-12-04: top controls clumsy, could not see all tasks in the Tree
 - [x] Time menu: All time, then the four windows; outlined while it narrows the board [agent: claude]
 - [x] Needs me as an independent toggle, combinable with the window [agent: claude]
 - [x] "Show all N" beside the count clears time, Needs me and labels; empty window offers both a wider window and all cards [agent: claude]
-- [x] REQ-BOARD-079, T263, checks, release v0.99.6 [agent: claude]
+- [x] REQ-BOARD-079, T263, checks, release v0.99.5 [agent: claude]
 
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
