@@ -44,6 +44,8 @@ interface CreateCardArgs {
   checklist?: Array<string | ChecklistEntry>;
   /** Ids of the cards the new card waits on. */
   dependsOn?: string[];
+  /** Who holds the new card. Undefined leaves it unassigned. */
+  assignee?: string;
 }
 
 /** A checklist item as written by a person or an agent, before it has an id. */
@@ -207,6 +209,7 @@ export function createCard(
     createdAt: now,
     updatedAt: now,
   };
+  if (args.assignee) newCard.assignee = args.assignee;
   const dependsOn = uniqueIds(args.dependsOn ?? []);
   for (const id of dependsOn) getCard(board, id);
   if (dependsOn.length) newCard.dependsOn = dependsOn;

@@ -234,6 +234,21 @@ test('omitted me is filled from POWERNOTE_AGENT_NAME and sent as actor', async (
   notebook.close();
 });
 
+test('card_create offers assignee and passes it to the notebook (REQ-BOARD-078)', async () => {
+  const notebook = connectNotebook();
+  await waitUntil(() => notebook.control.some((item) => item.type === 'agents'));
+  const result = await proc.call('card_create', {
+    boardId: 'board-1',
+    title: 'For the builder',
+    column: 'doing',
+    assignee: 'feature-2',
+  });
+  assert.equal(result.isError, false, result.text);
+  const frame = notebook.frames.findLast((item) => item.cmd === 'card_create');
+  assert.equal(frame.params.assignee, 'feature-2');
+  notebook.close();
+});
+
 test('invalid me is INVALID and never reaches the notebook', async () => {
   const notebook = connectNotebook();
   await waitUntil(() => notebook.control.some((item) => item.type === 'agents'));
