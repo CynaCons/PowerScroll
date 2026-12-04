@@ -16,6 +16,7 @@ import { addRowAfter, goToNextCell, isInTable } from 'prosemirror-tables';
 import { chainCommands, createParagraphNear, liftEmptyBlock, newlineInCode, splitBlock } from 'prosemirror-commands';
 import { schema, isListNode } from './schema';
 import type { ListKind } from './doc';
+import { indentRows } from './indent';
 
 const n = schema.nodes;
 
@@ -372,12 +373,24 @@ const tabInTable: Command = (state, dispatch) => {
   });
 };
 
-/** Tab nests a row; outside a list nothing visible happens (never a code block). */
-export const tabKey: Command = (state, dispatch) => tabInTable(state, dispatch) || sinkListItem(n.list_item)(state, dispatch) || true;
+/** Run the line-based indent; null when the selection is in no list it can handle. */
+function indentCommand(dir: 1 | -1): Command {
+  return (state, dispatch) => {
+    const tr = indentRows(state, dir);
+    if (tr === null) return false;
+    if (tr && dispatch) dispatch(tr.scrollIntoView());
+    return true;
+  };
+}
 
-/** Shift+Tab un-nests a nested row; a top-level row (nothing to un-nest) stays as it is. */
+/** Tab nests the selected rows one level (REQ-TEXT-058, REQ-TEXT-077); outside a list nothing visible happens (never a code block). */
+export const tabKey: Command = (state, dispatch) =>
+  tabInTable(state, dispatch) || indentCommand(1)(state, dispatch) || sinkListItem(n.list_item)(state, dispatch) || true;
+
+/** Shift+Tab un-nests the selected rows one level; a top-level row stays as it is. */
 export const shiftTabKey: Command = (state, dispatch) => {
   if (isInTable(state)) return goToNextCell(-1)(state, dispatch) || true;
+  if (indentCommand(-1)(state, dispatch)) return true;
   const { $from } = state.selection;
   const d = listItemDepth($from);
   if (d >= 2 && $from.node(d - 2).type === n.list_item) return liftListItem(n.list_item)(state, dispatch) || true;
