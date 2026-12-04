@@ -11,6 +11,9 @@ export const GRID_CELL = 48;
 /** Hit-test slack the grid is built for, in world units. */
 const GRID_SLACK = 8;
 
+/** Inward mode (REQ-BOARD-080): each topic keeps this many newest finished cards at full ink; older ones fade. */
+export const FRESH_DONE = 3;
+
 export const NO_LABEL_TOPIC = 'No label';
 const NO_LABEL_KEY = 't:__none__';
 
@@ -52,6 +55,8 @@ export interface TreeNode {
   agent?: TreeNodeAgent;
   title?: string;
   number?: number;
+  /** Inward mode: a finished card older than its topic's FRESH_DONE newest, drawn faded and smaller. */
+  aged?: boolean;
   /** Not ready: this card waits on a card that is not finished. */
   locked: boolean;
   /** Dependencies (either direction) that cross to another topic. */
@@ -127,6 +132,7 @@ function groupTopics(
   events: BoardEvent[],
   quiet: ReadonlySet<string>,
   held: ReadonlyMap<string, TreeAgent>,
+  inward: boolean,
 ): Topic[] {
   const live = cards.filter((card) => !card.archivedAt);
   const order: string[] = [];
@@ -162,8 +168,12 @@ function groupTopics(
       // Quiet and waiting cards keep the fault look: their agent shows by name, not by motion.
       return { name: agent.name, color: agent.color, live: agent.live && !isFault(card) };
     };
-    // Every live card gets its own node: done cards keep their time order, then waiting, doing, queued.
-    const items: Item[] = [...done, ...waiting, ...doing, ...todo].map((card) => ({
+    // Every live card gets its own node. Outward: done cards in time order, then waiting, doing, queued.
+    // Inward (REQ-BOARD-080): live work first, then done newest to oldest, queued at the rim.
+    const ordered = inward
+      ? [...waiting, ...doing, ...[...done].reverse(), ...todo]
+      : [...done, ...waiting, ...doing, ...todo];
+    const items: Item[] = ordered.map((card) => ({
       card, fault: isFault(card), agent: holder(card),
     }));
     return { key, name, items, fault: list.some(isFault) };
@@ -253,7 +263,7 @@ function linkDependencies(nodes: TreeNode[], cards: BoardCard[]) {
  * Per topic: the "now" radius between its outermost finished card and its innermost live one,
  * and which queued cards are ready next. Runs after dependencies so `locked` is known.
  */
-function markProgress(nodes: TreeNode[], cards: BoardCard[]) {
+function markProgress(nodes: TreeNode[], cards: BoardCard[], inward: boolean) {
   const byId = new Map(cards.map((card) => [card.id, card]));
   const topicOf = new Map<string, number>();
   nodes.forEach((node, index) => { if (node.kind === 'topic' && node.topic !== null) topicOf.set(node.topic, index); });
@@ -275,6 +285,8 @@ function markProgress(nodes: TreeNode[], cards: BoardCard[]) {
       firstQueued.add(topic);
     }
   });
+  // Inward, live work sits before finished work, so there is no single line where finished work ends.
+  if (inward) return;
   for (const [topic, outer] of doneR) {
     const inner = liveR.get(topic);
     if (inner === undefined || inner <= outer) continue;
@@ -282,7 +294,7 @@ function markProgress(nodes: TreeNode[], cards: BoardCard[]) {
   }
 }
 
-function place(topics: Topic[], signature: string, cards: BoardCard[]): TreeLayout {
+function place(topics: Topic[], signature: string, cards: BoardCard[], inward: boolean): TreeLayout {
   const nodes: TreeNode[] = [{
     key: 'hub', kind: 'hub', x: 0, y: 0, r: 22, angle: 0, parent: -1, topic: null,
     fault: false, checkTotal: 0, checkDone: 0, locked: false, crossDeps: 0,
@@ -303,6 +315,11 @@ function place(topics: Topic[], signature: string, cards: BoardCard[]): TreeLayo
     });
 
     const count = topic.items.length;
+    // Inward: rank of each finished card, newest first, for the fade of older history.
+    const doneRank = new Map<string, number>();
+    if (inward) {
+      for (const item of topic.items) if (item.card.column === 'done') doneRank.set(item.card.id, doneRank.size);
+    }
     const slotIndex = new Map(topic.items.map((item, i) => [item.card.id, i]));
     // Blockers that are drawn as arrows: same topic, not finished (archived cards are not items).
     const drawn: number[][] = topic.items.map((item, i) => {
@@ -380,8 +397,11 @@ function place(topics: Topic[], signature: string, cards: BoardCard[]): TreeLayo
         };
         const { card } = item;
         const [done, checks] = checkCounts(card);
+        const rank = doneRank.get(card.id) ?? 0;
+        const aged = rank >= FRESH_DONE;
         nodes.push({
-          ...base, key: card.id, kind: 'card', r: big ? 12 : 6, cardId: card.id, state: card.column,
+          ...base, key: card.id, kind: 'card', r: big ? 12 : aged ? Math.max(3, 6 - (rank - FRESH_DONE + 1) * 0.5) : 6,
+          cardId: card.id, state: card.column, aged,
           fault: item.fault, checkDone: done, checkTotal: checks, number: card.number, title: card.title,
           initials: card.column === 'doing' || card.column === 'waiting' ? initialsOf(card.assignee) : undefined,
           agent: item.agent,
@@ -397,7 +417,7 @@ function place(topics: Topic[], signature: string, cards: BoardCard[]): TreeLayo
   }
 
   const { edges, related } = linkDependencies(nodes, cards);
-  markProgress(nodes, cards);
+  markProgress(nodes, cards, inward);
 
   const grid = new Map<number, number[]>();
   let radius = 0;
@@ -433,12 +453,13 @@ export function createTreeLayouter() {
     events: BoardEvent[],
     quietCardIds: ReadonlySet<string>,
     agents: readonly TreeAgent[] = [],
+    inward = false,
   ): TreeLayout => {
     const held = new Map(agents.map((agent) => [agent.cardId, agent]));
-    const topics = groupTopics(cards, events, quietCardIds, held);
-    const signature = signatureOf(topics, depsSignature(cards));
+    const topics = groupTopics(cards, events, quietCardIds, held, inward);
+    const signature = `${inward ? 'in' : 'out'}\u0006${signatureOf(topics, depsSignature(cards))}`;
     if (last && last.signature === signature) return last;
-    last = place(topics, signature, cards);
+    last = place(topics, signature, cards, inward);
     return last;
   };
 }

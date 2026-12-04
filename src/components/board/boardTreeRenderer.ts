@@ -1,6 +1,8 @@
 import { nodeAt, R_LABEL, R_TOPIC, type TreeLayout, type TreeNode, type TreeRel } from '../../board/treeLayout';
 
 const DIM_ALPHA = 0.25;
+/** Inward mode: finished cards past each topic's newest few (REQ-BOARD-080). */
+const AGED_ALPHA = 0.35;
 
 /**
  * Draws the board tree on one 2D canvas, on demand: nothing runs at rest. A
@@ -125,8 +127,8 @@ function textOn(fill: string, light: string, dark: string): string {
 }
 
 /** The four readability layers the owner can switch (REQ-BOARD-072). */
-export interface TreeShow { arcs: boolean; now: boolean; ready: boolean; trail: boolean }
-export const TREE_SHOW_DEFAULT: TreeShow = { arcs: true, now: true, ready: true, trail: false };
+export interface TreeShow { arcs: boolean; now: boolean; ready: boolean; trail: boolean; inward: boolean }
+export const TREE_SHOW_DEFAULT: TreeShow = { arcs: true, now: true, ready: true, trail: false, inward: false };
 
 /** One agent's finished cards on this board, in the order it finished them. */
 export interface TreeTrail { name: string; color: string; keys: string[] }
@@ -253,7 +255,7 @@ export class BoardTreeRenderer {
         const rect = this.canvas.getBoundingClientRect();
         return (this.layout?.nodes ?? []).map((node) => ({
           key: node.key, parent: node.parent, kind: node.kind, cardId: node.cardId, state: node.state, fault: node.fault,
-          topic: node.topic, x: node.x, y: node.y, r: node.r,
+          topic: node.topic, x: node.x, y: node.y, r: node.r, aged: Boolean(node.aged),
           sx: rect.left + node.x * this.view.k + this.view.x,
           sy: rect.top + node.y * this.view.k + this.view.y,
           agent: node.agent?.name ?? null,
@@ -914,6 +916,7 @@ export class BoardTreeRenderer {
     const spot = this.hoverLit ?? this.lit ?? this.recentLit;
     const main = makeBatch();
     const dim = spot ? makeBatch() : null;
+    const aged = makeBatch();
     const labelled: number[] = [];
     const pulsing: number[] = [];
     const seen: number[] = [];
@@ -926,7 +929,7 @@ export class BoardTreeRenderer {
       let x = node.x;
       let y = node.y;
       let r = node.r;
-      const batch = spot && !spot[i] && dim ? dim : main;
+      const batch = spot && !spot[i] && dim ? dim : node.aged && !spot ? aged : main;
       if (animating && this.bornAt[i]) {
         const e = ease(Math.min(1, Math.max(0, (now - this.bornAt[i]) / GROW_MS)));
         x = this.fromX[i] + (x - this.fromX[i]) * e;
@@ -1048,6 +1051,7 @@ export class BoardTreeRenderer {
     this.paintHalos(held, spot);
     if (show.trail) this.paintTrails();
     if (dim) this.paintBatch(dim, DIM_ALPHA);
+    this.paintBatch(aged, AGED_ALPHA);
     this.paintBatch(main, 1);
     ctx.globalAlpha = 1;
     if (nowMarks.length && k >= NOW_LABEL_K) this.paintNowLabels(nowMarks);

@@ -11,6 +11,7 @@ const SHOW_ITEMS: Array<{ key: keyof TreeShow; label: string }> = [
   { key: 'now', label: '"Now" marks on each branch' },
   { key: 'ready', label: 'Ready-next markers' },
   { key: 'trail', label: 'Agent trail' },
+  { key: 'inward', label: 'Newest work near the centre' },
 ];
 
 function readShow(): TreeShow {
@@ -45,16 +46,16 @@ export function BoardTree({ cards, recentKey = null, events, quietCardIds, agent
   const openRef = useRef(onOpenCard);
   openRef.current = onOpenCard;
 
+  const [show, setShow] = useState<TreeShow>(readShow);
   // The board object changes on every note; the layouter hands back the same layout unless the picture changes.
   const layout = useMemo(
-    () => layouter.current(cards, events, quietCardIds, agents),
-    [cards, events, quietCardIds, agents],
+    () => layouter.current(cards, events, quietCardIds, agents, show.inward),
+    [cards, events, quietCardIds, agents, show.inward],
   );
   const needCount = useMemo(
     () => layout.nodes.filter((node) => node.kind === 'card' && node.fault).length,
     [layout],
   );
-  const [show, setShow] = useState<TreeShow>(readShow);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const trails = useMemo(() => {
@@ -154,11 +155,16 @@ export function BoardTree({ cards, recentKey = null, events, quietCardIds, agent
           {menuOpen && (
             <div className="board-tree__menu" data-testid="board-tree-show-menu" role="group" aria-label="Show on the tree">
               {SHOW_ITEMS.map((item) => (
-                <label key={item.key} className="board-tree__option">
+                <label
+                  key={item.key}
+                  className="board-tree__option"
+                  title={item.key === 'now' && show.inward ? 'Only on the outward tree: inward, live work sits before finished work' : undefined}
+                >
                   <input
                     type="checkbox"
                     data-testid={`board-tree-show-${item.key}`}
                     checked={show[item.key]}
+                    disabled={item.key === 'now' && show.inward}
                     onChange={(event) => {
                       const checked = event.target.checked;
                       setShow((current) => ({ ...current, [item.key]: checked }));
