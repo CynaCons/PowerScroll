@@ -11,7 +11,6 @@
 }
 
 .board-view__header {
-  max-width: 1510px;
   margin: 0 auto 26px;
   display: flex;
   align-items: flex-start;
@@ -162,7 +161,6 @@
 }
 
 .board-agents {
-  max-width: 1510px;
   margin: -8px auto 18px;
   display: flex;
   flex-wrap: wrap;
@@ -262,7 +260,6 @@
 }
 
 .board-view__content {
-  max-width: 1510px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 290px;
@@ -917,7 +914,6 @@
 }
 
 .board-archived {
-  max-width: 1510px;
   margin: -4px auto 18px;
   padding: 8px 14px;
   border: 1px solid #dbe0de;
@@ -2056,7 +2052,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  max-width: 1510px;
   margin: -4px auto 18px;
   padding: 8px 14px;
   border: 1px solid #dbe0de;

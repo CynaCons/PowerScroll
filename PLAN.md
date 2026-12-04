@@ -1935,6 +1935,12 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] "Active lanes first" switch over the lanes, on by default, kept in the browser [agent: claude]
 - [x] REQ-BOARD-076, T259, checks, release v0.99.2 [agent: claude]
 
+### v0.99.3 — Board fills wide screens
+**Goal:** Owner report 2026-12-04: "In power scroll agent board view, on a big screen the canvas is not taking up full space horizontally." The board header, agents strip, archived bar and content grid were capped at 1510 px and centred; the cap goes, so Cards, Tree and Lanes use the full width of the view.
+- [x] Owner report 2026-12-04: board does not fill the width on a big screen
+- [x] Drop the 1510 px cap on header, agents strip, archived bar and content [agent: claude]
+- [x] REQ-BOARD-077, T260, checks, release v0.99.3 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
