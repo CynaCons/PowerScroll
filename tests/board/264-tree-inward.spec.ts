@@ -1,10 +1,12 @@
 /**
- * Test 264: the tree grows inward on request.
+ * Test 264: agents at the centre.
  * Covers: REQ-BOARD-080
  *
  * Owner request 2026-12-04: "a mode for the tree where new agents are pushing toward the
- * center and not outwards". Owner pick: option C (live work at the core, older finished
- * work pushed out and faded). Driven through the Show menu and `window.__POWERNOTE_BOARD_TREE__`.
+ * center and not outwards" (v0.99.7: live work first on each branch, older finished work
+ * faded). Owner report 2026-12-05: the agents themselves should operate at the centre,
+ * "like sperms around an ovule/egg"; owner pick: a ring of agents around the hub.
+ * Driven through the Show menu and `window.__POWERNOTE_BOARD_TREE__`.
  */
 import { expect, test, type Page } from '@playwright/test';
 import { stubBridgeUrl, waitForBridgeReady, waitForCanvasReady } from '../helpers';
@@ -62,7 +64,7 @@ const cardsByRadius = async (page: Page) => {
 };
 const ringOf = (list: Array<{ cardId?: string; d: number }>, id: string) => list.find((node) => node.cardId === id)!.d;
 
-test('inward mode puts live work at the core, history newest to oldest outward, older finished cards faded', async ({ page }) => {
+test('agents at the centre: live cards ring the hub, history newest to oldest outward, older finished cards faded', async ({ page }) => {
   const boardId = await openBoard(page);
   await seed(page, boardId);
   await page.getByTestId('board-view-tree').click();
@@ -83,7 +85,18 @@ test('inward mode puts live work at the core, history newest to oldest outward, 
   await expect.poll(async () => (await cardsByRadius(page))[0].cardId).not.toBe('d1');
 
   list = await cardsByRadius(page);
+  // The cards in progress and waiting leave their branch for one ring around the hub, inside the topics.
+  expect(list.slice(0, 2).map((node) => node.cardId).sort()).toEqual(['ask', 'work']);
+  expect(ringOf(list, 'ask')).toBeCloseTo(ringOf(list, 'work'), 0);
+  const topic = (await page.evaluate(() => (window as any).__POWERNOTE_BOARD_TREE__.nodes()) as Node[]).find((node) => node.kind === 'topic')!;
   const live = Math.max(ringOf(list, 'ask'), ringOf(list, 'work'));
+  expect(live).toBeLessThan(Math.hypot(topic.x, topic.y) / 2);
+  // Their tail runs back to their topic.
+  const all = (await page.evaluate(() => (window as any).__POWERNOTE_BOARD_TREE__.nodes())) as Array<Node & { key: string; parent: number }>;
+  const topicIndex = all.findIndex((node) => node.kind === 'topic');
+  for (const id of ['ask', 'work']) expect(all.find((node) => node.cardId === id)!.parent).toBe(topicIndex);
+  const [one, two] = ['ask', 'work'].map((id) => all.find((node) => node.cardId === id)!);
+  expect(Math.hypot(one.x - two.x, one.y - two.y)).toBeGreaterThan(one.r + two.r);
   // Live work first, then finished cards newest to oldest, then the queue at the rim (a ring may hold both).
   for (const id of ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'q1', 'q2']) expect(ringOf(list, id)).toBeGreaterThan(live);
   const done = ['d6', 'd5', 'd4', 'd3', 'd2', 'd1'].map((id) => ringOf(list, id));

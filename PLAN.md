@@ -1971,6 +1971,12 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Older finished cards faded and smaller; no "now" marks inward [agent: claude]
 - [x] REQ-BOARD-080, T264, checks, release v0.99.7 [agent: claude]
 
+### v0.99.8 — Tree: agents at the centre
+**Goal:** Owner report 2026-12-05 on v0.99.7: "When activated, the agents should be operating at the center. Like sperms around an ovule/egg." In 0.99.7 the agents only moved to the start of their topic's branch, still out at the topic. Mockups (https://claude.ai/artifact/4YK8UJXF4BDVQCdXPgBEsi): A ring around the hub, B egg; owner picked A. With the switch on (renamed "Agents at the centre"), cards in progress and waiting leave their branches for one evenly spaced ring around the hub, each joined to its topic by a line; branches keep finished work newest to oldest with older cards faded, queued at the rim.
+- [x] Owner report 2026-12-05: agents should operate at the centre; mockups A/B, owner pick A
+- [x] Agent ring around the hub, widening so cards never overlap; tail line to the topic [agent: claude]
+- [x] REQ-BOARD-080 amended, T264 updated, checks, release v0.99.8 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 

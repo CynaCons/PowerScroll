@@ -13,6 +13,11 @@ const GRID_SLACK = 8;
 
 /** Inward mode (REQ-BOARD-080): each topic keeps this many newest finished cards at full ink; older ones fade. */
 export const FRESH_DONE = 3;
+/** Inward mode: the ring of agents around the hub (REQ-BOARD-080). Its radius grows when the agents need more room. */
+export const R_CORE = 64;
+const CORE_SPACING = 32;
+/** Ring index given to a card that sits in the agent ring, not on its branch. */
+const IN_CORE = 1 << 30;
 
 export const NO_LABEL_TOPIC = 'No label';
 const NO_LABEL_KEY = 't:__none__';
@@ -301,6 +306,8 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
   }];
   const total = topics.reduce((sum, topic) => sum + 4 + topic.items.length, 0);
   let start = -Math.PI / 2;
+  // Inward: cards in progress or waiting leave their branch for the ring around the hub, in topic order.
+  const core: Array<{ item: Item; topicIndex: number }> = [];
 
   for (const topic of topics) {
     const width = (2 * Math.PI * (4 + topic.items.length)) / total;
@@ -337,6 +344,17 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
 
     let previous = [{ index: topicIndex, a: mid }];
     let pending = topic.items.map((_, i) => i);
+    if (inward) {
+      for (const i of pending) {
+        const { column } = topic.items[i].card;
+        if (column !== 'doing' && column !== 'waiting') continue;
+        core.push({ item: topic.items[i], topicIndex });
+        // Counts as placed for the dependency ordering below, at the topic's angle.
+        ringOf[i] = IN_CORE;
+        angleOf[i] = mid;
+      }
+      pending = pending.filter((i) => ringOf[i] < 0);
+    }
     for (let ring = 0; pending.length; ring++) {
       const radius = R_CARD + ring * DR;
       const geometric = Math.max(1, Math.floor((radius * width * 0.88) / SP));
@@ -414,6 +432,22 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
       pending = pending.filter((i) => ringOf[i] < 0);
       previous = current;
     }
+  }
+
+  if (core.length) {
+    const radius = Math.max(R_CORE, (core.length * CORE_SPACING) / (2 * Math.PI));
+    core.forEach(({ item, topicIndex }, k) => {
+      const a = -Math.PI / 2 + (k * 2 * Math.PI) / core.length;
+      const { card } = item;
+      const [done, checks] = checkCounts(card);
+      nodes.push({
+        key: card.id, kind: 'card', x: radius * Math.cos(a), y: radius * Math.sin(a), r: 12, angle: a,
+        // The line back to the topic is the agent's tail.
+        parent: topicIndex, topic: nodes[topicIndex].topic, cardId: card.id, state: card.column, aged: false,
+        fault: item.fault, checkDone: done, checkTotal: checks, number: card.number, title: card.title,
+        initials: initialsOf(card.assignee), agent: item.agent, locked: false, crossDeps: 0,
+      });
+    });
   }
 
   const { edges, related } = linkDependencies(nodes, cards);
