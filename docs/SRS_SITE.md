@@ -26,3 +26,4 @@ never decoration.
 | REQ-SITE-003 | The primary action shall link to the live notebook (`./app/`) and the secondary action to the latest `PowerScroll.html` release download; the header and the closing call to action shall use the same labels as the hero | Must | T200 |
 | REQ-SITE-004 | The page shall keep its discovery metadata: `<title>`, `description`, canonical URL, Open Graph tags and the `SoftwareApplication` JSON-LD block | Must | T200 |
 | REQ-SITE-005 | Every product screenshot on the page shall be captured from the running app (never mocked in HTML), and the page shall load with no console errors when served from disk | Must | T200 |
+| REQ-SITE-006 | The page shall present the agent board (cards, lanes) and the plan page with screenshots captured from the hosted demo notebook, and the bridge tools table shall list the board tools | Should | T200 |

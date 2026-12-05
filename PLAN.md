@@ -1984,6 +1984,16 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Topic and name radii come from the layout; inward they follow the agent ring [agent: claude]
 - [x] REQ-BOARD-081, T264, checks, release v0.99.9 [agent: claude]
 
+### v0.99.10 — A demo notebook worth opening
+**Goal:** Owner report 2026-12-05: "the default examples, when we load the web app on GitHub ... are really bad ... it has to showcase the feature, it has to be looking good." The hosted app opened on three canvas pages written before boards and plans existed, with a clipped diagram and a wrong shortcut (P for the pen; it is D). It now opens on Pulse, a sample project built by you and three agents, generated from `scripts/demo/` through the real bridge.
+- [x] Owner report 2026-12-05: revisit the default examples and the landing page content
+- [x] Demo notebook: Start here (three scrolls), Agent board, Release plan, Architecture, Standups, Onboarding sketch [agent: claude]
+- [x] Pages build moves the board's clock to now at load; the clock removes itself so a save keeps real times [agent: claude]
+- [x] Fix: `append_block` blocks are as wide as their scroll, not always A4 (REQ-SCROLL-046, T266) [agent: claude]
+- [x] Fix: saving wrote `$$` as `$` and let `</script>` in a note end the data tag (REQ-FILE-034, T265) [agent: claude]
+- [x] Landing page: agent board section, fresh captures, board tools in the table; README captures (REQ-SITE-006) [agent: claude]
+- [x] REQ-FILE-026 rewritten, T203 and T200 updated, checks, release v0.99.10 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 

@@ -2,6 +2,7 @@ import type { WorkspaceData } from '../types/data';
 import { injectExtensionBlocks } from '../extensions/embed';
 import { collectEmbeddedExtensions, harvestEmbeddedExtensions } from '../extensions/drawioViewer';
 import { generateId } from './ids';
+import { DATA_SCRIPT_PATTERN, dataScript, embedDataScript } from './dataScript';
 
 const DATA_SCRIPT_ID = 'powernote-data';
 const LEGACY_AUTOSAVE_KEY = 'powernote-autosave';
@@ -54,8 +55,7 @@ export function getEmbeddedData(): WorkspaceData | null {
  * and injects the user data into it.
  */
 export async function buildExportHtml(workspace: WorkspaceData): Promise<string> {
-  const json = serializeWorkspace(workspace);
-  const dataScript = `<script id="${DATA_SCRIPT_ID}" type="application/json">\n${json}\n</script>`;
+  const script = dataScript(workspace);
 
   let html: string;
 
@@ -81,15 +81,8 @@ export async function buildExportHtml(workspace: WorkspaceData): Promise<string>
   }
 
   // Replace existing data script or insert before </head>
-  const existingPattern = /<script id="powernote-data" type="application\/json">[\s\S]*?<\/script>/;
-  let out: string;
-  if (existingPattern.test(html)) {
-    out = html.replace(existingPattern, dataScript);
-  } else {
-    // Ensure we have <!DOCTYPE html> at the start
-    const doctype = html.startsWith('<!') ? '' : '<!DOCTYPE html>\n';
-    out = doctype + html.replace('</head>', `${dataScript}\n</head>`);
-  }
+  const doctype = html.startsWith('<!') || DATA_SCRIPT_PATTERN.test(html) ? '' : '<!DOCTYPE html>\n';
+  let out = doctype + embedDataScript(html, script);
 
   // Installed extensions ride in their own blocks, re-injected from the
   // runtime accessor EVERY save. Never rely on the block surviving in the

@@ -7,7 +7,7 @@
 [Agent setup](#let-an-agent-work-in-your-notebook) ·
 [Report a problem](https://github.com/CynaCons/PowerScroll/issues/new/choose)
 
-![The PowerScroll window: the notebook outline on the left; a page with two scrolls named Requirements and Design holding markdown with a checklist and a table, a pen ring around an open item, an editable PlantUML diagram, and labelled shapes joined by a bound arrow](site/assets/canvas-workspace.png)
+![The PowerScroll window: the notebook outline on the left listing sections, pages and scrolls; an Architecture page with scrolls named Overview and Check pipeline holding markdown, an editable Mermaid flowchart and a Mermaid sequence drawn as native shapes](site/assets/canvas-workspace.png)
 
 PowerScroll combines the hierarchy of OneNote, the freeform canvas of a
 whiteboard, and editable diagrams in a notebook you completely own. No account,
@@ -15,7 +15,8 @@ server, proprietary database, or cloud connection is required.
 
 ## Start in under a minute
 
-1. Open the [live demo](https://cynacons.github.io/PowerScroll/app/) or download
+1. Open the [live demo](https://cynacons.github.io/PowerScroll/app/) (it opens on
+   a sample project with an agent board, a plan, diagrams and a whiteboard) or download
    [`PowerScroll.html`](https://github.com/CynaCons/PowerScroll/releases/latest/download/PowerScroll.html).
 2. Add text, images, drawings, shapes, pages, and independent vertical scrolls.
 3. Press **Ctrl+S**. The application and your notebook data are saved together
@@ -48,7 +49,16 @@ scrolls, insert images, create native editable diagrams, and save the notebook.
 Agent edits use the same in-memory stores, undo history, and save path as human
 edits—there is no shadow database to reconcile.
 
-![The Agent workspace scroll: setup instructions, a Mermaid flowchart drawn by the bridge as native editable shapes, and a first prompt to try](site/assets/agent-workspace.png)
+![The Bring an agent scroll of the demo notebook: the npx command that starts the bridge, a first prompt to try, and how agents work on the board](site/assets/agent-workspace.png)
+
+### A board your agents work on
+
+A board page is a kanban that agents work through the same bridge: they claim
+cards, tick checklists, leave notes and ask you questions. Read it as cards, as
+a tree of topics, or as one lane per agent. A plan page beside it draws your
+PLAN.md as an iteration rail.
+
+![An agent board: To do, In progress, Waiting for feedback and Done, a card asking which DNS provider to support first, and an activity panel listing what claude, gemini and aider did in the last minutes](site/assets/board-cards.png)
 
 ## Let an agent work in your notebook
 

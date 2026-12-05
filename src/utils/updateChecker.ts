@@ -3,6 +3,7 @@ import type { EmbeddedExtension } from '../extensions/types';
 import { injectExtensionBlocks } from '../extensions/embed';
 import { isFSASupported, writeToHandle, verifyPermission } from './fileSystemAccess';
 import { getCurrentHandle } from './fileHandleStore';
+import { dataScript, embedDataScript } from './dataScript';
 
 export const GITHUB_REPO = 'CynaCons/PowerScroll';
 export const RELEASE_ASSET_NAMES = ['PowerScroll.html', 'PowerNote.html'] as const;
@@ -235,17 +236,7 @@ export function buildUpdatedHtml(
   workspace: WorkspaceData,
   extensions?: EmbeddedExtension[],
 ): string {
-  const json = JSON.stringify(workspace, null, 2);
-  const dataScript = `<script id="powernote-data" type="application/json">\n${json}\n</script>`;
-  const existingPattern = /<script id="powernote-data"[^>]*>[\s\S]*?<\/script>/;
-  let out: string;
-  if (existingPattern.test(templateHtml)) {
-    out = templateHtml.replace(existingPattern, dataScript);
-  } else if (templateHtml.includes('</head>')) {
-    out = templateHtml.replace('</head>', `${dataScript}\n</head>`);
-  } else {
-    out = dataScript + templateHtml;
-  }
+  const out = embedDataScript(templateHtml, dataScript(workspace));
   return extensions && extensions.length > 0 ? injectExtensionBlocks(out, extensions) : out;
 }
 
