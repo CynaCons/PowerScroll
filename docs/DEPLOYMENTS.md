@@ -4,15 +4,15 @@ This file records externally observed deployment state. Update it after every
 release or distribution change. It is a ledger, not a substitute for querying
 the live services before a new release.
 
-**Last verified:** 2026-12-05, after v0.99.9
+**Last verified:** 2026-12-05, after v0.99.10
 
 ## Current public state
 
 | Surface | Deployed state | Verification |
 |---|---|---|
-| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.99.9` at `03fbff7` | [Repository](https://github.com/CynaCons/PowerScroll) |
-| Application release | `v0.99.9`, published 2026-12-05, non-draft, latest; app reports `0.99.9` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.99.9) |
-| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `03fbff7` (run 47470285701 succeeded 2026-12-05); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
+| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.99.10` at `f2192b6` | [Repository](https://github.com/CynaCons/PowerScroll) |
+| Application release | `v0.99.10`, published 2026-12-05, non-draft, latest; app reports `0.99.10` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.99.10) |
+| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `f2192b6` (run 47486974508 succeeded 2026-12-05; serves the new Pulse demo notebook and storefront); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
 | npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.73.0 (0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
 | Official MCP Registry | `io.github.CynaCons/powerscroll@0.67.1`, active (re-checked 2026-10-28). 0.71.0 waits for npm (Registry validation queries npm) | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
 
@@ -24,14 +24,32 @@ them, and the release carries the 0.70.0 tarball as an asset.
 
 ## GitHub release assets
 
-The `v0.99.9` release contains (digests reported by the GitHub API; the HTML
+The `v0.99.10` release contains (digests reported by the GitHub API; the HTML
 digest equals the committed and locally tested `dist-template/index.html`):
 
 | Asset | Size | SHA-256 | Meaning |
 |---|---:|---|---|
-| `PowerScroll.html` | 3,145,019 bytes | `ea361775828a7be464f62bd8dda645e26f7ef1ae844c6b4ea7fb34bcdadc9f58` | Primary self-contained notebook application |
-| `PowerNote.html` | 3,145,019 bytes | `ea361775828a7be464f62bd8dda645e26f7ef1ae844c6b4ea7fb34bcdadc9f58` | Byte-identical compatibility alias for legacy updates |
-| `powerscroll-mcp.tgz` | 34,685 bytes | `dead4fb277afccee3dced9876eb39839bc221fe45f4b06a94c543111d84ce820` | MCP package snapshot, version `0.73.0` (committed `02feec8`, unchanged in v0.99.5 to v0.99.9); not on npm yet (npm serves `0.67.1`) |
+| `PowerScroll.html` | 3,144,961 bytes | `bbacd2c5e20ec1651d9f452507ebcc95a478f112276efeb53f82bab0b0a4f581` | Primary self-contained notebook application |
+| `PowerNote.html` | 3,144,961 bytes | `bbacd2c5e20ec1651d9f452507ebcc95a478f112276efeb53f82bab0b0a4f581` | Byte-identical compatibility alias for legacy updates |
+| `powerscroll-mcp.tgz` | 34,685 bytes | `dead4fb277afccee3dced9876eb39839bc221fe45f4b06a94c543111d84ce820` | MCP package snapshot, version `0.73.0` (committed `02feec8`, unchanged in v0.99.5 to v0.99.10); not on npm yet (npm serves `0.67.1`) |
+
+## Verified for v0.99.10
+
+- Owner report 2026-12-05: the hosted demo's default examples were poor. The
+  Pages demo is now the "Pulse" sample project (board, plan, diagrams,
+  standups, whiteboard; REQ-FILE-026 rewritten, T203), the storefront gained an
+  agent board section (REQ-SITE-006, T200). App fixes: `append_block` blocks
+  take their scroll's width (REQ-SCROLL-046, T266); saves keep `$$` and
+  `</script>` intact (REQ-FILE-034, T265). MCP unchanged.
+- Merged as PR #49 (`f2192b6`); `Build & Release` dispatched with tag
+  `v0.99.10` (run 47486983325), Pages 47486974508 and CI 47486974495
+  succeeded. Release non-draft and latest; both HTML assets 3,144,961 bytes,
+  sha256 `bbacd2c5...0b0a4f581`, equal to the committed `dist-template/index.html`.
+  MCP tarball `dead4fb2...bc221fe45` (0.73.0). Live HTML not fetched (proxy
+  refuses github.io).
+- Cloud campaign: 1086 passed, 3 failed: T198 and T234 passed on rerun (load
+  flakes), T191:120 fails on `main` too. PR CI green.
+- Showcase: https://claude.ai/artifact/NEZZTwh4V5fCNiKBHuzXLG
 
 ## Verified for v0.99.9
 
