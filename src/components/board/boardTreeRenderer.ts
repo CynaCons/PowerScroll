@@ -1,4 +1,4 @@
-import { nodeAt, R_LABEL, R_TOPIC, type TreeLayout, type TreeNode, type TreeRel } from '../../board/treeLayout';
+import { nodeAt, type TreeLayout, type TreeNode, type TreeRel } from '../../board/treeLayout';
 
 const DIM_ALPHA = 0.25;
 /** Inward mode: finished cards past each topic's newest few (REQ-BOARD-080). */
@@ -604,7 +604,7 @@ export class BoardTreeRenderer {
     if (!layout) return;
     const picked: Array<{ x: number; y: number; r: number }> = layout.nodes.filter((node) => node.topic === topic);
     const head = layout.nodes.find((node) => node.kind === 'topic' && node.topic === topic);
-    if (head) picked.push({ x: R_LABEL * Math.cos(head.angle), y: R_LABEL * Math.sin(head.angle), r: 4 });
+    if (head) picked.push({ x: layout.labelR * Math.cos(head.angle), y: layout.labelR * Math.sin(head.angle), r: 4 });
     this.userMoved = true;
     this.goTo(this.boundsTarget(picked, 3.2), true);
     this.invalidate();
@@ -943,7 +943,7 @@ export class BoardTreeRenderer {
         if (node.kind === 'topic') {
           const cos = Math.cos(node.angle);
           const sin = Math.sin(node.angle);
-          const to = showNames ? R_LABEL - 8 : R_TOPIC;
+          const to = showNames ? layout.labelR - 8 : layout.topicR;
           if (to > 24) {
             batch.stubs.moveTo(24 * cos, 24 * sin);
             batch.stubs.lineTo(to * cos, to * sin);
@@ -1560,8 +1560,9 @@ export class BoardTreeRenderer {
       if (node.kind !== 'topic' || node.topic === null) continue;
       const cos = Math.cos(node.angle);
       const sin = Math.sin(node.angle);
-      const midX = ((R_LABEL + R_TOPIC) / 2) * cos;
-      const midY = ((R_LABEL + R_TOPIC) / 2) * sin;
+      const { labelR, topicR } = layout;
+      const midX = ((labelR + topicR) / 2) * cos;
+      const midY = ((labelR + topicR) / 2) * sin;
       if (midX < vx0 - 60 || midX > vx1 + 60 || midY < vy0 - 60 || midY > vy1 + 60) continue;
       ctx.globalAlpha = spot && !spot[index] ? DIM_ALPHA : 1;
       const next = node.fault ? P.accent : P.ink;
@@ -1569,17 +1570,17 @@ export class BoardTreeRenderer {
         ctx.fillStyle = next;
         colour = next;
       }
-      const text = this.fitText(node.topic, R_TOPIC - 13 - (R_LABEL - 4));
+      const text = this.fitText(node.topic, topicR - 13 - (labelR - 4));
       ctx.save();
       // Names read outward along the branch; on the left half they flip so they are never upside down.
       if (cos >= 0) {
         ctx.rotate(node.angle);
         ctx.textAlign = 'right';
-        ctx.fillText(text, R_TOPIC - 13, 0);
+        ctx.fillText(text, topicR - 13, 0);
       } else {
         ctx.rotate(node.angle + Math.PI);
         ctx.textAlign = 'left';
-        ctx.fillText(text, -(R_TOPIC - 13), 0);
+        ctx.fillText(text, -(topicR - 13), 0);
       }
       ctx.restore();
     }

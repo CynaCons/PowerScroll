@@ -16,6 +16,9 @@ export const FRESH_DONE = 3;
 /** Inward mode: the ring of agents around the hub (REQ-BOARD-080). Its radius grows when the agents need more room. */
 export const R_CORE = 64;
 const CORE_SPACING = 32;
+/** Agents at the centre: room for a topic's name between the agent ring and the topic node (REQ-BOARD-081). */
+const CORE_NAME_GAP = 26;
+const CORE_TOPIC_GAP = 108;
 /** Ring index given to a card that sits in the agent ring, not on its branch. */
 const IN_CORE = 1 << 30;
 
@@ -94,6 +97,9 @@ export interface TreeRel {
 export interface TreeLayout {
   nodes: TreeNode[];
   radius: number;
+  /** Where the topic nodes sit, and where their names start (R_TOPIC and R_LABEL on the outward tree). */
+  topicR: number;
+  labelR: number;
   signature: string;
   grid: Map<number, number[]>;
   /** Unfinished same-topic dependencies between two shown cards: [from (must finish), to (waits)] node indices. */
@@ -299,6 +305,9 @@ function markProgress(nodes: TreeNode[], cards: BoardCard[], inward: boolean) {
   }
 }
 
+/** Agents at the centre: cards in progress or waiting, and any card a connected agent holds, sit on the agent ring. */
+const inCore = (item: Item) => item.card.column === 'doing' || item.card.column === 'waiting' || Boolean(item.agent);
+
 function place(topics: Topic[], signature: string, cards: BoardCard[], inward: boolean): TreeLayout {
   const nodes: TreeNode[] = [{
     key: 'hub', kind: 'hub', x: 0, y: 0, r: 22, angle: 0, parent: -1, topic: null,
@@ -306,6 +315,14 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
   }];
   const total = topics.reduce((sum, topic) => sum + 4 + topic.items.length, 0);
   let start = -Math.PI / 2;
+  // Agents at the centre: the topics come in to just outside the agent ring, their names between the two.
+  const coreCount = inward
+    ? topics.reduce((sum, topic) => sum + topic.items.filter(inCore).length, 0)
+    : 0;
+  const coreR = Math.max(R_CORE, (coreCount * CORE_SPACING) / (2 * Math.PI));
+  const topicR = inward ? coreR + CORE_TOPIC_GAP : R_TOPIC;
+  const labelR = inward ? coreR + CORE_NAME_GAP : R_LABEL;
+  const cardR = topicR + (R_CARD - R_TOPIC);
   // Inward: cards in progress or waiting leave their branch for the ring around the hub, in topic order.
   const core: Array<{ item: Item; topicIndex: number }> = [];
 
@@ -316,7 +333,7 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
     const topicIndex = nodes.length;
     const doneCount = topic.items.filter((item) => item.card.column === 'done').length;
     nodes.push({
-      key: topic.key, kind: 'topic', x: R_TOPIC * Math.cos(mid), y: R_TOPIC * Math.sin(mid), r: 8,
+      key: topic.key, kind: 'topic', x: topicR * Math.cos(mid), y: topicR * Math.sin(mid), r: 8,
       angle: mid, parent: 0, topic: topic.name, fault: topic.fault, checkTotal: 0, checkDone: 0,
       locked: false, crossDeps: 0, doneCount, cardCount: topic.items.length, span: width,
     });
@@ -325,7 +342,7 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
     // Inward: rank of each finished card, newest first, for the fade of older history.
     const doneRank = new Map<string, number>();
     if (inward) {
-      for (const item of topic.items) if (item.card.column === 'done') doneRank.set(item.card.id, doneRank.size);
+      for (const item of topic.items) if (item.card.column === 'done' && !inCore(item)) doneRank.set(item.card.id, doneRank.size);
     }
     const slotIndex = new Map(topic.items.map((item, i) => [item.card.id, i]));
     // Blockers that are drawn as arrows: same topic, not finished (archived cards are not items).
@@ -346,8 +363,7 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
     let pending = topic.items.map((_, i) => i);
     if (inward) {
       for (const i of pending) {
-        const { column } = topic.items[i].card;
-        if (column !== 'doing' && column !== 'waiting') continue;
+        if (!inCore(topic.items[i])) continue;
         core.push({ item: topic.items[i], topicIndex });
         // Counts as placed for the dependency ordering below, at the topic's angle.
         ringOf[i] = IN_CORE;
@@ -356,7 +372,7 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
       pending = pending.filter((i) => ringOf[i] < 0);
     }
     for (let ring = 0; pending.length; ring++) {
-      const radius = R_CARD + ring * DR;
+      const radius = cardR + ring * DR;
       const geometric = Math.max(1, Math.floor((radius * width * 0.88) / SP));
       const capacity = Math.max(1, Math.min(geometric, ring + 1));
       // Ready: every blocker sits in an earlier ring. A cycle is broken by taking the first pending card.
@@ -435,7 +451,7 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
   }
 
   if (core.length) {
-    const radius = Math.max(R_CORE, (core.length * CORE_SPACING) / (2 * Math.PI));
+    const radius = coreR;
     core.forEach(({ item, topicIndex }, k) => {
       const a = -Math.PI / 2 + (k * 2 * Math.PI) / core.length;
       const { card } = item;
@@ -472,7 +488,7 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
       }
     }
   });
-  return { nodes, radius, signature, grid, edges, related };
+  return { nodes, radius, topicR, labelR, signature, grid, edges, related };
 }
 
 /**

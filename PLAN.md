@@ -1977,6 +1977,13 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Agent ring around the hub, widening so cards never overlap; tail line to the topic [agent: claude]
 - [x] REQ-BOARD-080 amended, T264 updated, checks, release v0.99.8 [agent: claude]
 
+### v0.99.9 — Tree: every agent on the ring, topics close to it
+**Goal:** Owner report 2026-12-05 on v0.99.8: "Can we get the labels much closer to the center?" With agents at the centre, the topics stayed 218 out with an empty band between them and the agent ring. While the switch is on they now sit just outside the ring (108 beyond it, about 172 from the hub for up to 12 agents), names between ring and topic, branches moved in with them.
+- [x] Owner report 2026-12-05: labels much closer to the centre
+- [x] Owner report 2026-12-05: agents still on the outer circles; a connected agent holding a queued or finished card now joins the ring too [agent: claude]
+- [x] Topic and name radii come from the layout; inward they follow the agent ring [agent: claude]
+- [x] REQ-BOARD-081, T264, checks, release v0.99.9 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
