@@ -336,3 +336,7 @@ h2.display { font-size: clamp(28px, 3.2vw, 42px); }
   h1.display { font-size: clamp(34px, 9vw, 44px); }
   .tools tbody th, .network tbody th { white-space: normal; }
 }
+
+/* Two captures side by side under a wide one. */
+.frame-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; align-items: start; }
+@media (max-width: 860px) { .frame-pair { grid-template-columns: 1fr; } }

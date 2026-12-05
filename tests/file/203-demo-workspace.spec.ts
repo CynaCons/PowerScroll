@@ -10,34 +10,57 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
-import { waitForCanvasReady } from '../helpers';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
+import { preloadModule, waitForCanvasReady } from '../helpers';
 
 const DEMO = JSON.parse(fs.readFileSync(path.resolve('site/demo-workspace.json'), 'utf8'));
 
 test.describe('203 - Hosted demo notebook', () => {
-  test('the notebook showcases scrolls and the open canvas, and every block fits its band', async ({ page }) => {
+  test('the notebook showcases scrolls, a board, a plan and the open canvas, and every block fits its band', async ({ page }) => {
     const pages = DEMO.sections.flatMap((s: any) => s.pages.map((p: any) => ({ ...p, section: s.title })));
     const byTitle = (t: string) => pages.find((p: any) => p.title === t);
 
     const start = byTitle('Start here');
-    const telemetry = byTitle('Telemetry gateway');
-    const board = byTitle('Whiteboard');
-    expect(start && telemetry && board).toBeTruthy();
-    expect(start.scrolls.map((s: any) => s.title)).toEqual(['Your canvas', 'Agent workspace']);
-    expect(telemetry.scrolls.map((s: any) => s.title)).toEqual(['Requirements', 'Design']);
-    expect(board.settings?.backgroundMode).toBe('none');
-    expect(board.nodes.filter((n: any) => n.type === 'shape').length).toBeGreaterThanOrEqual(5);
-    expect((board.strokes ?? []).length).toBeGreaterThanOrEqual(2);
-    expect(telemetry.nodes.some((n: any) => n.type === 'shape' && n.data?.label?.text)).toBe(true);
-    expect((telemetry.strokes ?? []).length).toBeGreaterThanOrEqual(1);
+    const board = byTitle('Agent board');
+    const plan = byTitle('Release plan');
+    const arch = byTitle('Architecture');
+    const sketch = byTitle('Onboarding sketch');
+    expect(start && board && plan && arch && sketch).toBeTruthy();
+    expect(pages[0].title).toBe('Start here');
+    expect(start.scrolls.map((s: any) => s.title)).toEqual(['Welcome', 'Try it', 'Bring an agent']);
+
+    // The board shows agents at work: assignees, checklists, notes, a question and dependencies.
+    expect(board.kind).toBe('board');
+    const cards = board.board.cards;
+    expect(cards.length).toBeGreaterThanOrEqual(10);
+    for (const column of ['todo', 'doing', 'waiting', 'done']) expect(cards.some((c: any) => c.column === column)).toBe(true);
+    expect(new Set(cards.map((c: any) => c.assignee).filter(Boolean)).size).toBeGreaterThanOrEqual(3);
+    expect(cards.some((c: any) => c.question)).toBe(true);
+    expect(cards.some((c: any) => c.dependsOn?.length)).toBe(true);
+    expect(cards.some((c: any) => c.notes.length)).toBe(true);
+    expect(board.board.events.length).toBeGreaterThan(cards.length);
+
+    expect(plan.kind).toBe('plan');
+    expect(plan.plan.source).toMatch(/^### v\d+\.\d+\.\d+ - .+\(ACTIVE\)$/m);
+
+    expect(arch.nodes.filter((n: any) => n.type === 'diagram').length).toBeGreaterThanOrEqual(2);
+    expect(arch.nodes.some((n: any) => n.type === 'text' && n.data.text.includes('$$'))).toBe(true);
+    expect((arch.strokes ?? []).length).toBeGreaterThanOrEqual(1);
+
+    expect(sketch.settings?.backgroundMode).toBe('none');
+    expect(sketch.nodes.filter((n: any) => n.type === 'shape' && n.data.label?.text).length).toBeGreaterThanOrEqual(5);
+    expect(sketch.nodes.some((n: any) => n.data.shapeType === 'arrow' && n.data.startBinding && n.data.endBinding)).toBe(true);
+    expect((sketch.strokes ?? []).length).toBeGreaterThanOrEqual(2);
 
     // Every block on a page with named scrolls sits inside one band, and no
     // page still carries the "# Title" block create_page seeds by default
     // next to a heading of its own.
     await page.goto('/');
     await waitForCanvasReady(page);
+    await preloadModule(page, '/src/utils/pageLayout.ts');
     const fit = await page.evaluate(async (data) => {
-      const layout = await import('/src/utils/pageLayout.ts');
+      const layout = (window as any).__mods['/src/utils/pageLayout.ts'];
       const problems: string[] = [];
       for (const section of data.sections) {
         for (const p of section.pages) {
@@ -70,6 +93,7 @@ test.describe('203 - Hosted demo notebook', () => {
       const out: Record<string, number> = {};
       for (const section of data.sections) {
         for (const p of section.pages) {
+          if (p.kind === 'board' || p.kind === 'plan') continue;
           S.workspace.getState().setActivePage(section.id, p.id);
           S.canvas.getState().loadPageNodes(p.nodes ?? []);
           S.draw.getState().loadPageStrokes(p.strokes ?? []);
@@ -82,5 +106,28 @@ test.describe('203 - Hosted demo notebook', () => {
     }, DEMO);
     for (const [title, n] of Object.entries(counts)) expect(n, `${title} rendered nothing`).toBeGreaterThan(0);
     expect(errors).toEqual([]);
+  });
+
+  test('the Pages build moves board times to now at load, and the clock does not travel into a save', async ({ page }) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'demo-'));
+    const template = path.join(dir, 'template.html');
+    const out = path.join(dir, 'out.html');
+    fs.writeFileSync(template, '<!DOCTYPE html><html><head><script id="powernote-data" type="application/json">{}</script></head><body></body></html>');
+    execFileSync('node', ['scripts/build-pages-demo.mjs', template, 'site/demo-workspace.json', out]);
+    const html = fs.readFileSync(out, 'utf8');
+    // "$$" in the math block reaches the page as written.
+    expect(html).toContain('$$');
+
+    await page.setContent(html);
+    const state = await page.evaluate(() => {
+      const ws = JSON.parse(document.getElementById('powernote-data')!.textContent!);
+      const board = ws.sections.flatMap((s: any) => s.pages).find((p: any) => p.kind === 'board').board;
+      const latest = Math.max(...board.events.map((e: any) => e.at));
+      return { ago: Date.now() - latest, scripts: document.querySelectorAll('script').length };
+    });
+    expect(state.ago).toBeGreaterThan(0);
+    expect(state.ago).toBeLessThan(5 * 60_000);
+    // Only the data tag is left: a save serialises the live page.
+    expect(state.scripts).toBe(1);
   });
 });

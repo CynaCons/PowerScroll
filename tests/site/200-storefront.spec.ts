@@ -1,6 +1,6 @@
 /**
  * Test 200: Storefront — the landing page is a canvas of scrolls
- * Covers: REQ-SITE-001, REQ-SITE-002, REQ-SITE-003, REQ-SITE-004, REQ-SITE-005
+ * Covers: REQ-SITE-001, REQ-SITE-002, REQ-SITE-003, REQ-SITE-004, REQ-SITE-005, REQ-SITE-006
  *
  * The storefront is static HTML that GitHub Pages serves verbatim. The Vite
  * dev server serves the same files at /site/, which is what the page needs:
@@ -93,6 +93,10 @@ test.describe('200 - Storefront', () => {
     for (const src of shots) expect(fs.existsSync(path.resolve('site', src!))).toBe(true);
     const natural = await page.locator('img.frame-image').evaluateAll((imgs) => imgs.map((img) => (img as HTMLImageElement).naturalWidth));
     for (const width of natural) expect(width).toBeGreaterThan(0);
+
+    // The agent board and the plan page are shown, and the tools table lists the board tools.
+    await expect(page.locator('#board img.frame-image')).toHaveCount(3);
+    await expect(page.locator('table.tools')).toContainText('card_claim');
 
     // Both families ship with the site (no Google Fonts request) and must actually load.
     const loaded = await page.evaluate(async () => {

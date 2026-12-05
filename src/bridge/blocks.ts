@@ -13,7 +13,7 @@
  */
 
 import type { CanvasNode, ScrollRecord, TextNodeData } from '../types/data';
-import { A4_WIDTH, MIN_TEXT_HEIGHT, columnAt, columnLeft } from '../utils/pageLayout';
+import { A4_WIDTH, MIN_TEXT_HEIGHT, columnAt, columnLeft, columnWidth } from '../utils/pageLayout';
 import { defaultTextOptions } from '../utils/defaults';
 import { generateId } from '../utils/ids';
 import { measureMarkdownHeight } from '../utils/renderMarkdown';
@@ -106,13 +106,16 @@ export function createBlockNode(
   scrolls?: readonly ScrollRecord[],
 ): CanvasNode {
   const data: TextNodeData = { ...defaultTextOptions, text: markdown };
+  // As wide as the scroll it lands in (REQ-SCROLL-046): a narrowed scroll used to
+  // get A4-wide blocks that ran into the next one.
+  const width = columnWidth(column, scrolls);
   return {
     id: generateId(),
     type: 'text',
     x: columnX(column, scrolls),
     y: nextBlockY(existing, column, scrolls),
-    width: A4_WIDTH,
-    height: blockHeight(markdown, A4_WIDTH, data),
+    width,
+    height: blockHeight(markdown, width, data),
     layer: 3,
     data,
   };

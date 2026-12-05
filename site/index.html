@@ -30,6 +30,7 @@
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#canvas">Canvas</a>
+        <a href="#board">Board</a>
         <a href="#file">The file</a>
         <a href="#agents">Agents</a>
         <a href="#privacy">Privacy</a>
@@ -50,13 +51,13 @@
               <div class="scroll-handle" role="separator" aria-orientation="vertical" aria-label="Resize the Start here scroll" tabindex="0" aria-valuemin="280" aria-valuemax="900" data-testid="scroll-handle"></div>
             </div>
             <div class="scroll-body">
-              <h1 class="display display-hero">A visual notebook in <span class="machine">one&nbsp;HTML&nbsp;file</span>.</h1>
-              <p class="lede">Pages and named scrolls on an infinite canvas. Markdown, ink, images and diagrams that stay editable. Press Ctrl+S and the whole thing, editor included, is written to a file on your disk. A local AI agent can work in the notebook you are looking at.</p>
+              <h1 class="display display-hero">A visual notebook in <span class="machine">one HTML&nbsp;file</span>.</h1>
+              <p class="lede">Pages and named scrolls on an infinite canvas. Markdown, ink, images and diagrams that stay editable. A board where your AI agents claim cards and ask you questions. Press Ctrl+S and the whole thing, editor included, is written to a file on your disk.</p>
               <div class="actions">
                 <a class="button" href="./app/" data-testid="hero-open">Open the notebook</a>
                 <a class="button button-quiet" href="https://github.com/CynaCons/PowerScroll/releases/latest/download/PowerScroll.html" data-testid="hero-download">Download PowerScroll.html</a>
               </div>
-              <p class="fine">Free under MIT. No account. Works offline. Chrome and Edge save straight to disk.</p>
+              <p class="fine">Free under MIT. No account. Works offline. The hosted notebook opens on a sample project, so there is something to explore.</p>
             </div>
           </article>
 
@@ -100,7 +101,7 @@
                 <li>Append, move and edit blocks</li>
                 <li>Create and resize scrolls</li>
                 <li>Draw editable diagrams from PlantUML, Mermaid, SVG or draw.io</li>
-                <li>Insert images and save the notebook</li>
+                <li>Claim cards on the agent board, tick checklists and ask you questions</li>
               </ul>
               <a class="text-link" href="#agents">See the tools</a>
             </div>
@@ -116,13 +117,40 @@
           <p class="section-lede">Sections and pages give the notebook a spine. Inside a page, named scrolls stand side by side on an infinite canvas, each an independent vertical workstream.</p>
         </div>
         <figure class="frame">
-          <div class="frame-band"><span class="frame-title">Examples › Telemetry gateway</span><span class="badge">captured from the app</span></div>
-          <img src="./assets/canvas-workspace.png" alt="The PowerScroll window: the notebook outline on the left, and a page with two scrolls named Requirements and Design. Requirements holds markdown with a checklist and a table; Design holds an editable PlantUML component diagram, labelled shapes joined by a bound arrow, and a pen stroke." class="frame-image frame-image-wide" loading="lazy" />
+          <div class="frame-band"><span class="frame-title">Pulse › Architecture</span><span class="badge">captured from the app</span></div>
+          <img src="./assets/canvas-workspace.png" alt="The PowerScroll window: the notebook outline on the left listing sections, pages and their scrolls, and an Architecture page with two scrolls named Overview and Check pipeline. Overview holds markdown and an editable Mermaid flowchart; Check pipeline holds a Mermaid sequence drawn as native shapes and a numbered list of rules." class="frame-image frame-image-wide" loading="lazy" />
         </figure>
         <div class="claims">
           <div class="claim"><h3>Sections and pages</h3><p>The hierarchy you know from OneNote. The sidebar shows the outline of every scroll on the page, and search and replace work across the notebook.</p></div>
           <div class="claim"><h3>Named scrolls</h3><p>Each scroll is a resizable column with its own title. Widen one and the others keep their place. Give a scroll to a topic, a week, or an agent.</p></div>
           <div class="claim"><h3>Blocks of every kind</h3><p>Markdown with tables, checklists and math. Pressure ink with an eraser that cuts strokes. Images with crop and rotate. Shapes with labels, and arrows that stay attached when you move things.</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="board" aria-labelledby="board-title">
+        <div class="section-head">
+          <span class="badge">Agent board</span>
+          <h2 id="board-title" class="display">See what every agent is doing.</h2>
+          <p class="section-lede">A board page is a kanban your agents work through the same bridge. They claim cards, tick checklists, leave notes and stop to ask you when they need a decision. You read it as cards, as a tree around the work, or as one lane per agent.</p>
+        </div>
+        <figure class="frame">
+          <div class="frame-band"><span class="frame-title">Pulse › Agent board · Cards</span><span class="badge">captured from the app</span></div>
+          <img src="./assets/board-cards.png" alt="An agent board with To do, In progress, Waiting for feedback and Done columns grouped into label lanes. A card waiting for feedback asks: Which DNS provider should I support first, Cloudflare or Route 53? An activity panel on the right lists what claude, gemini and aider did in the last minutes." class="frame-image" loading="lazy" />
+        </figure>
+        <div class="frame-pair">
+          <figure class="frame">
+            <div class="frame-band"><span class="frame-title">Lanes: one per agent</span><span class="badge">captured from the app</span></div>
+            <img src="./assets/board-lanes.png" alt="The Lanes view: claude, gemini and aider each working on one card, with a progress bar for its checklist and the cards they finished trailing to the left." class="frame-image" loading="lazy" />
+          </figure>
+          <figure class="frame">
+            <div class="frame-band"><span class="frame-title">Pulse › Release plan</span><span class="badge">captured from the app</span></div>
+            <img src="./assets/plan-page.png" alt="A plan page drawing a PLAN.md as an iteration rail: two version groups with progress bars, the current iteration Public page with its tasks and owners, and a badge saying 2 need you." class="frame-image" loading="lazy" />
+          </figure>
+        </div>
+        <div class="claims">
+          <div class="claim"><h3>Needs me</h3><p>A card with a question waits for you, and one toggle shows only those. Answer in the card and the agent picks it up on its next look.</p></div>
+          <div class="claim"><h3>Cards, tree and lanes</h3><p>The same board three ways: columns for planning, a tree of topics with what moved just now, and a lane per agent with what it holds and what it finished.</p></div>
+          <div class="claim"><h3>Plans beside the work</h3><p>A plan page reads a PLAN.md and draws it as an iteration rail. Link the file and it follows every edit your agents make to it.</p></div>
         </div>
       </section>
 
@@ -182,6 +210,7 @@
               <tr><th scope="row">Read</th><td><code>list_pages</code> <code>read_page</code> <code>get_block</code> <code>read_diagram</code> <code>read_image</code> <code>list_scrolls</code></td><td>The visible notebook, block by block, with positions and scroll membership.</td></tr>
               <tr><th scope="row">Write</th><td><code>append_block</code> <code>insert_block</code> <code>update_block</code> <code>move_block</code> <code>insert_image</code> <code>create_page</code> <code>create_scroll</code> <code>resize_scroll</code></td><td>Ordinary canvas objects that you can drag, edit and undo like your own.</td></tr>
               <tr><th scope="row">Diagrams</th><td><code>create_diagram_plantuml</code> <code>create_diagram_mermaid</code> <code>create_diagram_svg</code> <code>create_diagram_drawio</code> <code>fit_diagram</code></td><td>Native editable diagrams, built from source into shapes and labels on the canvas.</td></tr>
+              <tr><th scope="row">Board</th><td><code>board_read</code> <code>board_updates</code> <code>card_create</code> <code>card_claim</code> <code>card_move</code> <code>card_check</code> <code>card_note</code> <code>card_update</code></td><td>Cards on a board page: claim one, work its checklist, leave notes, ask the owner a question.</td></tr>
               <tr><th scope="row">File</th><td><code>save_notebook</code> <code>set_background</code> <code>rename_notebook</code> <code>check_update</code></td><td>The same save path you use. One agent holds the write lease at a time; reads never block.</td></tr>
             </tbody>
           </table>

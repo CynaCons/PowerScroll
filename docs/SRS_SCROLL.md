@@ -101,6 +101,7 @@ past it.
 | REQ-SCROLL-043 | A card shall retain a clipped 3 px ink progress rule whose width follows reading position in that scroll. | Must | T208 |
 | REQ-SCROLL-044 | Scroll-mode page boundaries shall use 16 canvas-unit background-colour sheet gaps with rounded sheet corners and no legacy separator caps or rules. | Must | T101, T208 |
 | REQ-SCROLL-045 | Scroll-mode sheet gaps shall show centred mono page numbers from page 2 onward when zoom is at least 30%. | Must | T101, T208 |
+| REQ-SCROLL-046 | A block an agent adds with `append_block` shall be as wide as the scroll it lands in, so a narrowed scroll never gets a block that runs into the next one | Must | T266 |
 
 Vertical position is never snapped: blocks stack freely down a band, and
 snapping y would fight that.
