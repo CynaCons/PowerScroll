@@ -11,7 +11,7 @@ const SHOW_ITEMS: Array<{ key: keyof TreeShow; label: string }> = [
   { key: 'now', label: '"Now" marks on each branch' },
   { key: 'ready', label: 'Ready-next markers' },
   { key: 'trail', label: 'Agent trail' },
-  { key: 'inward', label: 'Newest work near the centre' },
+  { key: 'inward', label: 'Agents at the centre' },
 ];
 
 function readShow(): TreeShow {
@@ -158,7 +158,7 @@ export function BoardTree({ cards, recentKey = null, events, quietCardIds, agent
                 <label
                   key={item.key}
                   className="board-tree__option"
-                  title={item.key === 'now' && show.inward ? 'Only on the outward tree: inward, live work sits before finished work' : undefined}
+                  title={item.key === 'now' && show.inward ? 'Only on the outward tree' : undefined}
                 >
                   <input
                     type="checkbox"
