@@ -1,11 +1,13 @@
 /**
  * Test 264: agents at the centre.
- * Covers: REQ-BOARD-080
+ * Covers: REQ-BOARD-080, REQ-BOARD-081
  *
  * Owner request 2026-12-04: "a mode for the tree where new agents are pushing toward the
  * center and not outwards" (v0.99.7: live work first on each branch, older finished work
  * faded). Owner report 2026-12-05: the agents themselves should operate at the centre,
  * "like sperms around an ovule/egg"; owner pick: a ring of agents around the hub.
+ * Owner report 2026-12-05: "Can we get the labels much closer to the center?": the topics and
+ * their names come in to just outside the agent ring.
  * Driven through the Show menu and `window.__POWERNOTE_BOARD_TREE__`.
  */
 import { expect, test, type Page } from '@playwright/test';
@@ -90,7 +92,10 @@ test('agents at the centre: live cards ring the hub, history newest to oldest ou
   expect(ringOf(list, 'ask')).toBeCloseTo(ringOf(list, 'work'), 0);
   const topic = (await page.evaluate(() => (window as any).__POWERNOTE_BOARD_TREE__.nodes()) as Node[]).find((node) => node.kind === 'topic')!;
   const live = Math.max(ringOf(list, 'ask'), ringOf(list, 'work'));
-  expect(live).toBeLessThan(Math.hypot(topic.x, topic.y) / 2);
+  // The topics come in to just outside the agent ring (outward they sit at 218).
+  const topicD = Math.hypot(topic.x, topic.y);
+  expect(topicD).toBeLessThan(200);
+  expect(topicD).toBeGreaterThan(live + 60);
   // Their tail runs back to their topic.
   const all = (await page.evaluate(() => (window as any).__POWERNOTE_BOARD_TREE__.nodes())) as Array<Node & { key: string; parent: number }>;
   const topicIndex = all.findIndex((node) => node.kind === 'topic');
@@ -128,5 +133,38 @@ test('agents at the centre: live cards ring the hub, history newest to oldest ou
   await page.getByTestId('board-tree-show-inward').uncheck();
   await expect(page.getByTestId('board-tree-show-now')).toBeEnabled();
   await expect.poll(async () => (await cardsByRadius(page))[0].cardId).toBe('d1');
+  const back = (await page.evaluate(() => (window as any).__POWERNOTE_BOARD_TREE__.nodes()) as Node[]).find((node) => node.kind === 'topic')!;
+  expect(Math.round(Math.hypot(back.x, back.y))).toBe(218);
   expect((await cardsByRadius(page)).some((node) => node.aged)).toBe(false);
+});
+
+test('agents at the centre: an agent holding a queued or finished card is on the ring too', async ({ page }) => {
+  // Owner report 2026-12-05: "the agents are still on the outer circles ... Agents should be in inner circles".
+  const boardId = await openBoard(page);
+  await seed(page, boardId);
+  await page.evaluate((id) => {
+    const store = (window as any).__POWERNOTE_STORES__.workspace.getState();
+    store.updateBoard(id, (board: any) => ({
+      ...board,
+      cards: board.cards.map((card: any) => (card.id === 'q1' ? { ...card, assignee: 'feature-3' } : card.id === 'd6' ? { ...card, assignee: 'feature-4' } : card)),
+    }));
+    const presence = (window as any).__POWERNOTE_AGENT_PRESENCE__.getState();
+    presence.recordAction('feature-3', { cardId: 'q1', boardId: id });
+    presence.recordAction('feature-4', { cardId: 'd6', boardId: id });
+  }, boardId);
+  await page.getByTestId('board-view-tree').click();
+  await expect(page.getByTestId('board-tree')).toBeVisible();
+  await page.getByTestId('board-tree-show').click();
+  await page.getByTestId('board-tree-show-inward').check();
+  await page.keyboard.press('Escape');
+
+  await expect.poll(async () => (await cardsByRadius(page)).slice(0, 4).map((node) => node.cardId).sort())
+    .toEqual(['ask', 'd6', 'q1', 'work']);
+  const list = await cardsByRadius(page);
+  const ring = list.slice(0, 4).map((node) => node.d);
+  expect(Math.max(...ring) - Math.min(...ring)).toBeLessThan(1);
+  // The other finished cards keep their order and fade: d5 is now the newest one on the branch.
+  const byId = new Map(list.map((node) => [node.cardId, node]));
+  for (const id of ['d5', 'd4', 'd3']) expect(byId.get(id)!.aged).toBe(false);
+  expect(byId.get('d2')!.aged).toBe(true);
 });
