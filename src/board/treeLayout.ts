@@ -13,14 +13,25 @@ const GRID_SLACK = 8;
 
 /** Inward mode (REQ-BOARD-080): each topic keeps this many newest finished cards at full ink; older ones fade. */
 export const FRESH_DONE = 3;
-/** Inward mode: the ring of agents around the hub (REQ-BOARD-080). Its radius grows when the agents need more room. */
-export const R_CORE = 64;
-const CORE_SPACING = 32;
-/** Agents at the centre: room for a topic's name between the agent ring and the topic node (REQ-BOARD-081). */
-const CORE_NAME_GAP = 26;
-const CORE_TOPIC_GAP = 108;
-/** Ring index given to a card that sits in the agent ring, not on its branch. */
-const IN_CORE = 1 << 30;
+/**
+ * Agents at the centre (REQ-BOARD-080, -081): topic nodes sit close to the hub and each topic's
+ * agents sit right after its node. These are the smallest distances; a crowded board widens them.
+ */
+const IN_TOPIC_R = 110;
+const IN_LABEL_R = 30;
+/** Room for a topic's name between where it starts and the topic node. */
+const IN_NAME_ROOM = 64;
+/** Centre-to-centre distance between two topic nodes, and between two lines of topic names. */
+const IN_TOPIC_GAP = 26;
+const IN_NAME_GAP = 14;
+/** From a topic node to its first ring of cards. */
+const IN_FIRST_RING = 40;
+/** Inward: live cards of a topic should fit in this many rings right after it. */
+const IN_LIVE_RINGS = 2;
+/** Inward: at most this share of the circle is set aside for live work. */
+const IN_LIVE_SHARE = 0.7;
+/** Inward: the topic circle may widen up to this radius to make room for live work. */
+const IN_TOPIC_MAX = 170;
 
 export const NO_LABEL_TOPIC = 'No label';
 const NO_LABEL_KEY = 't:__none__';
@@ -305,29 +316,63 @@ function markProgress(nodes: TreeNode[], cards: BoardCard[], inward: boolean) {
   }
 }
 
-/** Agents at the centre: cards in progress or waiting, and any card a connected agent holds, sit on the agent ring. */
-const inCore = (item: Item) => item.card.column === 'doing' || item.card.column === 'waiting' || Boolean(item.agent);
+/** Live work: a card in progress or waiting, or any card a connected agent holds. Inward it comes right after its topic. */
+const isLive = (item: Item) => item.card.column === 'doing' || item.card.column === 'waiting' || Boolean(item.agent);
+
+/**
+ * Inward geometry for a board: each topic's share of the circle (no topic narrower than
+ * IN_TOPIC_GAP at its node), where the topic nodes sit and where their names start. Names
+ * start further out when topics are many, so neighbouring names never touch near the hub.
+ */
+function inwardGeometry(weights: number[], liveCounts: number[]) {
+  const n = weights.length;
+  let topicR = Math.max(IN_TOPIC_R, (n * IN_TOPIC_GAP) / (2 * Math.PI * 0.9));
+  let shares = weights;
+  let labelR = IN_LABEL_R;
+  for (let pass = 0; pass < 6; pass++) {
+    const gap = IN_TOPIC_GAP / (2 * Math.PI * topicR);
+    // A topic's live cards should fit in its first IN_LIVE_RINGS rings: that sets its least share.
+    const ringLength = 2 * Math.PI * (topicR + IN_FIRST_RING) * 0.88;
+    const need = liveCounts.map((count) => (Math.ceil(count / IN_LIVE_RINGS) * 1.7 * SP + 1) / ringLength);
+    const needSum = need.reduce((acc, value) => acc + value, 0);
+    // Too much live work for the circle: widen the core a little, then let live work take more rings.
+    if (needSum > IN_LIVE_SHARE && topicR < IN_TOPIC_MAX) {
+      topicR = Math.min(IN_TOPIC_MAX, topicR * Math.sqrt(needSum / IN_LIVE_SHARE) + 1);
+      continue;
+    }
+    const scale = needSum > IN_LIVE_SHARE ? IN_LIVE_SHARE / needSum : 1;
+    const least = need.map((value) => Math.max(gap, value * scale));
+    shares = weights;
+    for (let step = 0; step < 24; step++) {
+      const sum = shares.reduce((acc, value) => acc + value, 0);
+      shares = weights.map((value, i) => Math.max(value, least[i] * sum));
+    }
+    const sum = shares.reduce((acc, value) => acc + value, 0);
+    const narrowest = (2 * Math.PI * Math.min(...shares)) / sum;
+    labelR = Math.max(IN_LABEL_R, IN_NAME_GAP / narrowest);
+    if (topicR >= labelR + IN_NAME_ROOM) break;
+    topicR = labelR + IN_NAME_ROOM;
+  }
+  return { shares, topicR, labelR };
+}
 
 function place(topics: Topic[], signature: string, cards: BoardCard[], inward: boolean): TreeLayout {
   const nodes: TreeNode[] = [{
     key: 'hub', kind: 'hub', x: 0, y: 0, r: 22, angle: 0, parent: -1, topic: null,
     fault: false, checkTotal: 0, checkDone: 0, locked: false, crossDeps: 0,
   }];
-  const total = topics.reduce((sum, topic) => sum + 4 + topic.items.length, 0);
+  const weights = topics.map((topic) => 4 + topic.items.length);
+  const liveCounts = topics.map((topic) => topic.items.filter(isLive).length);
+  const geometry = inward && topics.length ? inwardGeometry(weights, liveCounts) : null;
+  const shares = geometry?.shares ?? weights;
+  const total = shares.reduce((sum, value) => sum + value, 0);
+  const topicR = geometry?.topicR ?? R_TOPIC;
+  const labelR = geometry?.labelR ?? R_LABEL;
+  const cardR = geometry ? topicR + IN_FIRST_RING : R_CARD;
   let start = -Math.PI / 2;
-  // Agents at the centre: the topics come in to just outside the agent ring, their names between the two.
-  const coreCount = inward
-    ? topics.reduce((sum, topic) => sum + topic.items.filter(inCore).length, 0)
-    : 0;
-  const coreR = Math.max(R_CORE, (coreCount * CORE_SPACING) / (2 * Math.PI));
-  const topicR = inward ? coreR + CORE_TOPIC_GAP : R_TOPIC;
-  const labelR = inward ? coreR + CORE_NAME_GAP : R_LABEL;
-  const cardR = topicR + (R_CARD - R_TOPIC);
-  // Inward: cards in progress or waiting leave their branch for the ring around the hub, in topic order.
-  const core: Array<{ item: Item; topicIndex: number }> = [];
 
-  for (const topic of topics) {
-    const width = (2 * Math.PI * (4 + topic.items.length)) / total;
+  for (const [topicNo, topic] of topics.entries()) {
+    const width = (2 * Math.PI * shares[topicNo]) / total;
     const mid = start + width / 2;
     start += width;
     const topicIndex = nodes.length;
@@ -342,7 +387,7 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
     // Inward: rank of each finished card, newest first, for the fade of older history.
     const doneRank = new Map<string, number>();
     if (inward) {
-      for (const item of topic.items) if (item.card.column === 'done' && !inCore(item)) doneRank.set(item.card.id, doneRank.size);
+      for (const item of topic.items) if (item.card.column === 'done' && !isLive(item)) doneRank.set(item.card.id, doneRank.size);
     }
     const slotIndex = new Map(topic.items.map((item, i) => [item.card.id, i]));
     // Blockers that are drawn as arrows: same topic, not finished (archived cards are not items).
@@ -360,30 +405,27 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
     const angleOf = new Float64Array(count);
 
     let previous = [{ index: topicIndex, a: mid }];
+    // Inward: live work first, so the agents sit right after their topic; the rest keeps its order.
+    const live = topic.items.map((item) => inward && isLive(item));
     let pending = topic.items.map((_, i) => i);
-    if (inward) {
-      for (const i of pending) {
-        if (!inCore(topic.items[i])) continue;
-        core.push({ item: topic.items[i], topicIndex });
-        // Counts as placed for the dependency ordering below, at the topic's angle.
-        ringOf[i] = IN_CORE;
-        angleOf[i] = mid;
-      }
-      pending = pending.filter((i) => ringOf[i] < 0);
-    }
+    if (inward) pending = [...pending.filter((i) => live[i]), ...pending.filter((i) => !live[i])];
     for (let ring = 0; pending.length; ring++) {
       const radius = cardR + ring * DR;
       const geometric = Math.max(1, Math.floor((radius * width * 0.88) / SP));
-      const capacity = Math.max(1, Math.min(geometric, ring + 1));
+      // Live rings fill as far as the topic's wedge allows; history fans out one more card per ring.
+      const liveRing = live[pending[0]];
+      const capacity = liveRing ? geometric : Math.max(1, Math.min(geometric, ring + 1));
       // Ready: every blocker sits in an earlier ring. A cycle is broken by taking the first pending card.
       let ready = pending.filter((i) => drawn[i].every((j) => ringOf[j] >= 0));
       if (!ready.length) ready = [pending[0]];
       // Waiting cards go first so an arrow runs to the next ring; a fan may use the whole ring.
-      const order = [...ready.filter((i) => drawn[i].length), ...ready.filter((i) => !drawn[i].length)];
+      let order = [...ready.filter((i) => drawn[i].length), ...ready.filter((i) => !drawn[i].length)];
+      // Inward: live work and history never share a ring, and live work goes first.
+      if (inward) order = order.some((i) => live[i]) ? order.filter((i) => live[i]) : order;
       const row: Array<{ i: number; slots: number; big: boolean }> = [];
       let used = 0;
       for (const i of order) {
-        const big = topic.items[i].card.column === 'doing' || topic.items[i].card.column === 'waiting';
+        const big = topic.items[i].card.column === 'doing' || topic.items[i].card.column === 'waiting' || live[i];
         const slots = big ? 1.7 : 1;
         if (row.length && used + slots > (drawn[i].length ? geometric : capacity)) break;
         row.push({ i, slots, big });
@@ -437,7 +479,7 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
           ...base, key: card.id, kind: 'card', r: big ? 12 : aged ? Math.max(3, 6 - (rank - FRESH_DONE + 1) * 0.5) : 6,
           cardId: card.id, state: card.column, aged,
           fault: item.fault, checkDone: done, checkTotal: checks, number: card.number, title: card.title,
-          initials: card.column === 'doing' || card.column === 'waiting' ? initialsOf(card.assignee) : undefined,
+          initials: big ? initialsOf(card.assignee) : undefined,
           agent: item.agent,
         });
         current.push({ index: nodes.length - 1, a });
@@ -448,22 +490,6 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
       pending = pending.filter((i) => ringOf[i] < 0);
       previous = current;
     }
-  }
-
-  if (core.length) {
-    const radius = coreR;
-    core.forEach(({ item, topicIndex }, k) => {
-      const a = -Math.PI / 2 + (k * 2 * Math.PI) / core.length;
-      const { card } = item;
-      const [done, checks] = checkCounts(card);
-      nodes.push({
-        key: card.id, kind: 'card', x: radius * Math.cos(a), y: radius * Math.sin(a), r: 12, angle: a,
-        // The line back to the topic is the agent's tail.
-        parent: topicIndex, topic: nodes[topicIndex].topic, cardId: card.id, state: card.column, aged: false,
-        fault: item.fault, checkDone: done, checkTotal: checks, number: card.number, title: card.title,
-        initials: initialsOf(card.assignee), agent: item.agent, locked: false, crossDeps: 0,
-      });
-    });
   }
 
   const { edges, related } = linkDependencies(nodes, cards);
