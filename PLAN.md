@@ -1994,6 +1994,14 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Landing page: agent board section, fresh captures, board tools in the table; README captures (REQ-SITE-006) [agent: claude]
 - [x] REQ-FILE-026 rewritten, T203 and T200 updated, checks, release v0.99.10 [agent: claude]
 
+### v0.99.11 — Tree: labels at the hub, agents at their label
+**Goal:** Owner spec 2026-12-05: "There should be a center. Very next to the center should be labels per topic, and then just next to it should be the agents when they are working. All the previous tasks, they push outwards." Prototype https://claude.ai/artifact/QxHqwNP2EoWhqCXSYdEG6T confirmed 2026-12-06, with the report that on his board "all agents are stuck on one circle very far from center": the v0.99.9 ring grew with the number of agents (about 194 out with 38 live cards, topics at about 302). The ring is gone: topics sit right next to the hub, each topic's live cards fill the first rings of its own branch, history goes outward.
+- [x] Owner spec 2026-12-05 / confirmation 2026-12-06: labels next to the hub, agents at their label, robust on a real board
+- [x] Reproduced on a 24-topic, 543-card board with 38 live cards [agent: claude]
+- [x] Inward geometry: topic circle 110 (up to 170 when live work needs room), wedges wide enough for each topic's agents in two rings, names spaced so they never touch [agent: claude]
+- [x] Agent tags: drop " · working" when crowded and never draw one tag over another [agent: claude]
+- [x] REQ-BOARD-080/081 rewritten, T264 rewritten with a big-board stress test, checks, release v0.99.11 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 

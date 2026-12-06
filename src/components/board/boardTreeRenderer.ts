@@ -1458,29 +1458,44 @@ export class BoardTreeRenderer {
       const sy = this.ry[i] * k + view.y;
       if (sx < 0 || sx > this.W || sy < 0 || sy > this.H) continue;
       const faulty = node.fault;
-      // A working agent says so on its tag, as in the mockups: "feat-1 · working".
-      const text = this.fitText(agent.live && !faulty ? `${agent.name} · working` : agent.name, TAG_MAX_TEXT);
-      const w = this.width(text) + TAG_PAD * 2;
+      // A working agent says so on its tag, as in the mockups: "feat-1 · working". When crowded,
+      // the tag drops the " · working"; when even that would cover another tag it is left out
+      // (the ring colour and initials still say who it is), unless it is the spotlit agent.
+      const full = agent.live && !faulty ? `${agent.name} · working` : agent.name;
       const reach = (radii.get(i) ?? 0) + 2;
-      const boxes = offsets.map((offset) => {
-        const a = node.angle + offset;
-        const cos = Math.cos(a);
-        const sin = Math.sin(a);
-        const half = Math.abs(cos) * w / 2 + Math.abs(sin) * TAG_H / 2;
-        const cx = sx + cos * (reach + half);
-        const cy = sy + sin * (reach + half);
-        return { x: cx - w / 2, y: cy - TAG_H / 2 };
-      });
-      const inside = (box: { x: number; y: number }) =>
-        box.x >= 2 && box.y >= 2 && box.x + w <= this.W - 2 && box.y + TAG_H <= this.H - 2;
-      const free = (box: { x: number; y: number }, tagsOnly: boolean) =>
-        inside(box) && !taken(box.x - 1, box.y - 1, box.x + w + 1, box.y + TAG_H + 1, tagsOnly);
-      const box = boxes.find((candidate) => free(candidate, false))
-        ?? boxes.find((candidate) => free(candidate, true))
-        ?? {
-          x: Math.max(2, Math.min(this.W - w - 2, boxes[0].x)),
-          y: Math.max(2, Math.min(this.H - TAG_H - 2, boxes[0].y)),
-        };
+      const fit = (label: string) => {
+        const w = this.width(label) + TAG_PAD * 2;
+        const boxes = offsets.map((offset) => {
+          const a = node.angle + offset;
+          const cos = Math.cos(a);
+          const sin = Math.sin(a);
+          const half = Math.abs(cos) * w / 2 + Math.abs(sin) * TAG_H / 2;
+          const cx = sx + cos * (reach + half);
+          const cy = sy + sin * (reach + half);
+          return { x: cx - w / 2, y: cy - TAG_H / 2 };
+        });
+        const inside = (box: { x: number; y: number }) =>
+          box.x >= 2 && box.y >= 2 && box.x + w <= this.W - 2 && box.y + TAG_H <= this.H - 2;
+        const free = (box: { x: number; y: number }, tagsOnly: boolean) =>
+          inside(box) && !taken(box.x - 1, box.y - 1, box.x + w + 1, box.y + TAG_H + 1, tagsOnly);
+        return { w, boxes, clear: boxes.find((b) => free(b, false)), near: boxes.find((b) => free(b, true)) };
+      };
+      let text = this.fitText(full, TAG_MAX_TEXT);
+      let tried = fit(text);
+      if (!tried.clear && full !== agent.name) {
+        const short = fit(this.fitText(agent.name, TAG_MAX_TEXT));
+        if (short.clear || (!tried.near && short.near)) {
+          text = this.fitText(agent.name, TAG_MAX_TEXT);
+          tried = short;
+        }
+      }
+      const { w, boxes } = tried;
+      const picked = tried.clear ?? tried.near;
+      if (!picked && agent.name !== this.spotlight) continue;
+      const box = picked ?? {
+        x: Math.max(2, Math.min(this.W - w - 2, boxes[0].x)),
+        y: Math.max(2, Math.min(this.H - TAG_H - 2, boxes[0].y)),
+      };
       mark(box.x - 1, box.y - 1, box.x + w + 1, box.y + TAG_H + 1, undefined, 2);
 
       ctx.globalAlpha = spot && !spot[i] ? DIM_ALPHA : 1;
