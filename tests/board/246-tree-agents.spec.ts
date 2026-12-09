@@ -4,7 +4,7 @@
  *
  * Owner request 2026-11-14: "in the tree I don't see where the agents are working". A task an agent
  * holds is ringed in the agent's colour and carries its name; one it acted on in the last minute
- * has a comet circling it (REQ-BOARD-055, constant since 2026-11-26). Presence is faked the way T215 does it: bridge calls under an actor name.
+ * has a pulsing ring (REQ-BOARD-055, constant since 2026-11-26). Presence is faked the way T215 does it: bridge calls under an actor name.
  */
 import { expect, test, type Page } from '@playwright/test';
 import { runBridge, stubBridgeUrl, waitForBridgeReady, waitForCanvasReady } from '../helpers';
@@ -101,7 +101,7 @@ test('a live agent animates the ring at a low frame rate', async ({ page }) => {
   expect(frames).toBeLessThan(20);
 });
 
-test('with no live agent nothing animates, and the comet stops ten minutes after the last action', async ({ page }) => {
+test('with no live agent nothing animates, and the pulse stops ten minutes after the last action', async ({ page }) => {
   const boardId = await openBoard(page);
   await claim(page, boardId, 'Parser', 'feature-1');
   await showTree(page);

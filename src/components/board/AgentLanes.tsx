@@ -222,7 +222,7 @@ function NowCard({ lane, now, boardTitle, onOpenCard }: { lane: AgentLane; now: 
         </span>
       ) : (
         <span className="agent-lane__line" data-testid={`agent-lane-item-${lane.name}`}>
-          {lane.status === 'working' && <i className="agent-lane__spinner" aria-hidden="true" />}
+          {lane.status === 'working' && <i className="agent-lane__ping" data-testid={`agent-lane-ping-${lane.name}`} aria-hidden="true" />}
           {lane.status === 'quiet' && <span className="agent-lane__quiet">Quiet {laneDuration(now - lane.since)} ·</span>}
           <span>{lane.item ? lane.item.text : total ? 'All items ticked' : 'No checklist'}</span>
         </span>

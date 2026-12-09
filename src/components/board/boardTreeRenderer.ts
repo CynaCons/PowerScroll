@@ -31,10 +31,10 @@ export interface TreeDebugNode {
   /** Name of the connected agent holding this card, else null. */
   agent: string | null;
   agentColor: string | null;
-  /** The agent is working on this card (sign of life within the quiet window): the comet circles it. */
+  /** The agent is working on this card (sign of life within the quiet window): its ring pulses. */
   live: boolean;
-  /** A comet is circling the card right now (live, and motion is allowed). */
-  comet: boolean;
+  /** The ring is pulsing right now (live, and motion is allowed). */
+  pulse: boolean;
   /** Waits on a card that is not finished: carries the lock. */
   locked: boolean;
   /** Dependencies to or from other topics: carries the small arrow marker. */
@@ -91,9 +91,9 @@ const MAX_TITLES = 250;
 const CULL_PAD = 26;
 /** Agent rings, halos and name tags. Tags keep one on-screen size at every zoom. */
 const LIVE_FRAME_MS = 80;
-/** One turn of the working comet, and the number of dots in its head and tail. */
-const COMET_TURN_MS = 2400;
-const COMET_TAIL = 9;
+/** One breath of the working ring, and how far (screen px) its halo swells past the ring. */
+const BREATH_MS = 2400;
+const PULSE_REACH = 11;
 const TAG_MIN_K = 0.3;
 /** The "now" word beside a now mark shows from this zoom on. */
 const NOW_LABEL_K = 0.5;
@@ -261,7 +261,7 @@ export class BoardTreeRenderer {
           agent: node.agent?.name ?? null,
           agentColor: node.agent?.color ?? null,
           live: Boolean(node.agent?.live),
-          comet: Boolean(node.agent?.live) && !reducedMotion(),
+          pulse: Boolean(node.agent?.live) && !reducedMotion(),
           locked: node.locked,
           crossDeps: node.crossDeps,
           ready: Boolean(node.ready),
@@ -473,7 +473,7 @@ export class BoardTreeRenderer {
   }
 
   /**
-   * The one place that decides whether the comets need frames: only while a
+   * The one place that decides whether the pulses need frames: only while a
    * live node is inside the view, the page is visible and motion is allowed.
    */
   private syncLive() {
@@ -1511,7 +1511,8 @@ export class BoardTreeRenderer {
 
   /**
    * The ring just outside each held node, solid in the agent's colour. While the agent is working
-   * a comet circles it: a head with a fading tail, one turn every COMET_TURN_MS (REQ-BOARD-055).
+   * the ring pulses: it breathes (a little thicker and brighter, then back) and a soft halo swells
+   * out from it and fades, one breath every BREATH_MS. Nothing turns (REQ-BOARD-055).
    * Under reduced motion the ring is dashed instead and nothing moves.
    */
   private paintRings(held: number[], now: number, spot: Uint8Array | null) {
@@ -1527,31 +1528,31 @@ export class BoardTreeRenderer {
       const y = this.ry[i];
       const radius = this.ringRadius(node);
       const dimmed = spot && !spot[i];
+      const base = dimmed ? DIM_ALPHA : 1;
       ctx.strokeStyle = agent.color;
-      ctx.globalAlpha = dimmed ? DIM_ALPHA : 1;
-      const comet = agent.live && moving;
-      ctx.lineWidth = (comet ? 2 : 3) / k;
+      ctx.globalAlpha = base;
+      const pulse = agent.live && moving;
+      // Phase from the card id too, so two working cards do not breathe in step.
+      const t = pulse ? ((now / BREATH_MS + (node.key.length * 0.11 + i * 0.21)) % 1 + 1) % 1 : 0;
+      // 0 → 1 → 0 over one breath, eased at both ends.
+      const breath = pulse ? 0.5 - 0.5 * Math.cos(t * TAU) : 0;
+      ctx.lineWidth = (pulse ? 2 + 1.2 * breath : 3) / k;
+      if (pulse) ctx.globalAlpha = base * (0.7 + 0.3 * breath);
       if (agent.live && !moving) ctx.setLineDash([5 / k, 4 / k]);
       else ctx.setLineDash([]);
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, TAU);
       ctx.stroke();
       ctx.setLineDash([]);
-      if (comet) {
-        // Phase from the card id too, so two working cards do not circle in step.
-        const offset = (node.key.length * 0.7 + i * 1.3) % TAU;
-        const head = (now / COMET_TURN_MS) * TAU + offset;
-        const orbit = radius + 3 / k;
-        ctx.fillStyle = agent.color;
-        for (let step = COMET_TAIL - 1; step >= 0; step--) {
-          const a = head - step * 0.17;
-          const fade = 1 - step / COMET_TAIL;
-          ctx.globalAlpha = (dimmed ? DIM_ALPHA : 1) * fade;
-          ctx.beginPath();
-          ctx.arc(x + Math.cos(a) * orbit, y + Math.sin(a) * orbit, (1.2 + 2.3 * fade) / k, 0, TAU);
-          ctx.fill();
-        }
-        ctx.globalAlpha = dimmed ? DIM_ALPHA : 1;
+      if (pulse) {
+        // The halo leaves the ring and swells outward, fading as it goes (ease-out).
+        const grow = 1 - (1 - t) * (1 - t);
+        ctx.lineWidth = (3 - 1.5 * grow) / k;
+        ctx.globalAlpha = base * 0.55 * (1 - t);
+        ctx.beginPath();
+        ctx.arc(x, y, radius + (1.5 + PULSE_REACH * grow) / k, 0, TAU);
+        ctx.stroke();
+        ctx.globalAlpha = base;
       }
       if (spot && spot[i] && this.spotlight === agent.name) {
         ctx.lineWidth = 1.6 / k;
