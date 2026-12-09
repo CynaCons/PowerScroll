@@ -32,6 +32,12 @@ const IN_LIVE_RINGS = 2;
 const IN_LIVE_SHARE = 0.7;
 /** Inward: the topic circle may widen up to this radius to make room for live work. */
 const IN_TOPIC_MAX = 170;
+/** Inward: the share of the circle that the cards agents hold may take on the first ring before it widens. */
+const IN_HELD_SHARE = 0.8;
+/** Inward: past this topic radius, held cards take two rings (then three) instead of widening the circle. */
+const IN_HELD_MAX = 170;
+/** Inward: the most the topics' least shares may add up to. */
+const IN_ALL_SHARE = 0.9;
 
 export const NO_LABEL_TOPIC = 'No label';
 const NO_LABEL_KEY = 't:__none__';
@@ -324,31 +330,49 @@ const isLive = (item: Item) => item.card.column === 'doing' || item.card.column 
  * IN_TOPIC_GAP at its node), where the topic nodes sit and where their names start. Names
  * start further out when topics are many, so neighbouring names never touch near the hub.
  */
-function inwardGeometry(weights: number[], liveCounts: number[]) {
+function inwardGeometry(weights: number[], liveCounts: number[], heldCounts: number[]) {
   const n = weights.length;
   let topicR = Math.max(IN_TOPIC_R, (n * IN_TOPIC_GAP) / (2 * Math.PI * 0.9));
   let shares = weights;
   let labelR = IN_LABEL_R;
-  for (let pass = 0; pass < 6; pass++) {
+  const sumOf = (list: number[]) => list.reduce((acc, value) => acc + value, 0);
+  // Rings the held cards may use: one, unless that would push the topics past IN_HELD_MAX.
+  let heldRings = 1;
+  for (let pass = 0; pass < 16; pass++) {
     const gap = IN_TOPIC_GAP / (2 * Math.PI * topicR);
-    // A topic's live cards should fit in its first IN_LIVE_RINGS rings: that sets its least share.
     const ringLength = 2 * Math.PI * (topicR + IN_FIRST_RING) * 0.88;
-    const need = liveCounts.map((count) => (Math.ceil(count / IN_LIVE_RINGS) * 1.7 * SP + 1) / ringLength);
-    const needSum = need.reduce((acc, value) => acc + value, 0);
+    // Every card an agent holds must fit on the topic's first ring(s): the circle widens for it.
+    const held = heldCounts.map((count) => (Math.ceil(Math.ceil(count / heldRings) * 1.7) * SP + 1) / ringLength);
+    if (sumOf(held) > IN_HELD_SHARE) {
+      const wanted = (topicR + IN_FIRST_RING) * (sumOf(held) / IN_HELD_SHARE) - IN_FIRST_RING + 1;
+      if (wanted > IN_HELD_MAX && heldRings < 4) heldRings++;
+      else topicR = wanted;
+      continue;
+    }
+    // The rest of a topic's live cards should fit in its first IN_LIVE_RINGS rings.
+    const need = liveCounts.map((count) => (Math.ceil((count * 1.7) / IN_LIVE_RINGS) * SP + 1) / ringLength);
+    const needSum = sumOf(need);
     // Too much live work for the circle: widen the core a little, then let live work take more rings.
     if (needSum > IN_LIVE_SHARE && topicR < IN_TOPIC_MAX) {
       topicR = Math.min(IN_TOPIC_MAX, topicR * Math.sqrt(needSum / IN_LIVE_SHARE) + 1);
       continue;
     }
-    const scale = needSum > IN_LIVE_SHARE ? IN_LIVE_SHARE / needSum : 1;
-    const least = need.map((value) => Math.max(gap, value * scale));
+    let scale = needSum > IN_LIVE_SHARE ? IN_LIVE_SHARE / needSum : 1;
+    let least = need.map((value, i) => Math.max(gap, held[i], value * scale));
+    for (let step = 0; step < 12 && sumOf(least) > IN_ALL_SHARE; step++) {
+      scale *= 0.8;
+      least = need.map((value, i) => Math.max(gap, held[i], value * scale));
+    }
     shares = weights;
-    for (let step = 0; step < 24; step++) {
-      const sum = shares.reduce((acc, value) => acc + value, 0);
+    for (let step = 0; step < 40; step++) {
+      const sum = sumOf(shares);
       shares = weights.map((value, i) => Math.max(value, least[i] * sum));
     }
-    const sum = shares.reduce((acc, value) => acc + value, 0);
-    const narrowest = (2 * Math.PI * Math.min(...shares)) / sum;
+    // Make sure the least shares hold exactly, whatever the iteration left.
+    const sum = sumOf(shares);
+    const fixed = shares.map((value, i) => Math.max(value / sum, least[i]));
+    shares = fixed.map((value) => value / sumOf(fixed));
+    const narrowest = 2 * Math.PI * Math.min(...shares);
     labelR = Math.max(IN_LABEL_R, IN_NAME_GAP / narrowest);
     if (topicR >= labelR + IN_NAME_ROOM) break;
     topicR = labelR + IN_NAME_ROOM;
@@ -363,7 +387,8 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
   }];
   const weights = topics.map((topic) => 4 + topic.items.length);
   const liveCounts = topics.map((topic) => topic.items.filter(isLive).length);
-  const geometry = inward && topics.length ? inwardGeometry(weights, liveCounts) : null;
+  const heldCounts = topics.map((topic) => topic.items.filter((item) => item.agent).length);
+  const geometry = inward && topics.length ? inwardGeometry(weights, liveCounts, heldCounts) : null;
   const shares = geometry?.shares ?? weights;
   const total = shares.reduce((sum, value) => sum + value, 0);
   const topicR = geometry?.topicR ?? R_TOPIC;
@@ -405,29 +430,43 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
     const angleOf = new Float64Array(count);
 
     let previous = [{ index: topicIndex, a: mid }];
-    // Inward: live work first, so the agents sit right after their topic; the rest keeps its order.
+    // Inward: the cards agents hold first, all on the first ring right after their topic; then the
+    // other live work; the rest keeps its order. Blockers do not hold live work back inward.
     const live = topic.items.map((item) => inward && isLive(item));
+    const held = topic.items.map((item) => inward && Boolean(item.agent));
     let pending = topic.items.map((_, i) => i);
-    if (inward) pending = [...pending.filter((i) => live[i]), ...pending.filter((i) => !live[i])];
+    if (inward) {
+      pending = [
+        ...pending.filter((i) => held[i]),
+        ...pending.filter((i) => live[i] && !held[i]),
+        ...pending.filter((i) => !live[i]),
+      ];
+    }
     for (let ring = 0; pending.length; ring++) {
       const radius = cardR + ring * DR;
       const geometric = Math.max(1, Math.floor((radius * width * 0.88) / SP));
       // Live rings fill as far as the topic's wedge allows; history fans out one more card per ring.
       const liveRing = live[pending[0]];
       const capacity = liveRing ? geometric : Math.max(1, Math.min(geometric, ring + 1));
+      // Inward: held cards fill the first rings on their own (the wedge is sized for them).
+      const forced = held[pending[0]];
       // Ready: every blocker sits in an earlier ring. A cycle is broken by taking the first pending card.
       let ready = pending.filter((i) => drawn[i].every((j) => ringOf[j] >= 0));
       if (!ready.length) ready = [pending[0]];
       // Waiting cards go first so an arrow runs to the next ring; a fan may use the whole ring.
       let order = [...ready.filter((i) => drawn[i].length), ...ready.filter((i) => !drawn[i].length)];
-      // Inward: live work and history never share a ring, and live work goes first.
-      if (inward) order = order.some((i) => live[i]) ? order.filter((i) => live[i]) : order;
+      // Inward: order is by tier and recency, not by what waits on what (an arrow may point outward):
+      // held cards, other live work, then the rest; live work and history never share a ring.
+      if (forced) order = pending.filter((i) => held[i]);
+      else if (liveRing) order = pending.filter((i) => live[i]);
+      else if (inward) order = pending;
       const row: Array<{ i: number; slots: number; big: boolean }> = [];
       let used = 0;
       for (const i of order) {
         const big = topic.items[i].card.column === 'doing' || topic.items[i].card.column === 'waiting' || live[i];
         const slots = big ? 1.7 : 1;
-        if (row.length && used + slots > (drawn[i].length ? geometric : capacity)) break;
+        const room = inward ? capacity : drawn[i].length ? geometric : capacity;
+        if (row.length && used + slots > room) break;
         row.push({ i, slots, big });
         used += slots;
       }
@@ -457,7 +496,7 @@ function place(topics: Topic[], signature: string, cards: BoardCard[], inward: b
         let chosen = false;
         // The tree line comes from the card this one waits on, when that card is one ring in.
         for (const j of drawn[i]) {
-          if (ringOf[j] !== ring - 1) continue;
+          if (ring === 0 || ringOf[j] !== ring - 1) continue;
           const candidate = { index: nodeOf[j], a: angleOf[j] };
           if (!chosen || Math.abs(candidate.a - a) < Math.abs(parent.a - a)) parent = candidate;
           chosen = true;
