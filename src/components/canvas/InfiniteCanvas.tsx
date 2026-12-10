@@ -2,6 +2,7 @@ import { memo, useRef, useState, useCallback, useEffect, useMemo, useReducer } f
 import { Stage, Layer, Group as KonvaGroup } from 'react-konva';
 import type Konva from 'konva';
 import { useCanvasStore, MIN_SCALE, MAX_SCALE } from '../../stores/useCanvasStore';
+import { runPendingFocus } from '../../utils/viewportFocus';
 import { useToolStore } from '../../stores/useToolStore';
 import { useSearchStore } from '../../stores/useSearchStore';
 import { getToolConfig } from '../../utils/toolConfig';
@@ -242,6 +243,8 @@ export function InfiniteCanvas({ backgroundMode = 'pages', bgColor = '#ffffff' }
   useEffect(() => {
     if (stageRef.current) {
       useCanvasStore.getState().setStageRef(stageRef.current);
+      // A scroll opened from a board waited for this canvas to have a size.
+      if (dimensions.width > 0) runPendingFocus();
     }
   }, [dimensions]);
 

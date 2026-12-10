@@ -307,6 +307,14 @@ export const useCanvasStore = create<CanvasState>((set, get) => ({
 
   setStageRef: (stage) => {
     _konvaStageRef = stage;
+    // A stage mounted after the camera moved (a board page renders none) must
+    // start where the camera is, not at the origin (REQ-HIER-027).
+    if (stage) {
+      const v = get().viewport;
+      stage.scale({ x: v.scale, y: v.scale });
+      stage.position({ x: v.x, y: v.y });
+      stage.batchDraw();
+    }
   },
 
   setZoom: (scale) => {
