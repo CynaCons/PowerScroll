@@ -1,47 +1,52 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useWorkspaceStore } from '../../stores/useWorkspaceStore';
 import { useSearchStore } from '../../stores/useSearchStore';
 import { getHandleForPlan, setHandleForPlan } from '../../utils/fileHandleStore';
-import { ownerChecks, parsePlan, type PlanIteration, type PlanMajor } from '../../plan/planParser';
+import { ownerChecks, parsePlan } from '../../plan/planParser';
+import { applyOps, planModel, planVersion, type RowOp } from '../../plan/planEdit';
+import { boardDrift, kickoff, kickoffBoards, moveCardsToDone, planLinks } from '../../plan/planBoard';
+import type { EditorApi, EditResponse, PlanTransport } from '../../plan/editor/powerplanEditor';
 import type { Page } from '../../types/data';
+import '../../plan/editor/powerplanEditor.js';
+import '../../plan/editor/powerplanEditor.css';
 import './PlanView.css';
 
 /** How often a linked PLAN.md is looked at for changes while the plan page is open (REQ-PLAN-005). */
 export const PLAN_REREAD_MS = 3000;
-/** Majors shown before "Show all": the newest ones, oldest of them first. */
-const RECENT_MAJORS = 6;
 const DEFAULT_PLAN_TITLE = 'Untitled Plan';
 
 type LinkState = 'none' | 'linked' | 'needs-permission' | 'snapshot';
+type Mode = 'read' | 'readwrite';
 
 interface PickerWindow {
   showOpenFilePicker?: (options?: unknown) => Promise<FileSystemFileHandle[]>;
 }
 interface PermissionHandle {
-  queryPermission?: (options: { mode: 'read' }) => Promise<PermissionState>;
-  requestPermission?: (options: { mode: 'read' }) => Promise<PermissionState>;
+  queryPermission?: (options: { mode: Mode }) => Promise<PermissionState>;
+  requestPermission?: (options: { mode: Mode }) => Promise<PermissionState>;
+  createWritable?: () => Promise<{ write(data: string): Promise<void>; close(): Promise<void> }>;
 }
 
 // Handles survive a reload through IndexedDB; this map keeps them for the session even
 // where IndexedDB refuses one (and lets tests hand in a stand-in handle).
 const sessionHandles = new Map<string, FileSystemFileHandle>();
 
-async function permission(handle: FileSystemFileHandle, ask: boolean): Promise<PermissionState> {
+async function permission(handle: FileSystemFileHandle, ask: boolean, mode: Mode = 'read'): Promise<PermissionState> {
   const h = handle as unknown as PermissionHandle;
   try {
-    if (ask && h.requestPermission) return await h.requestPermission({ mode: 'read' });
-    if (h.queryPermission) return await h.queryPermission({ mode: 'read' });
+    if (ask && h.requestPermission) return await h.requestPermission({ mode });
+    if (h.queryPermission) return await h.queryPermission({ mode });
   } catch {
     return 'denied';
   }
   return 'granted';
 }
 
-function findActivePlanPage(): Page | null {
-  const { workspace, activePageId } = useWorkspaceStore.getState();
+function findPlanPage(pageId: string): { page: Page; sectionId: string } | null {
+  const { workspace } = useWorkspaceStore.getState();
   for (const section of workspace.sections) {
-    const page = section.pages.find((item) => item.id === activePageId);
-    if (page) return page.kind === 'plan' ? page : null;
+    const page = section.pages.find((item) => item.id === pageId);
+    if (page) return page.kind === 'plan' ? { page, sectionId: section.id } : null;
   }
   return null;
 }
@@ -57,17 +62,13 @@ export function PlanView() {
   const updatePlan = useWorkspaceStore((state) => state.updatePlan);
   const pageId = page?.id ?? '';
   const source = page?.plan?.source ?? '';
-  const plan = useMemo(() => parsePlan(source), [source]);
-  const checks = useMemo(() => ownerChecks(plan), [plan]);
-
-  const [selected, setSelected] = useState<string | null>(null);
-  const [showAll, setShowAll] = useState(false);
-  const [showNeeds, setShowNeeds] = useState(false);
-  const [showBacklog, setShowBacklog] = useState(false);
+  const hasSource = !!source;
   const [link, setLink] = useState<LinkState>('none');
   const [error, setError] = useState<string | null>(null);
   const handleRef = useRef<FileSystemFileHandle | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const host = useRef<HTMLDivElement>(null);
+  const editor = useRef<EditorApi | null>(null);
 
   const store = useCallback((text: string, fileName: string, modified: number) => {
     if (!pageId) return;
@@ -93,32 +94,61 @@ export function PlanView() {
       const file = await handle.getFile();
       setLink('linked');
       setError(null);
-      const current = findActivePlanPage()?.plan;
+      const current = findPlanPage(pageId)?.page.plan;
       if (!force && current && current.fileModified === file.lastModified && current.fileName === file.name) return;
       store(await file.text(), file.name, file.lastModified);
     } catch (reason) {
       setError(`Could not read ${handle.name}: ${(reason as Error)?.message ?? 'unknown error'}`);
     }
-  }, [store]);
+  }, [pageId, store]);
+
+  /** The plan text as it is now: the linked file when it can be read, else the notebook's copy. */
+  const currentText = useCallback(async (): Promise<string> => {
+    const handle = handleRef.current;
+    if (handle && (await permission(handle, false)) === 'granted') {
+      const file = await handle.getFile();
+      return file.text();
+    }
+    return findPlanPage(pageId)?.page.plan?.source ?? '';
+  }, [pageId]);
+
+  /** Write the plan (REQ-PLAN-011): the linked file when there is one, always the notebook's copy. */
+  const writeText = useCallback(async (text: string): Promise<string | null> => {
+    const handle = handleRef.current;
+    const name = findPlanPage(pageId)?.page.plan?.fileName ?? 'PLAN.md';
+    if (handle) {
+      if ((await permission(handle, false, 'readwrite')) !== 'granted'
+        && (await permission(handle, true, 'readwrite')) !== 'granted') {
+        return `PowerScroll may not write ${handle.name}. Allow editing when the browser asks, or press Reconnect.`;
+      }
+      const writable = await (handle as unknown as PermissionHandle).createWritable?.();
+      if (!writable) return 'This browser cannot write files.';
+      await writable.write(text);
+      await writable.close();
+      const file = await handle.getFile();
+      store(text, file.name, file.lastModified);
+      return null;
+    }
+    store(text, name, Date.now());
+    return null;
+  }, [pageId, store]);
 
   // Find this page's linked file, if any.
   useEffect(() => {
     let cancelled = false;
     handleRef.current = null;
-    setSelected(null);
-    setShowNeeds(false);
     setError(null);
-    setLink(source ? 'snapshot' : 'none');
+    setLink(findPlanPage(pageId)?.page.plan?.source ? 'snapshot' : 'none');
     (async () => {
       const handle = sessionHandles.get(pageId) ?? await getHandleForPlan(pageId);
       if (cancelled || !handle) return;
       handleRef.current = handle;
       sessionHandles.set(pageId, handle);
       await reread();
+      void editor.current?.reload();
     })();
     return () => { cancelled = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per page; `source` only seeds the label
-  }, [pageId]);
+  }, [pageId, reread]);
 
   // Re-read the linked file every few seconds while this page is shown and the tab is visible.
   useEffect(() => {
@@ -134,16 +164,108 @@ export function PlanView() {
     };
   }, [reread]);
 
-  // Search result "Plan v0.97.0" opens that iteration.
+  // The editor (REQ-PLAN-010): mounted once per page while the page has a plan.
+  useEffect(() => {
+    if (!hasSource || !host.current || !pageId) return;
+    const fileName = () => findPlanPage(pageId)?.page.plan?.fileName ?? 'PLAN.md';
+    const transport: PlanTransport = {
+      state: async () => ({ tabs: [{ id: pageId, name: fileName(), path: fileName() }], active: pageId, recent: [] }),
+      // Reads come from the notebook's copy, which the 3 s re-read keeps in step with the
+      // file; only a write reads the file itself, to catch a change made since (409).
+      plan: async () => {
+        const text = findPlanPage(pageId)?.page.plan?.source ?? '';
+        return { id: pageId, path: fileName(), name: fileName(), model: planModel(text), tidy: { needed: false, lines: 0 } };
+      },
+      version: async () => ({ version: planVersion(findPlanPage(pageId)?.page.plan?.source ?? '') }),
+      edit: async (_id, base, ops: RowOp[]): Promise<EditResponse> => {
+        let text: string;
+        try { text = await currentText(); } catch (e) { return { status: 400, body: { error: (e as Error).message } }; }
+        if (base && planVersion(text) !== base) {
+          return { status: 409, body: { error: 'the plan changed on disk', version: planVersion(text), model: planModel(text) } };
+        }
+        let next: string;
+        try { next = ops.length ? applyOps(text, ops) : text; } catch (e) { return { status: 400, body: { error: (e as Error).message } }; }
+        try {
+          const problem = await writeText(next);
+          if (problem) return { status: 403, body: { error: problem } };
+        } catch (e) { return { status: 400, body: { error: `Could not write: ${(e as Error).message}` } }; }
+        return { status: 200, body: { version: planVersion(next), model: planModel(next) } };
+      },
+      open: async () => ({ status: 400, body: { error: 'Open another file with the button above.' } }),
+      close: async () => ({}),
+    };
+    const api = window.PowerPlanEditor.mount(host.current, {
+      transport, mode: 'embedded', rail: false, className: 'plan-editor-host',
+      links: (version) => planLinks(fileName())[version] ?? {},
+      kickoff: {
+        boards: async () => kickoffBoards(),
+        run: async ({ version, boardId }) => {
+          const text = await currentText();
+          const out = kickoff(text, fileName(), version, boardId, findPlanPage(pageId)?.sectionId ?? null);
+          api.refresh();
+          return out;
+        },
+      },
+    });
+    editor.current = api;
+    // The app's theme, not the OS's: plan pages stay light unless PowerScroll is dark.
+    const el = host.current;
+    const theme = () => { el.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'; };
+    theme();
+    const watch = new MutationObserver(theme);
+    watch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => { watch.disconnect(); api.destroy(); editor.current = null; el.innerHTML = ''; };
+  }, [pageId, hasSource, currentText, writeText]);
+
+  // Rows follow their cards (REQ-PLAN-016): redraw the chips when a board changes, tick tasks
+  // whose cards reached Done, and move cards of ticked tasks to Done.
+  useEffect(() => {
+    if (!pageId) return;
+    let busy = false;
+    let lastBoards = '';
+    const check = async () => {
+      const api = editor.current;
+      const own = findPlanPage(pageId);
+      if (!api || !own?.page.plan?.source || busy) return;
+      // Look again when a board or the plan changed.
+      const boards = JSON.stringify(planLinks(own.page.plan.fileName ?? 'PLAN.md')) + planVersion(own.page.plan.source);
+      if (boards === lastBoards) return;
+      lastBoards = boards;
+      busy = true;
+      try {
+        const text = await currentText();
+        const drift = boardDrift(text, own.page.plan.fileName ?? 'PLAN.md');
+        if (drift.toDone.length) moveCardsToDone(drift.toDone);
+        if (drift.tick.length && planModel(text).editable) {
+          const res = await (async () => {
+            try { return await writeText(applyOps(text, drift.tick)); } catch (e) { return (e as Error).message; }
+          })();
+          if (res) setError(`Could not tick the plan from the board: ${res}`);
+          await api.reload();
+        }
+        api.refresh();
+      } finally {
+        busy = false;
+      }
+    };
+    void check();
+    return useWorkspaceStore.subscribe(() => { void check(); });
+  }, [pageId, hasSource, currentText, writeText]);
+
+  // Search result "Plan v0.97.0": the editor opens on the current iteration; clear the reveal.
   const searchReveal = useSearchStore((state) => state.reveal);
   useEffect(() => {
     if (!searchReveal || searchReveal.kind !== 'card' || searchReveal.pageId !== pageId) return;
     useSearchStore.getState().setReveal(null);
-    if (plan.iterations.some((iteration) => iteration.version === searchReveal.id)) {
-      setSelected(searchReveal.id);
-      setShowAll(true);
-    }
-  }, [searchReveal, pageId, plan]);
+    const api = editor.current;
+    if (!api) return;
+    const st = api.state as unknown as { open: Record<string, Set<string>>; active: string };
+    (st.open[st.active] ??= new Set()).add(searchReveal.id);
+    api.render();
+    requestAnimationFrame(() => {
+      host.current?.querySelector(`[data-card="${CSS.escape(searchReveal.id)}"]`)?.scrollIntoView({ block: 'start' });
+    });
+  }, [searchReveal, pageId]);
 
   const openFile = async () => {
     const picker = (window as unknown as PickerWindow).showOpenFilePicker;
@@ -160,8 +282,8 @@ export function PlanView() {
       handleRef.current = handle;
       sessionHandles.set(pageId, handle);
       void setHandleForPlan(pageId, handle);
-      setSelected(null);
       await reread(true);
+      void editor.current?.reload();
     } catch (reason) {
       if ((reason as Error)?.name !== 'AbortError') setError(`Could not open the file: ${(reason as Error)?.message ?? 'unknown error'}`);
     }
@@ -172,26 +294,24 @@ export function PlanView() {
     event.target.value = '';
     if (!file) return;
     store(await file.text(), file.name, file.lastModified);
-    setSelected(null);
     setLink('snapshot');
+    void editor.current?.reload();
   };
 
   const reconnect = async () => {
     const handle = handleRef.current;
     if (!handle) return;
-    if ((await permission(handle, true)) === 'granted') await reread(true);
+    if ((await permission(handle, true, 'readwrite')) === 'granted') {
+      await reread(true);
+      void editor.current?.reload();
+    }
   };
 
   if (!page) return null;
 
-  const majors = plan.majors;
-  const hidden = showAll ? 0 : Math.max(0, majors.length - RECENT_MAJORS);
-  const shownMajors = majors.slice(hidden);
-  const current = plan.current;
-  const focus = plan.iterations.find((iteration) => iteration.version === selected) ?? current;
-  const ownerByVersion = new Set(checks.map((check) => check.iteration.version));
+  const plan = parsePlan(source);
+  const checks = ownerChecks(plan);
   const fileName = page.plan?.fileName ?? 'PLAN.md';
-
   const linkLabel = link === 'linked'
     ? `${fileName} · linked`
     : link === 'needs-permission'
@@ -202,32 +322,22 @@ export function PlanView() {
     <div className="plan-view" data-testid="plan-view" data-link={link}>
       <input ref={fileInput} type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden
         data-testid="plan-file-input" onChange={onFallbackFile} />
-      <header className="plan-view__header">
-        <div>
-          <h1 data-testid="plan-title">{plan.title || page.title}</h1>
-          {source && (
-            <p>
-              {plan.iterations.length} iteration{plan.iterations.length === 1 ? '' : 's'} in {majors.length} group{majors.length === 1 ? '' : 's'}
-              {current ? ` · current ${current.version}` : ''}
-              {page.plan?.readAt ? ` · read ${new Date(page.plan.readAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}` : ''}
-            </p>
-          )}
-        </div>
-        <div className="plan-view__controls">
-          {checks.length > 0 && (
-            <button type="button" className={`plan-need${showNeeds ? ' plan-need--on' : ''}`} data-testid="plan-need"
-              aria-pressed={showNeeds} onClick={() => setShowNeeds((value) => !value)}>
-              {checks.length} need{checks.length === 1 ? 's' : ''} you
-            </button>
-          )}
-          {linkLabel && <span className="plan-badge" data-testid="plan-link">{linkLabel}</span>}
-          {link === 'needs-permission' && (
-            <button type="button" className="plan-button" data-testid="plan-reconnect" onClick={reconnect}>Reconnect</button>
-          )}
-          <button type="button" className="plan-button" data-testid="plan-open" onClick={openFile}>
-            {source ? 'Open another file' : 'Open PLAN.md'}
-          </button>
-        </div>
+      <header className="plan-view__bar">
+        <span className="plan-view__name" data-testid="plan-title">{plan.title || page.title}</span>
+        {checks.length > 0 && (
+          <span className="plan-need" data-testid="plan-need" title={checks.map((c) => `${c.iteration.version}: ${c.task.text}`).join('\n')}>
+            {checks.length} need{checks.length === 1 ? 's' : ''} you
+          </span>
+        )}
+        <span className="plan-view__sp" />
+        {linkLabel && <span className="plan-badge" data-testid="plan-link"
+          title={link === 'snapshot' ? 'Edits are kept in this notebook; the file is not written.' : link === 'linked' ? 'Edits are written to the file.' : undefined}>{linkLabel}</span>}
+        {link === 'needs-permission' && (
+          <button type="button" className="plan-button" data-testid="plan-reconnect" onClick={reconnect}>Reconnect</button>
+        )}
+        <button type="button" className="plan-button" data-testid="plan-open" onClick={openFile}>
+          {source ? 'Open another file' : 'Open PLAN.md'}
+        </button>
       </header>
 
       {error && <div className="plan-error" data-testid="plan-error" role="alert">{error}</div>}
@@ -235,132 +345,14 @@ export function PlanView() {
       {!source ? (
         <div className="plan-empty" data-testid="plan-empty">
           <h2>Show a PLAN.md here</h2>
-          <p>Open a project&apos;s PLAN.md to see its versions as progress bars, with the current iteration as a checklist.
-            In Chrome and Edge the file stays linked and the page follows it as agents tick tasks. PowerScroll only reads it.</p>
+          <p>Open a project&apos;s PLAN.md or a pln_*.md plan to edit it in place: type in a task, Enter for a new one,
+            Tab for a subtask. In Chrome and Edge the file stays linked, edits are written back to it, and the page
+            follows it as agents tick tasks.</p>
           <button type="button" className="plan-button plan-button--primary" onClick={openFile} data-testid="plan-open-empty">Open PLAN.md</button>
         </div>
-      ) : !plan.iterations.length ? (
-        <div className="plan-empty" data-testid="plan-empty">
-          <h2>No iterations found</h2>
-          <p>This file has no <code>### vX.Y.Z - Title</code> headings, so there is nothing to draw. Open the project&apos;s PLAN.md instead.</p>
-        </div>
       ) : (
-        <>
-          {showNeeds && (
-            <section className="plan-needs" data-testid="plan-needs">
-              {checks.map(({ iteration, task }, index) => (
-                <button type="button" key={`${iteration.version}-${index}`} className="plan-needs__row"
-                  onClick={() => { setSelected(iteration.version); setShowAll(true); }}>
-                  <span className="plan-mono">{iteration.version}</span>
-                  <span>{task.text}</span>
-                </button>
-              ))}
-            </section>
-          )}
-
-          <section className="plan-rail" data-testid="plan-rail">
-            {hidden > 0 && (
-              <button type="button" className="plan-more" data-testid="plan-show-all" onClick={() => setShowAll(true)}>
-                Show {hidden} earlier group{hidden === 1 ? '' : 's'}
-              </button>
-            )}
-            {shownMajors.map((major) => (
-              <MajorRow key={major.version || 'loose'} major={major} current={current?.version ?? null}
-                selected={focus?.version ?? null} owner={ownerByVersion} onSelect={setSelected} />
-            ))}
-          </section>
-
-          {focus && <IterationDetail iteration={focus} isCurrent={focus === current} />}
-
-          {plan.backlog.length > 0 && (
-            <section className="plan-backlog" data-testid="plan-backlog">
-              <button type="button" className="plan-backlog__toggle" onClick={() => setShowBacklog((value) => !value)} aria-expanded={showBacklog}>
-                {showBacklog ? '▾' : '▸'} Backlog · {plan.backlog.length} item{plan.backlog.length === 1 ? '' : 's'}
-              </button>
-              {showBacklog && (
-                <ul>
-                  {plan.backlog.map((item, index) => <li key={index}>{stripMarkdown(item)}</li>)}
-                </ul>
-              )}
-            </section>
-          )}
-        </>
+        <div className="plan-editor-host" ref={host} data-testid="plan-editor" />
       )}
     </div>
   );
-}
-
-function MajorRow({ major, current, selected, owner, onSelect }: {
-  major: PlanMajor;
-  current: string | null;
-  selected: string | null;
-  owner: Set<string>;
-  onSelect: (version: string) => void;
-}) {
-  const done = major.iterations.reduce((sum, iteration) => sum + iteration.done, 0);
-  const total = major.iterations.reduce((sum, iteration) => sum + iteration.total, 0);
-  return (
-    <div className="plan-major" data-testid={`plan-major-${major.version || 'loose'}`}>
-      <div className="plan-major__name" title={`${major.version} ${major.title}`}>
-        {major.version && <span className="plan-mono">{major.version}</span>}
-        {stripMarkdown(major.title)}
-      </div>
-      <div className="plan-major__its">
-        {major.iterations.map((iteration) => {
-          const share = iteration.total ? iteration.done / iteration.total : iteration.complete ? 1 : 0;
-          const classes = ['plan-it'];
-          if (iteration.version === current) classes.push('plan-it--current');
-          if (iteration.version === selected) classes.push('plan-it--selected');
-          if (owner.has(iteration.version)) classes.push('plan-it--need');
-          return (
-            <button type="button" key={iteration.version} className={classes.join(' ')}
-              data-testid={`plan-it-${iteration.version}`}
-              data-done={iteration.done} data-total={iteration.total}
-              style={{ flexGrow: Math.max(1, iteration.total) }}
-              title={`${iteration.version} ${stripMarkdown(iteration.title)} · ${iteration.done}/${iteration.total}`}
-              aria-label={`${iteration.version} ${stripMarkdown(iteration.title)}, ${iteration.done} of ${iteration.total} done`}
-              aria-pressed={iteration.version === selected}
-              onClick={() => onSelect(iteration.version)}>
-              <i style={{ width: `${share * 100}%` }} />
-            </button>
-          );
-        })}
-      </div>
-      <div className="plan-major__pc">{total ? Math.round((done / total) * 100) : 0}%</div>
-    </div>
-  );
-}
-
-function IterationDetail({ iteration, isCurrent }: { iteration: PlanIteration; isCurrent: boolean }) {
-  return (
-    <section className="plan-detail" data-testid="plan-detail" data-version={iteration.version}>
-      <div className="plan-detail__head">
-        <h2><span className="plan-mono">{iteration.version}</span> {stripMarkdown(iteration.title)}</h2>
-        <span className="plan-badge">
-          {iteration.done} / {iteration.total}{isCurrent ? ' · current' : ''}{iteration.status ? ` · ${iteration.status}` : ''}
-        </span>
-      </div>
-      {iteration.goal && <p className="plan-detail__goal">{stripMarkdown(iteration.goal)}</p>}
-      <div className="plan-bar"><i style={{ width: `${iteration.total ? (iteration.done / iteration.total) * 100 : 0}%` }} /></div>
-      <ul className="plan-tasks">
-        {iteration.tasks.map((task, index) => (
-          <li key={index} data-testid="plan-task" data-done={task.done ? 'true' : 'false'}
-            className={`plan-task${task.done ? ' plan-task--done' : ''}${task.needsOwner ? ' plan-task--need' : ''}`}>
-            <span className="plan-task__box" aria-hidden="true" />
-            <span className="plan-task__text">{stripMarkdown(task.text)}</span>
-            <span className="plan-task__tag">{task.needsOwner ? 'needs you' : task.agent ?? ''}</span>
-          </li>
-        ))}
-        {!iteration.tasks.length && <li className="plan-task plan-task--empty">No tasks listed.</li>}
-      </ul>
-    </section>
-  );
-}
-
-/** Inline Markdown the rail shows as text: bold, code and links lose their marks. */
-function stripMarkdown(text: string): string {
-  return text
-    .replace(/\*\*(.+?)\*\*/g, '$1')
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 }
