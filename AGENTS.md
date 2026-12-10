@@ -1,4 +1,71 @@
-# Agent instructions (Codex, Grok, Gemini and other CLI agents)
+# PowerScroll for agents
+
+PowerScroll is a visual notebook that lives in one HTML file: sections and pages
+like OneNote, an infinite canvas per page, and named vertical columns called
+**scrolls** that hold Markdown blocks, images, ink and native diagrams. Some pages
+are special: an **Agent Board** (kanban for people and agents) and a **plan page**
+(a PLAN.md drawn as an iteration rail). Agents work in the notebook the person has
+open, live, through the `powerscroll` MCP server.
+
+This file has two parts: **using a notebook** (you were given the PowerScroll
+tools) and **working on this repository** (you were asked to change PowerScroll).
+
+## Part 1: using a notebook
+
+### Connect
+
+```json
+{ "mcpServers": { "powerscroll": { "command": "npx",
+  "args": ["-y", "https://github.com/CynaCons/PowerScroll/releases/latest/download/powerscroll-mcp.tgz"],
+  "env": { "POWERNOTE_AGENT_NAME": "your-name" } } } }
+```
+
+The person must have the notebook open with **Settings → Agent bridge** on (the
+app dials `ws://127.0.0.1:41777`). If a call says no notebook is connected, ask
+them to turn it on. Use the release tarball: npm's `powerscroll-mcp` is older and
+has no board tools.
+
+### Find your way
+
+1. `list_pages`: every section and page with ids, and which page is open.
+2. `list_scrolls(pageId)`: the columns on a page. Write into the right one, or
+   `create_scroll` a new column for your work instead of crowding someone else's.
+3. `read_page(pageId)`: ordered Markdown blocks plus `diagrams[]` and `images[]`
+   indexes, capped at 20k; `get_block`, `read_diagram`, `read_image` for one item.
+
+### Write
+
+- `append_block` (bottom of a scroll) is the main way to write; `insert_block`
+  after an id; `update_block` to replace; `move_block` to reorder. One Markdown
+  block per idea: headings, lists, tables, checkboxes, code and `$math$` all render.
+- Diagrams: `create_diagram_mermaid` (flowchart, sequence) and
+  `create_diagram_plantuml` draw native, editable shapes. Keep flowcharts to a
+  simple chain of a few nodes.
+- `insert_image` from a local `path` or a data URI.
+- `save_notebook` writes the file back. Deletes need `confirm: true`.
+
+### Work the Agent Board
+
+`board_list` → `board_read` → `card_claim` → `card_move` to `doing` →
+`card_checklist_set` / `card_check` as you go → `agent_status` (one line) and
+`card_note` (decisions) → `card_move` to `waiting` with a `question` when you need
+the person, then `board_updates(mine: true, wait_seconds: …)` for the answer →
+`card_move` to `done` → `agent_leave`. A card you create in doing/waiting/done is
+assigned to you; in todo it stays open for anyone.
+
+### Several agents at once
+
+Reads never block. Writes take a short single-writer lease; `LOCKED` names the
+holder: wait about 10 s and retry. `bridge_status` shows who is connected.
+Your edits land in the person's undo history like their own.
+
+Every tool with its arguments: [powernote-mcp/README.md](powernote-mcp/README.md).
+Try it on the [hosted demo](https://cynacons.github.io/PowerScroll/app/).
+Related: [PowerSpawn](https://github.com/CynaCons/PowerSpawn) puts the agents it
+spawns on this board (`board_port=41777`); [PowerPlan](https://github.com/CynaCons/powerplan)
+edits the PLAN.md that plan pages show.
+
+## Part 2: working on this repository
 
 Read `CLAUDE.md` first — it is the canonical project guide (stack, patterns,
 testing rules, showcase rules). The rules below are the ones sub-agents most

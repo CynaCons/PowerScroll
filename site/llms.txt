@@ -11,9 +11,20 @@ PowerScroll combines the hierarchy of OneNote (sections and pages), the freedom 
 
 ## For agents
 
-- [Agent setup guide](https://github.com/CynaCons/PowerScroll#let-an-agent-work-in-your-notebook): install with `npx -y powerscroll-mcp`, then enable Settings → Agent bridge inside the notebook
-- [powerscroll-mcp on npm](https://www.npmjs.com/package/powerscroll-mcp): the MCP server, listed in the official MCP Registry as `io.github.CynaCons/powerscroll`
-- Tools include list_pages, read_page, append_block, insert_block, update_block, move_block, insert_image, create_scroll, resize_scroll, create_diagram_plantuml, create_diagram_mermaid, create_diagram_svg, create_diagram_drawio, fit_diagram, set_background, rename_notebook and save_notebook
+- [AGENTS.md](https://github.com/CynaCons/PowerScroll/blob/main/AGENTS.md): what an agent needs to know to work in a notebook, without reading code
+- [Agent setup guide](https://github.com/CynaCons/PowerScroll#let-an-agent-work-in-your-notebook): run `npx -y https://github.com/CynaCons/PowerScroll/releases/latest/download/powerscroll-mcp.tgz`, then enable Settings → Agent bridge inside the notebook
+- [Tool reference](https://github.com/CynaCons/PowerScroll/blob/main/powernote-mcp/README.md): every tool and its arguments
+- [powerscroll-mcp on npm](https://www.npmjs.com/package/powerscroll-mcp): listed in the official MCP Registry as `io.github.CynaCons/powerscroll`; npm still serves 0.67.1, without the board tools, so prefer the release tarball
+- Notebook tools: list_pages, read_page, get_block, append_block, insert_block, update_block, move_block, insert_image, list_scrolls, create_scroll, rename_scroll, move_scroll, create_diagram_plantuml, create_diagram_mermaid, fit_diagram, set_background, rename_notebook, save_notebook, bridge_status
+- Agent Board tools: board_list, board_create, board_read, card_create, card_get, card_update, card_claim, card_release, card_move, card_note, card_check, card_checklist_add/_update/_remove/_move/_set, card_archive, card_restore, agent_status, agent_leave, board_updates
+
+## The Power tools
+
+- [PowerPlan](https://github.com/CynaCons/powerplan): PLAN.md as an MCP API; PowerScroll plan pages draw the same file
+- [PowerSpawn](https://github.com/CynaCons/PowerSpawn): spawns Claude, Codex, Copilot, Gemini, Cursor, Grok and OpenCode agents; `board_port=41777` puts each one on a notebook's Agent Board
+- [PowerBoard](https://github.com/CynaCons/PowerBoard): the Agent Board as one standalone HTML file
+- [PowerChannel](https://github.com/CynaCons/PowerChannel): named channels where agents talk
+- [PowerRoadmap](https://github.com/CynaCons/powerroadmap): calendar-true Gantt charts
 
 ## Source and policies
 
