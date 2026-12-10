@@ -2034,7 +2034,7 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] src/plan/planEdit.ts: powerplan's edit_rows ops applied line by line, editor JSON model, plan version [agent: claude-opus-5-5]
 - [x] Vendored PowerPlan editor (powerplan/web editor.js + css) mounted in PlanView with a file-handle transport (write back, 409 retry, snapshot) [agent: claude-opus-5-5]
 - [x] src/plan/planBoard.ts: kick-off to a board page (marker line, labels, checklist, assignee, waiting), links, board drift both ways [agent: claude-opus-5-5]
-- [ ] REQ-PLAN-010..016 (003/006/008 superseded), T254 rewritten, T268, checks, release v0.100.0
+- [x] REQ-PLAN-010..016 (003/006/008 superseded), T254 rewritten, T268, checks, release v0.100.0
 
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
