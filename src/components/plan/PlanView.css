@@ -1,14 +1,23 @@
 /* Plan page (v0.97): light like the board page, from the diagram tokens. ACCENT marks owner checks only. */
 .plan-view {
   height: 100%;
-  overflow: auto;
-  padding: 34px 36px 60px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
   background: #f7f8f7;
   color: #14181a;
   font-size: 13px;
 }
-.plan-view > * { max-width: 1240px; margin-left: auto; margin-right: auto; }
+.plan-view > .plan-empty, .plan-view > .plan-error { max-width: 1000px; margin: 14px auto; width: calc(100% - 48px); box-sizing: border-box; }
+.plan-view__bar { display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-bottom: 1px solid #dbe0de; background: #fff; flex-wrap: wrap; }
+.plan-view__name { font-weight: 600; font-size: 13px; }
+.plan-view__sp { flex: 1; }
+.plan-view .plan-need { cursor: default; padding: 2px 9px; font-size: 12px; }
+.plan-editor-host { flex: 1; min-height: 0; }
+:root[data-theme='dark'] .plan-view { background: #111516; color: #e6ebea; }
+:root[data-theme='dark'] .plan-view__bar { background: #161a1c; border-color: #283033; }
+:root[data-theme='dark'] .plan-button, :root[data-theme='dark'] .plan-badge { background: #1a1f21; color: #e6ebea; border-color: #343c3f; }
 .plan-mono { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 11.5px; color: #5c6467; margin-right: 7px; font-weight: 500; }
 
 .plan-view__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 22px; }
