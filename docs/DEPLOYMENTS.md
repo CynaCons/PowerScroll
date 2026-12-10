@@ -4,15 +4,15 @@ This file records externally observed deployment state. Update it after every
 release or distribution change. It is a ledger, not a substitute for querying
 the live services before a new release.
 
-**Last verified:** 2026-12-10, after v0.99.13
+**Last verified:** 2026-12-10, after v0.99.14
 
 ## Current public state
 
 | Surface | Deployed state | Verification |
 |---|---|---|
-| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.99.13` at `c6bdc2e` | [Repository](https://github.com/CynaCons/PowerScroll) |
-| Application release | `v0.99.13`, published 2026-12-10, non-draft, latest; app reports `0.99.13` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.99.13) |
-| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `c6bdc2e` (run 48454822062 succeeded 2026-12-10); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
+| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.99.14` at `cd9146d` | [Repository](https://github.com/CynaCons/PowerScroll) |
+| Application release | `v0.99.14`, published 2026-12-10, non-draft, latest; app reports `0.99.14` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.99.14) |
+| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `cd9146d` (run 48476056041 succeeded 2026-12-10); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
 | npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.73.0 (0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
 | Official MCP Registry | `io.github.CynaCons/powerscroll@0.67.1`, active (re-checked 2026-10-28). 0.71.0 waits for npm (Registry validation queries npm) | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
 
@@ -24,14 +24,34 @@ them, and the release carries the 0.70.0 tarball as an asset.
 
 ## GitHub release assets
 
-The `v0.99.13` release contains (digests reported by the GitHub API; the HTML
+The `v0.99.14` release contains (digests reported by the GitHub API; the HTML
 digest equals the committed and locally tested `dist-template/index.html`):
 
 | Asset | Size | SHA-256 | Meaning |
 |---|---:|---|---|
-| `PowerScroll.html` | 3,146,233 bytes | `6ed3601f70c7d509ea78437fc436e63373e76ba2643a00f9c4c1cf7c3a10db76` | Primary self-contained notebook application |
-| `PowerNote.html` | 3,146,233 bytes | `6ed3601f70c7d509ea78437fc436e63373e76ba2643a00f9c4c1cf7c3a10db76` | Byte-identical compatibility alias for legacy updates |
-| `powerscroll-mcp.tgz` | 34,685 bytes | `dead4fb277afccee3dced9876eb39839bc221fe45f4b06a94c543111d84ce820` | MCP package snapshot, version `0.73.0` (committed `02feec8`, unchanged in v0.99.5 to v0.99.13); not on npm yet (npm serves `0.67.1`) |
+| `PowerScroll.html` | 3,146,641 bytes | `95ce50face53d73fcd985e0b575fae6af16c34cfd91d43485cc1da8e45ad4de6` | Primary self-contained notebook application |
+| `PowerNote.html` | 3,146,641 bytes | `95ce50face53d73fcd985e0b575fae6af16c34cfd91d43485cc1da8e45ad4de6` | Byte-identical compatibility alias for legacy updates |
+| `powerscroll-mcp.tgz` | 34,685 bytes | `dead4fb277afccee3dced9876eb39839bc221fe45f4b06a94c543111d84ce820` | MCP package snapshot, version `0.73.0` (committed `02feec8`, unchanged in v0.99.5 to v0.99.14); not on npm yet (npm serves `0.67.1`) |
+
+## Verified for v0.99.14
+
+- Owner bug 2026-12-10: in a big notebook, a scroll clicked in the sidebar
+  from another page (the Agent Board) opened its page on the first scroll.
+  A board page has no canvas, so the new stage mounted at the origin while
+  the camera moved in the store. The focus now waits for the canvas to have
+  a size, and a mounting stage takes the stored camera (REQ-HIER-027, T267).
+  App-only; MCP unchanged.
+- PR #57 merged (`eaf2085`), then PR #58 committed the rebuilt
+  `dist-template/` (`cd9146d`); `Build & Release` dispatched with tag
+  `v0.99.14` (run 48476060531), Pages 48476056041 and CI 48476056052
+  succeeded. Release non-draft and latest; both HTML assets 3,146,641 bytes,
+  sha256 `95ce50fa...84ad4de6`, equal to the committed
+  `dist-template/index.html`. MCP tarball unchanged. Live HTML not fetched
+  (proxy refuses github.io).
+- Cloud campaign: 1093 passed, 2 failed: T191:120 and T200:76 (storefront
+  image widths) both fail on a `main` checkout in this container too. One
+  earlier run was void (its dev server was killed mid-run). PR CI green.
+- Showcase: https://claude.ai/artifact/CFUD9ZJjJbL5R58VtK9pFT
 
 ## Verified for v0.99.13
 
