@@ -375,7 +375,7 @@ export class BoardTreeRenderer {
   /** Which readability layers are drawn: topic arcs, now marks, ready next, agent trails. */
   setShow(show: TreeShow) {
     const same = show.arcs === this.show.arcs && show.now === this.show.now
-      && show.ready === this.show.ready && show.trail === this.show.trail;
+      && show.ready === this.show.ready && show.trail === this.show.trail && show.inward === this.show.inward;
     if (same) return;
     this.show = { ...show };
     this.invalidate();
@@ -1304,8 +1304,11 @@ export class BoardTreeRenderer {
     const fullHeads = new Path2D();
     const faded = new Path2D();
     const fadedHeads = new Path2D();
+    // Agents at the centre: cards sit by tier, not by what they wait on, so the arrows cross the
+    // tree; at rest they are drawn faint and a hover still draws a card's own in full.
+    const faint = this.show.inward;
     for (const [from, to] of layout.edges) {
-      const dimmed = spot && (!spot[from] || !spot[to]);
+      const dimmed = faint || (spot && (!spot[from] || !spot[to]));
       draw(dimmed ? faded : full, dimmed ? fadedHeads : fullHeads, from, to, 0, size);
     }
     ctx.lineJoin = 'round';
