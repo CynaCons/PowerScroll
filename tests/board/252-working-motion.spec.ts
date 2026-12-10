@@ -2,6 +2,9 @@
  * Test 252: a task keeps moving for as long as an agent works on it.
  * Covers: REQ-BOARD-068, REQ-BOARD-020, REQ-BOARD-055
  *
+ * Owner request 2026-12-09: a pulse instead of rotations. The comet that circled a worked-on node
+ * became a breathing ring with a halo that swells and fades; the Lanes spinner became a pulsing dot.
+ *
  * Owner request 2026-11-26: "constant animations as long as a task is being worked on by agents".
  * Before, a card and its tree node moved only for 60 s after the agent's last write, so an agent
  * reading code between writes looked idle. Now a held card moves until the agent has been quiet
@@ -85,13 +88,13 @@ test('a finished or waiting card does not move, whoever holds it', async ({ page
   await expect(card).toHaveAttribute('data-active', 'false');
 });
 
-test('in the tree a comet circles the task for as long as the agent works, then the fault takes over', async ({ page }) => {
+test('in the tree the ring pulses for as long as the agent works, then the fault takes over', async ({ page }) => {
   const boardId = await openBoard(page);
   await claimDoing(page, boardId, 'Parser', 'feature-1');
   await showTree(page);
 
   await ageAgents(page, 5 * 60_000);
-  await expect.poll(async () => (await held(page))?.comet).toBe(true);
+  await expect.poll(async () => (await held(page))?.pulse).toBe(true);
   expect((await held(page)).live).toBe(true);
   expect((await held(page)).fault).toBe(false);
   await expect.poll(async () => (await stats(page)).animating).toBe(true);
@@ -104,16 +107,50 @@ test('in the tree a comet circles the task for as long as the agent works, then 
   await ageAgents(page, 10 * 60_000 + 1_000);
   await expect.poll(async () => (await held(page))?.fault).toBe(true);
   expect((await held(page)).live).toBe(false);
-  expect((await held(page)).comet).toBe(false);
+  expect((await held(page)).pulse).toBe(false);
   await expect.poll(async () => (await stats(page)).animating).toBe(false);
 });
 
-test('under reduced motion a working task has no comet and nothing animates', async ({ page }) => {
+test('under reduced motion a working task does not pulse and nothing animates', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const boardId = await openBoard(page);
   await claimDoing(page, boardId, 'Parser', 'feature-1');
   await showTree(page);
   await expect.poll(async () => (await held(page))?.live).toBe(true);
-  expect((await held(page)).comet).toBe(false);
+  expect((await held(page)).pulse).toBe(false);
   expect((await stats(page)).animating).toBe(false);
+});
+
+/** Every running CSS animation on the page whose keyframes turn something. */
+const turning = (page: Page) =>
+  page.evaluate(() => document.getAnimations()
+    .filter((animation) => {
+      const effect = animation.effect as KeyframeEffect | null;
+      return Boolean(effect?.getKeyframes().some((frame) => /rotate/.test(String(frame.transform ?? '')) || frame.rotate));
+    })
+    .map((animation) => (animation as CSSAnimation).animationName ?? 'script'));
+
+test('nothing on the board turns: Lanes marks a working agent with a pulse, not a spinner', async ({ page }) => {
+  const boardId = await openBoard(page);
+  await claimDoing(page, boardId, 'Parser', 'feature-1');
+  await expect(page.getByTestId('board-card-1')).toHaveAttribute('data-active', 'true');
+  expect(await turning(page)).toEqual([]);
+
+  await page.getByTestId('board-view-lanes').click();
+  const ping = page.getByTestId('agent-lane-ping-feature-1');
+  await expect(ping).toBeVisible();
+  expect(await ping.evaluate((element) => getComputedStyle(element).animationName)).toBe('agent-lane-breathe');
+  expect(await ping.evaluate((element) => getComputedStyle(element, '::after').animationName)).toBe('agent-lane-ping');
+  expect(await turning(page)).toEqual([]);
+});
+
+test('under reduced motion the Lanes pulse is still', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const boardId = await openBoard(page);
+  await claimDoing(page, boardId, 'Parser', 'feature-1');
+  await page.getByTestId('board-view-lanes').click();
+  const ping = page.getByTestId('agent-lane-ping-feature-1');
+  await expect(ping).toBeVisible();
+  expect(await ping.evaluate((element) => getComputedStyle(element).animationName)).toBe('none');
+  expect(await ping.evaluate((element) => getComputedStyle(element, '::after').animationName)).toBe('none');
 });

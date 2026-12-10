@@ -2283,17 +2283,36 @@
 .agent-lane__line > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .agent-lane__quiet { flex: none; color: var(--lanes-faint); }
 
-.agent-lane__spinner {
+/* Working: a dot that breathes and sends out a soft ring. Nothing on the board turns (REQ-BOARD-055). */
+.agent-lane__ping {
   flex: none;
-  width: 10px;
-  height: 10px;
+  position: relative;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  border: 1.8px solid var(--lane-color);
-  border-right-color: transparent;
-  animation: agent-lane-spin 0.9s linear infinite;
+  background: var(--lane-color);
+  animation: agent-lane-breathe 2.4s ease-in-out infinite;
 }
 
-@keyframes agent-lane-spin { to { transform: rotate(360deg); } }
+.agent-lane__ping::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--lane-color);
+  opacity: 0;
+  animation: agent-lane-ping 2.4s ease-out infinite;
+}
+
+@keyframes agent-lane-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes agent-lane-ping {
+  0% { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.6); }
+}
 
 .agent-lane__badge {
   flex: none;
@@ -2439,7 +2458,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .agent-lane__pulse,
-  .agent-lane__spinner,
+  .agent-lane__ping,
+  .agent-lane__ping::after,
   .agent-lane__pip--now::after,
   .agent-lane__tape li { animation: none; }
 }

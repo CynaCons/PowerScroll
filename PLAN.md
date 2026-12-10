@@ -2011,6 +2011,13 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Dependency arrows faint at rest in this mode (a hover still draws them); the Show menu switch now reaches the renderer [agent: claude]
 - [x] REQ-BOARD-080/081 amended, T264 dense-board test, checks, release v0.99.12 [agent: claude]
 
+### v0.99.13 — Board: a pulse instead of rotations
+**Goal:** Owner request 2026-12-09: "a pulsing visual instead of rotations in the PowerScroll agent boards". Two things turned: the comet circling a worked-on node in the tree, and the spinner on a working agent's checklist line in Lanes. Both now pulse; Cards already pulsed.
+- [x] Owner request 2026-12-09: pulse instead of rotations on the Agent Board
+- [x] Tree: the comet is replaced by a breathing ring with a halo that swells and fades, same 2.4 s period and 12 fps cap [agent: claude]
+- [x] Lanes: the spinner is replaced by a breathing dot with a fading ring; still under reduced motion [agent: claude]
+- [x] REQ-BOARD-055 rewritten, T252 asserts no running animation on the board rotates, checks, release v0.99.13 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
