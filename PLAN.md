@@ -2002,6 +2002,15 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Agent tags: drop " · working" when crowded and never draw one tag over another [agent: claude]
 - [x] REQ-BOARD-080/081 rewritten, T264 rewritten with a big-board stress test, checks, release v0.99.11 [agent: claude]
 
+### v0.99.12 — Tree: every agent on the inner circle, however busy the board
+**Goal:** Owner report 2026-12-09: "when I have a lot of tasks and a lot of next planned tasks, the agent is still away ... it doesn't go immediately in the inner circle, and that's what we want." On a dense board (12 topics, 15 agents, 8 to 14 stale cards in progress and 20 to 35 planned cards per busy topic, agents' cards waiting on planned cards) v0.99.11 put agents 514 to 1008 out: their card waited for its blockers to be placed first, and stale cards in progress filled the first rings. Now the cards agents hold always take the first ring after their topic; placement inward no longer follows what waits on what.
+- [x] Owner report 2026-12-09: agents not on the inner circle on a busy board
+- [x] Reproduced on a dense board (T264 dense test fails on v0.99.11) [agent: claude]
+- [x] Held cards first, on the first ring (two or three rings only when the topics would pass 170); wedges sized for them; blockers no longer hold any card back inward [agent: claude]
+- [x] Fix: a first-ring card that waits on an unplaced card hung its line off the hub [agent: claude]
+- [x] Dependency arrows faint at rest in this mode (a hover still draws them); the Show menu switch now reaches the renderer [agent: claude]
+- [x] REQ-BOARD-080/081 amended, T264 dense-board test, checks, release v0.99.12 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 

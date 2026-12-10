@@ -276,3 +276,98 @@ test('agents at the centre: a large uneven board keeps every agent next to its t
   }
   expect(overlaps).toEqual([]);
 });
+
+/**
+ * A dense board where agents have a lot on their plate: each busy topic has many cards in progress
+ * (some stale, held by no connected agent), a long queue of planned cards, long history, and the
+ * card an agent is on waits on planned cards. Agents also hold queued cards in other topics.
+ */
+async function seedDense(page: Page, boardId: string) {
+  return page.evaluate((id) => {
+    const store = (window as any).__POWERNOTE_STORES__.workspace.getState();
+    let seedValue = 11;
+    const rnd = () => (seedValue = (seedValue * 16807) % 2147483647) / 2147483647;
+    const labels = ['Editor', 'Board', 'Sync', 'Release', 'Tree view', 'Lanes', 'MCP bridge', 'Search', 'Canvas', 'Diagrams', 'Docs', 'Perf'];
+    const cards: any[] = [];
+    const present: Array<[string, string]> = [];
+    const per: Record<string, number> = {};
+    const now = Date.now();
+    const add = (label: string, column: string, at: number, assignee?: string, dependsOn?: string[]) => {
+      const n = cards.length + 1;
+      const order = per[column] = (per[column] ?? -1) + 1;
+      cards.push({
+        id: `c${n}`, number: n, title: `${label} task ${n}`, description: '', column, order, assignee, labels: [label],
+        checklist: [], notes: [], question: column === 'waiting' ? 'Which way?' : undefined, createdBy: 'planner',
+        createdAt: now - 3e9 + n, updatedAt: at, dependsOn,
+      });
+      return `c${n}`;
+    };
+    labels.forEach((label, k) => {
+      const busy = k < 6;
+      for (let i = 0, done = 10 + Math.floor(rnd() * 50); i < done; i++) add(label, 'done', now - (done - i) * 3.6e6);
+      // Planned work first, so the agent's card can wait on it.
+      const planned: string[] = [];
+      for (let i = 0, todo = busy ? 20 + Math.floor(rnd() * 15) : 3; i < todo; i++) {
+        planned.push(add(label, 'todo', now - 1e6, busy && i < 6 ? `agent-${k}` : undefined, i > 0 ? [planned[i - 1]] : undefined));
+      }
+      // Stale cards in progress (the agent that took them is gone), queued before the live one.
+      for (let i = 0, stale = busy ? 8 + Math.floor(rnd() * 6) : 1; i < stale; i++) add(label, 'doing', now - 3e6, `old-${k}-${i}`, [planned[i % planned.length]]);
+      if (rnd() < 0.4) add(label, 'waiting', now - 6e5, `asker-${k}`);
+      if (busy) {
+        // The card the agent is on waits on planned cards; two agents per busy topic.
+        present.push([`agent-${k}`, add(label, 'doing', now - 6e4, `agent-${k}`, [planned[3], planned[7]])]);
+        present.push([`helper-${k}`, add(label, 'doing', now - 6e4, `helper-${k}`, [planned[2]])]);
+      } else if (k % 2) {
+        // An agent picking up a planned card deep in the queue.
+        const card = cards.find((c) => c.id === planned[planned.length - 1]);
+        card.assignee = `picker-${k}`;
+        present.push([`picker-${k}`, card.id]);
+      }
+    });
+    store.updateBoard(id, () => ({ cards, events: [], nextNumber: cards.length + 1, nextSeq: 1 }));
+    const presence = (window as any).__POWERNOTE_AGENT_PRESENCE__.getState();
+    for (const [name, cardId] of present) presence.recordAction(name, { cardId, boardId: id });
+    return { total: cards.length, held: present.map(([, cardId]) => cardId) };
+  }, boardId);
+}
+
+test('agents at the centre: on a dense board every agent is on the first ring after its topic', async ({ page }) => {
+  // Owner report 2026-12-09: "when I have a lot of tasks and a lot of next planned tasks, the agent is
+  // still away ... it doesn't go immediately in the inner circle, and that's what we want."
+  test.setTimeout(60_000);
+  const boardId = await openBoard(page);
+  const { total, held } = await seedDense(page, boardId);
+  await page.getByTestId('board-view-tree').click();
+  await expect(page.getByTestId('board-tree')).toBeVisible();
+  await page.getByTestId('board-tree-show').click();
+  await page.getByTestId('board-tree-show-inward').check();
+  await page.keyboard.press('Escape');
+  type Full = Node & { key: string; parent: number; topic: string | null; state?: string; agent: string | null };
+  const read = async () => (await page.evaluate(() => (window as any).__POWERNOTE_BOARD_TREE__.nodes())) as Full[];
+  await expect.poll(async () => (await read()).filter((node) => node.kind === 'card').length).toBe(total);
+  await expect.poll(async () => (await read()).filter((node) => node.agent).length).toBe(held.length);
+
+  const nodes = await read();
+  const dist = (node: Full) => Math.hypot(node.x, node.y);
+  const topicD = dist(nodes.find((node) => node.kind === 'topic')!);
+  const cards = nodes.filter((node) => node.kind === 'card');
+  const agents = cards.filter((node) => node.agent);
+  expect(agents.map((node) => node.cardId).sort()).toEqual([...held].sort());
+  for (const agent of agents) {
+    // On the first ring right after its topic, and its line comes from the topic.
+    expect(dist(agent) - topicD, `${agent.agent}`).toBeCloseTo(40, 0);
+    expect(nodes[agent.parent].kind, `${agent.agent}`).toBe('topic');
+    expect(nodes[agent.parent].topic).toBe(agent.topic);
+    // Nearer the hub than every card of its topic that no agent holds.
+    const others = cards.filter((node) => node.topic === agent.topic && !node.agent);
+    expect(dist(agent), `${agent.agent}`).toBeLessThan(Math.min(...others.map(dist)));
+  }
+  // No two cards overlap.
+  const overlaps: string[] = [];
+  for (let i = 0; i < cards.length; i++) {
+    for (let j = i + 1; j < cards.length; j++) {
+      if (Math.hypot(cards[i].x - cards[j].x, cards[i].y - cards[j].y) <= cards[i].r + cards[j].r) overlaps.push(`${cards[i].cardId}/${cards[j].cardId}`);
+    }
+  }
+  expect(overlaps).toEqual([]);
+});
