@@ -2018,6 +2018,13 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Lanes: the spinner is replaced by a breathing dot with a fading ring; still under reduced motion [agent: claude]
 - [x] REQ-BOARD-055 rewritten, T252 asserts no running animation on the board rotates, checks, release v0.99.13 [agent: claude]
 
+### v0.99.14 — Open the scroll you clicked, from any page
+**Goal:** Owner bug 2026-12-10: in a big notebook, clicking a scroll in the sidebar while on another page (the Agent Board) opened its page on the first scroll, slowly, instead of on the clicked one. A board or plan page has no canvas: the camera moved in the store while the new canvas mounted at the origin, and the focus measured the window instead of the canvas.
+- [x] Owner bug 2026-12-10: a scroll clicked from another page lands on that scroll
+- [x] A focus asked for with no canvas on screen waits for the canvas to have a size, then runs for its page only [agent: claude]
+- [x] A newly mounted stage starts at the stored camera, not the origin [agent: claude]
+- [x] REQ-HIER-027, T267 (from a board: last and middle scroll), checks, release v0.99.14 [agent: claude]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
