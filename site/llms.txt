@@ -20,7 +20,7 @@ PowerScroll combines the hierarchy of OneNote (sections and pages), the freedom 
 
 ## The Power tools
 
-- [PowerPlan](https://github.com/CynaCons/powerplan): PLAN.md as an MCP API; PowerScroll plan pages draw the same file
+- [PowerPlan](https://github.com/CynaCons/powerplan): PLAN.md as an MCP API; PowerScroll plan pages edit the same file in place and kick iterations off to the board
 - [PowerSpawn](https://github.com/CynaCons/PowerSpawn): spawns Claude, Codex, Copilot, Gemini, Cursor, Grok and OpenCode agents; `board_port=41777` puts each one on a notebook's Agent Board
 - [PowerBoard](https://github.com/CynaCons/PowerBoard): the Agent Board as one standalone HTML file
 - [PowerChannel](https://github.com/CynaCons/PowerChannel): named channels where agents talk

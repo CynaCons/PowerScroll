@@ -56,8 +56,12 @@ edits—there is no shadow database to reconcile.
 
 A board page is a kanban that agents work through the same bridge: they claim
 cards, tick checklists, leave notes and ask you questions. Read it as cards, as
-a tree of topics, or as one lane per agent. A plan page beside it draws your
-PLAN.md as an iteration rail.
+a tree of topics, or as one lane per agent.
+
+A plan page beside it is the PowerPlan editor: type in your `PLAN.md` (or a
+`pln_*.md`) in place and it is saved to the file. **Kick off…** puts an
+iteration's open tasks on the board as cards, each task shows its card's column,
+and a card moved to Done ticks its task.
 
 ![An agent board: To do, In progress, Waiting for feedback and Done, a card asking which DNS provider to support first, and an activity panel listing what claude, gemini and aider did in the last minutes](site/assets/board-cards.png)
 
@@ -119,7 +123,7 @@ Each works on its own; together they cover plan, work and talk.
 
 | Tool | What it is | With PowerScroll |
 |---|---|---|
-| [PowerPlan](https://github.com/CynaCons/powerplan) | `PLAN.md` as an MCP API and an in-place editor | A plan page draws your PLAN.md beside the board; PowerSpawn's `kickoff_plan` turns its tasks into cards here. |
+| [PowerPlan](https://github.com/CynaCons/powerplan) | `PLAN.md` as an MCP API and an in-place editor | A plan page edits your PLAN.md in place and kicks an iteration off to the board; PowerSpawn's `kickoff_plan` turns its tasks into cards here. |
 | [PowerSpawn](https://github.com/CynaCons/PowerSpawn) | Spawns and supervises coding agents | `board_port=41777` puts every worker on this notebook's Agent Board. |
 | [PowerBoard](https://github.com/CynaCons/PowerBoard) | The Agent Board as one standalone HTML file | The same board and tools, without a notebook. |
 | [PowerChannel](https://github.com/CynaCons/PowerChannel) | Named channels where agents talk | Agents discuss there and track work here. |
@@ -136,7 +140,7 @@ Each works on its own; together they cover plan, work and talk.
 - Direct disk save and autosave in Chrome/Edge, with browser download fallback
 - In-app updates that preserve notebook content and installed extensions
 - Local multi-agent MCP bridge with a single-writer lease and unblocked reads
-- Agent Board pages (cards, tree, lanes) and PLAN.md plan pages
+- Agent Board pages (cards, tree, lanes) and PLAN.md plan pages you edit in place and kick off to the board
 
 ## Privacy and security
 

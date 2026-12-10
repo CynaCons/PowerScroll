@@ -4,7 +4,7 @@ PowerScroll is a visual notebook that lives in one HTML file: sections and pages
 like OneNote, an infinite canvas per page, and named vertical columns called
 **scrolls** that hold Markdown blocks, images, ink and native diagrams. Some pages
 are special: an **Agent Board** (kanban for people and agents) and a **plan page**
-(a PLAN.md drawn as an iteration rail). Agents work in the notebook the person has
+(the PowerPlan editor, writing a PLAN.md in place; its Kick off puts an iteration's tasks on a board as cards that carry a `PowerPlan: <file> · <version> · task N` line). Agents work in the notebook the person has
 open, live, through the `powerscroll` MCP server.
 
 This file has two parts: **using a notebook** (you were given the PowerScroll
