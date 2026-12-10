@@ -4,15 +4,15 @@ This file records externally observed deployment state. Update it after every
 release or distribution change. It is a ledger, not a substitute for querying
 the live services before a new release.
 
-**Last verified:** 2026-12-10, after v0.99.12
+**Last verified:** 2026-12-10, after v0.99.13
 
 ## Current public state
 
 | Surface | Deployed state | Verification |
 |---|---|---|
-| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.99.12` at `c1f0523` | [Repository](https://github.com/CynaCons/PowerScroll) |
-| Application release | `v0.99.12`, published 2026-12-10, non-draft, latest; app reports `0.99.12` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.99.12) |
-| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `c1f0523` (run 48454450564 succeeded 2026-12-10); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
+| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.99.13` at `c6bdc2e` | [Repository](https://github.com/CynaCons/PowerScroll) |
+| Application release | `v0.99.13`, published 2026-12-10, non-draft, latest; app reports `0.99.13` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.99.13) |
+| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `c6bdc2e` (run 48454822062 succeeded 2026-12-10); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
 | npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.73.0 (0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
 | Official MCP Registry | `io.github.CynaCons/powerscroll@0.67.1`, active (re-checked 2026-10-28). 0.71.0 waits for npm (Registry validation queries npm) | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
 
@@ -24,14 +24,31 @@ them, and the release carries the 0.70.0 tarball as an asset.
 
 ## GitHub release assets
 
-The `v0.99.12` release contains (digests reported by the GitHub API; the HTML
+The `v0.99.13` release contains (digests reported by the GitHub API; the HTML
 digest equals the committed and locally tested `dist-template/index.html`):
 
 | Asset | Size | SHA-256 | Meaning |
 |---|---:|---|---|
-| `PowerScroll.html` | 3,145,862 bytes | `b400644af103c91faa6f1868305e973a31b4b0c419285eab2d8c2198bbfc01be` | Primary self-contained notebook application |
-| `PowerNote.html` | 3,145,862 bytes | `b400644af103c91faa6f1868305e973a31b4b0c419285eab2d8c2198bbfc01be` | Byte-identical compatibility alias for legacy updates |
-| `powerscroll-mcp.tgz` | 34,685 bytes | `dead4fb277afccee3dced9876eb39839bc221fe45f4b06a94c543111d84ce820` | MCP package snapshot, version `0.73.0` (committed `02feec8`, unchanged in v0.99.5 to v0.99.12); not on npm yet (npm serves `0.67.1`) |
+| `PowerScroll.html` | 3,146,233 bytes | `6ed3601f70c7d509ea78437fc436e63373e76ba2643a00f9c4c1cf7c3a10db76` | Primary self-contained notebook application |
+| `PowerNote.html` | 3,146,233 bytes | `6ed3601f70c7d509ea78437fc436e63373e76ba2643a00f9c4c1cf7c3a10db76` | Byte-identical compatibility alias for legacy updates |
+| `powerscroll-mcp.tgz` | 34,685 bytes | `dead4fb277afccee3dced9876eb39839bc221fe45f4b06a94c543111d84ce820` | MCP package snapshot, version `0.73.0` (committed `02feec8`, unchanged in v0.99.5 to v0.99.13); not on npm yet (npm serves `0.67.1`) |
+
+## Verified for v0.99.13
+
+- Owner request 2026-12-09: a pulse instead of rotations on the Agent Board.
+  The tree comet around a worked-on task became a breathing ring with a halo
+  that swells and fades; the Lanes spinner became a breathing dot with a
+  fading ring (REQ-BOARD-055 rewritten, T252). App-only; MCP unchanged.
+- PR #54 merged (`c6bdc2e`) after the owner's tap; `Build & Release`
+  dispatched with tag `v0.99.13` (run 48454829352), Pages 48454822062 and CI
+  48454822006 succeeded. Release non-draft and latest; both HTML assets
+  3,146,233 bytes, sha256 `6ed3601f...3a10db76`, equal to the committed
+  `dist-template/index.html`. MCP tarball unchanged. Live HTML not fetched
+  (proxy refuses github.io).
+- Cloud campaign: 1090 passed, 2 failed: T234:133 passed on rerun (load
+  flake, three dev servers sharing the CPU), T191:120 fails on `main` too.
+  PR CI green.
+- Showcase: https://claude.ai/artifact/AWn6gEeYNHhY6L9Qk3ssM6
 
 ## Verified for v0.99.12
 
