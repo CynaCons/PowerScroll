@@ -3,15 +3,15 @@
   "filename": "Welcome to PowerScroll",
   "sections": [
     {
-      "id": "d5TOhXyKO8Y5",
+      "id": "7a3rHklrwFaA",
       "title": "Welcome",
       "pages": [
         {
-          "id": "RE3NMXWZm36G",
+          "id": "sO0bqhsnQm_l",
           "title": "Start here",
           "nodes": [
             {
-              "id": "lcDgngShQ8BT",
+              "id": "UiXx5yIQ1lvI",
               "type": "text",
               "x": 60,
               "y": 48,
@@ -27,7 +27,7 @@
               }
             },
             {
-              "id": "kauoJXmoWxM-",
+              "id": "dSBeePFpAcFH",
               "type": "text",
               "x": 60,
               "y": 151,
@@ -43,7 +43,7 @@
               }
             },
             {
-              "id": "Nh0wFQb7iZn-",
+              "id": "ZNKkqCTU9OOo",
               "type": "text",
               "x": 60,
               "y": 467,
@@ -59,7 +59,7 @@
               }
             },
             {
-              "id": "sWd9lBkpipn9",
+              "id": "b1vIyGKXRBCG",
               "type": "text",
               "x": 700,
               "y": 48,
@@ -75,7 +75,7 @@
               }
             },
             {
-              "id": "DrZXg398E2ZT",
+              "id": "4v1mPJmaOfYS",
               "type": "text",
               "x": 700,
               "y": 272,
@@ -91,28 +91,28 @@
               }
             },
             {
-              "id": "qEsmzwIJPn1I",
+              "id": "3eawMPuVylMh",
               "type": "diagram",
               "x": 700,
               "y": 413,
               "width": 544,
               "height": 81.89247311827957,
               "layer": 2,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "source": "flowchart LR\n  A[Write and draw] --> B[Press Ctrl+S]\n  B --> C[One HTML file]\n  C --> D[Open anywhere]",
                 "title": "One file, start to finish"
               }
             },
             {
-              "id": "WG9XaOnK61j2",
+              "id": "U5i7BovZzQB_",
               "type": "shape",
               "x": 711.6989247311828,
               "y": 444.5870967741935,
               "width": 88.32688172043011,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -123,14 +123,14 @@
               }
             },
             {
-              "id": "MwcLs3ITEFkx",
+              "id": "7PmV80SzfqpB",
               "type": "text",
               "x": 738.3139784946236,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -140,14 +140,14 @@
               }
             },
             {
-              "id": "PE7se-pRgJeD",
+              "id": "Rbp9OwOkeEwD",
               "type": "text",
               "x": 721.3505376344086,
               "y": 459.7956989247312,
               "width": 69.0236559139785,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "Write and draw",
                 "fontSize": 8.189247311827957,
@@ -157,14 +157,14 @@
               }
             },
             {
-              "id": "y4lqe8sqMNes",
+              "id": "Getxs7PjCQ3e",
               "type": "shape",
               "x": 858.5204301075269,
               "y": 444.5870967741935,
               "width": 81.89247311827957,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -175,14 +175,14 @@
               }
             },
             {
-              "id": "C3oe0QFrVm-j",
+              "id": "AYh3y5bAKFwY",
               "type": "text",
               "x": 881.9182795698925,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -192,14 +192,14 @@
               }
             },
             {
-              "id": "loyu8SjYgfna",
+              "id": "aFUeeM_KQnAw",
               "type": "text",
               "x": 870.2193548387097,
               "y": 459.7956989247312,
               "width": 58.49462365591398,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "Press Ctrl+S",
                 "fontSize": 8.189247311827957,
@@ -209,14 +209,14 @@
               }
             },
             {
-              "id": "4MtPzXjgA5yf",
+              "id": "6hpcUrvD6y1g",
               "type": "shape",
               "x": 998.9075268817205,
               "y": 444.5870967741935,
               "width": 84.23225806451613,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -227,14 +227,14 @@
               }
             },
             {
-              "id": "l-aV8mnT5X4A",
+              "id": "my-eqXaZdg-1",
               "type": "text",
               "x": 1023.4752688172043,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -244,14 +244,14 @@
               }
             },
             {
-              "id": "wGN_rA06RrDO",
+              "id": "pk4FLL2LErSg",
               "type": "text",
               "x": 1008.5591397849462,
               "y": 459.7956989247312,
               "width": 64.92903225806452,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "One HTML file",
                 "fontSize": 8.189247311827957,
@@ -261,14 +261,14 @@
               }
             },
             {
-              "id": "QCmTANiOiV6f",
+              "id": "A9PMKSOKyY2K",
               "type": "shape",
               "x": 1141.6344086021504,
               "y": 444.5870967741935,
               "width": 90.66666666666667,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -279,14 +279,14 @@
               }
             },
             {
-              "id": "5O0rGTTsgi9_",
+              "id": "1uc_TFTLp6Jq",
               "type": "text",
               "x": 1169.4193548387098,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -296,14 +296,14 @@
               }
             },
             {
-              "id": "PsXCR8kizdWq",
+              "id": "ubzsPTSay5iz",
               "type": "text",
               "x": 1151.2860215053763,
               "y": 459.7956989247312,
               "width": 71.36344086021505,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "Open anywhere",
                 "fontSize": 8.189247311827957,
@@ -313,14 +313,14 @@
               }
             },
             {
-              "id": "3U5u091OA4gk",
+              "id": "HgC1aV9Dw8uZ",
               "type": "shape",
               "x": 800.0258064516129,
               "y": 463.89032258064515,
               "width": 58.49462365591398,
               "height": 0,
               "layer": 4,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -330,14 +330,14 @@
               }
             },
             {
-              "id": "Rt5AGK8tK8Bp",
+              "id": "baGlJ7M1waqI",
               "type": "shape",
               "x": 940.4129032258064,
               "y": 463.89032258064515,
               "width": 58.49462365591398,
               "height": 0,
               "layer": 4,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -347,14 +347,14 @@
               }
             },
             {
-              "id": "3JZUs9ZKp2GN",
+              "id": "xqbloXfjchI4",
               "type": "shape",
               "x": 1083.1397849462364,
               "y": 463.89032258064515,
               "width": 58.49462365591398,
               "height": 0,
               "layer": 4,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -364,26 +364,26 @@
               }
             },
             {
-              "id": "pHPT_B_EIcJZ",
+              "id": "CqgUnxTID6qQ",
               "type": "text",
               "x": 1300,
               "y": 48,
               "width": 560,
-              "height": 175,
+              "height": 197,
               "layer": 3,
               "data": {
                 "fontSize": 16,
                 "fontFamily": "Inter, system-ui, sans-serif",
                 "fontStyle": "normal",
                 "fill": "#1a1a1a",
-                "text": "## An agent in your notebook\n\nPowerScroll ships a local MCP server. Start it on your machine:\n\n```\nnpx -y powerscroll-mcp\n```\n\nThen turn on **Settings → Agent bridge**. Claude Code, Codex, Cursor or any MCP client can now read pages, write blocks, draw diagrams and work the board."
+                "text": "## An agent in your notebook\n\nPowerScroll ships a local MCP server with every release. Start it on your machine:\n\n```\nnpx -y https://github.com/CynaCons/PowerScroll/releases/latest/download/powerscroll-mcp.tgz\n```\n\nThen turn on **Settings → Agent bridge**. Claude Code, Codex, Cursor or any MCP client can now read pages, write blocks, draw diagrams and work the board."
               }
             },
             {
-              "id": "ONOfILBYgfaq",
+              "id": "39NZqmpD9oQO",
               "type": "text",
               "x": 1300,
-              "y": 235,
+              "y": 257,
               "width": 560,
               "height": 156,
               "layer": 3,
@@ -396,10 +396,10 @@
               }
             },
             {
-              "id": "2n7zDSxvbR6J",
+              "id": "kB8D1dtm5trI",
               "type": "text",
               "x": 1300,
-              "y": 403,
+              "y": 425,
               "width": 560,
               "height": 106,
               "layer": 3,
@@ -414,19 +414,19 @@
           ],
           "scrolls": [
             {
-              "id": "xf5N2yIIuhbC",
+              "id": "Mj5LfPHpib3b",
               "title": "Welcome",
               "column": 0,
               "width": 600
             },
             {
-              "id": "B4qyPBYTJKU-",
+              "id": "qGeqExeYHx4T",
               "title": "Try it",
               "column": 1,
               "width": 560
             },
             {
-              "id": "wpHm7YxT4qYT",
+              "id": "a2GzeqYmwSsS",
               "title": "Bring an agent",
               "column": 2,
               "width": 560
@@ -437,11 +437,11 @@
       ]
     },
     {
-      "id": "K14IkNN4s6zL",
+      "id": "-xgTC-KwgXji",
       "title": "Pulse",
       "pages": [
         {
-          "id": "M0V2W21jUlxu",
+          "id": "PlgikXivyqnv",
           "title": "Agent board",
           "kind": "board",
           "board": {
@@ -1356,7 +1356,7 @@
           "scrolls": []
         },
         {
-          "id": "NygGw0DX8MUJ",
+          "id": "7qQIP_sWb4Pg",
           "title": "Release plan",
           "kind": "plan",
           "plan": {
@@ -1367,7 +1367,7 @@
           },
           "nodes": [
             {
-              "id": "lcDgngShQ8BT",
+              "id": "UiXx5yIQ1lvI",
               "type": "text",
               "x": 60,
               "y": 48,
@@ -1383,7 +1383,7 @@
               }
             },
             {
-              "id": "kauoJXmoWxM-",
+              "id": "dSBeePFpAcFH",
               "type": "text",
               "x": 60,
               "y": 151,
@@ -1399,7 +1399,7 @@
               }
             },
             {
-              "id": "Nh0wFQb7iZn-",
+              "id": "ZNKkqCTU9OOo",
               "type": "text",
               "x": 60,
               "y": 467,
@@ -1415,7 +1415,7 @@
               }
             },
             {
-              "id": "sWd9lBkpipn9",
+              "id": "b1vIyGKXRBCG",
               "type": "text",
               "x": 700,
               "y": 48,
@@ -1431,7 +1431,7 @@
               }
             },
             {
-              "id": "DrZXg398E2ZT",
+              "id": "4v1mPJmaOfYS",
               "type": "text",
               "x": 700,
               "y": 272,
@@ -1447,28 +1447,28 @@
               }
             },
             {
-              "id": "qEsmzwIJPn1I",
+              "id": "3eawMPuVylMh",
               "type": "diagram",
               "x": 700,
               "y": 413,
               "width": 544,
               "height": 81.89247311827957,
               "layer": 2,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "source": "flowchart LR\n  A[Write and draw] --> B[Press Ctrl+S]\n  B --> C[One HTML file]\n  C --> D[Open anywhere]",
                 "title": "One file, start to finish"
               }
             },
             {
-              "id": "WG9XaOnK61j2",
+              "id": "U5i7BovZzQB_",
               "type": "shape",
               "x": 711.6989247311828,
               "y": 444.5870967741935,
               "width": 88.32688172043011,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1479,14 +1479,14 @@
               }
             },
             {
-              "id": "MwcLs3ITEFkx",
+              "id": "7PmV80SzfqpB",
               "type": "text",
               "x": 738.3139784946236,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -1496,14 +1496,14 @@
               }
             },
             {
-              "id": "PE7se-pRgJeD",
+              "id": "Rbp9OwOkeEwD",
               "type": "text",
               "x": 721.3505376344086,
               "y": 459.7956989247312,
               "width": 69.0236559139785,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "Write and draw",
                 "fontSize": 8.189247311827957,
@@ -1513,14 +1513,14 @@
               }
             },
             {
-              "id": "y4lqe8sqMNes",
+              "id": "Getxs7PjCQ3e",
               "type": "shape",
               "x": 858.5204301075269,
               "y": 444.5870967741935,
               "width": 81.89247311827957,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1531,14 +1531,14 @@
               }
             },
             {
-              "id": "C3oe0QFrVm-j",
+              "id": "AYh3y5bAKFwY",
               "type": "text",
               "x": 881.9182795698925,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -1548,14 +1548,14 @@
               }
             },
             {
-              "id": "loyu8SjYgfna",
+              "id": "aFUeeM_KQnAw",
               "type": "text",
               "x": 870.2193548387097,
               "y": 459.7956989247312,
               "width": 58.49462365591398,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "Press Ctrl+S",
                 "fontSize": 8.189247311827957,
@@ -1565,14 +1565,14 @@
               }
             },
             {
-              "id": "4MtPzXjgA5yf",
+              "id": "6hpcUrvD6y1g",
               "type": "shape",
               "x": 998.9075268817205,
               "y": 444.5870967741935,
               "width": 84.23225806451613,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1583,14 +1583,14 @@
               }
             },
             {
-              "id": "l-aV8mnT5X4A",
+              "id": "my-eqXaZdg-1",
               "type": "text",
               "x": 1023.4752688172043,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -1600,14 +1600,14 @@
               }
             },
             {
-              "id": "wGN_rA06RrDO",
+              "id": "pk4FLL2LErSg",
               "type": "text",
               "x": 1008.5591397849462,
               "y": 459.7956989247312,
               "width": 64.92903225806452,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "One HTML file",
                 "fontSize": 8.189247311827957,
@@ -1617,14 +1617,14 @@
               }
             },
             {
-              "id": "QCmTANiOiV6f",
+              "id": "A9PMKSOKyY2K",
               "type": "shape",
               "x": 1141.6344086021504,
               "y": 444.5870967741935,
               "width": 90.66666666666667,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1635,14 +1635,14 @@
               }
             },
             {
-              "id": "5O0rGTTsgi9_",
+              "id": "1uc_TFTLp6Jq",
               "type": "text",
               "x": 1169.4193548387098,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -1652,14 +1652,14 @@
               }
             },
             {
-              "id": "PsXCR8kizdWq",
+              "id": "ubzsPTSay5iz",
               "type": "text",
               "x": 1151.2860215053763,
               "y": 459.7956989247312,
               "width": 71.36344086021505,
               "height": 24,
               "layer": 5,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "text": "Open anywhere",
                 "fontSize": 8.189247311827957,
@@ -1669,14 +1669,14 @@
               }
             },
             {
-              "id": "3U5u091OA4gk",
+              "id": "HgC1aV9Dw8uZ",
               "type": "shape",
               "x": 800.0258064516129,
               "y": 463.89032258064515,
               "width": 58.49462365591398,
               "height": 0,
               "layer": 4,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -1686,14 +1686,14 @@
               }
             },
             {
-              "id": "Rt5AGK8tK8Bp",
+              "id": "baGlJ7M1waqI",
               "type": "shape",
               "x": 940.4129032258064,
               "y": 463.89032258064515,
               "width": 58.49462365591398,
               "height": 0,
               "layer": 4,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -1703,14 +1703,14 @@
               }
             },
             {
-              "id": "3JZUs9ZKp2GN",
+              "id": "xqbloXfjchI4",
               "type": "shape",
               "x": 1083.1397849462364,
               "y": 463.89032258064515,
               "width": 58.49462365591398,
               "height": 0,
               "layer": 4,
-              "groupId": "qEsmzwIJPn1I",
+              "groupId": "3eawMPuVylMh",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -1720,26 +1720,26 @@
               }
             },
             {
-              "id": "pHPT_B_EIcJZ",
+              "id": "CqgUnxTID6qQ",
               "type": "text",
               "x": 1300,
               "y": 48,
               "width": 560,
-              "height": 175,
+              "height": 197,
               "layer": 3,
               "data": {
                 "fontSize": 16,
                 "fontFamily": "Inter, system-ui, sans-serif",
                 "fontStyle": "normal",
                 "fill": "#1a1a1a",
-                "text": "## An agent in your notebook\n\nPowerScroll ships a local MCP server. Start it on your machine:\n\n```\nnpx -y powerscroll-mcp\n```\n\nThen turn on **Settings → Agent bridge**. Claude Code, Codex, Cursor or any MCP client can now read pages, write blocks, draw diagrams and work the board."
+                "text": "## An agent in your notebook\n\nPowerScroll ships a local MCP server with every release. Start it on your machine:\n\n```\nnpx -y https://github.com/CynaCons/PowerScroll/releases/latest/download/powerscroll-mcp.tgz\n```\n\nThen turn on **Settings → Agent bridge**. Claude Code, Codex, Cursor or any MCP client can now read pages, write blocks, draw diagrams and work the board."
               }
             },
             {
-              "id": "ONOfILBYgfaq",
+              "id": "39NZqmpD9oQO",
               "type": "text",
               "x": 1300,
-              "y": 235,
+              "y": 257,
               "width": 560,
               "height": 156,
               "layer": 3,
@@ -1752,10 +1752,10 @@
               }
             },
             {
-              "id": "2n7zDSxvbR6J",
+              "id": "kB8D1dtm5trI",
               "type": "text",
               "x": 1300,
-              "y": 403,
+              "y": 425,
               "width": 560,
               "height": 106,
               "layer": 3,
@@ -1772,11 +1772,11 @@
           "strokes": []
         },
         {
-          "id": "OUA_zAXnDanG",
+          "id": "7-y6pyC_eUmB",
           "title": "Architecture",
           "nodes": [
             {
-              "id": "j6dC26vmsGPV",
+              "id": "ZyFtw9U5RZRD",
               "type": "text",
               "x": 60,
               "y": 48,
@@ -1792,7 +1792,7 @@
               }
             },
             {
-              "id": "ozQ73VW-wGxa",
+              "id": "aBEzp6dSaZtt",
               "type": "text",
               "x": 60,
               "y": 151,
@@ -1808,28 +1808,28 @@
               }
             },
             {
-              "id": "IxB70XH4l72T",
+              "id": "tXceV_65dBzB",
               "type": "diagram",
               "x": 60,
               "y": 305,
               "width": 584,
               "height": 88.67678958785248,
               "layer": 2,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "source": "flowchart LR\n  W[Check workers] --> E[Incident engine]\n  E --> D[Postgres]\n  D --> P[Status page]",
                 "title": "Pulse at a glance"
               }
             },
             {
-              "id": "HEFOOCezSW8A",
+              "id": "eQ1DTHLaE_6o",
               "type": "shape",
               "x": 72.66811279826464,
               "y": 339.2039045553145,
               "width": 95.0108459869848,
               "height": 41.804772234273315,
               "layer": 3,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1840,14 +1840,14 @@
               }
             },
             {
-              "id": "lePrFZpconut",
+              "id": "QYWLzl8rHd28",
               "type": "text",
               "x": 101.17136659436008,
               "y": 344.2711496746204,
               "width": 38.004338394793926,
               "height": 15.20173535791757,
               "layer": 5,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.967462039045553,
@@ -1857,14 +1857,14 @@
               }
             },
             {
-              "id": "DrPnDkI9rIKq",
+              "id": "BciCPvPgTTKR",
               "type": "text",
               "x": 83.11930585683297,
               "y": 355.6724511930586,
               "width": 74.10845986984815,
               "height": 17.735357917570497,
               "layer": 5,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "text": "Check workers",
                 "fontSize": 8.867678958785248,
@@ -1874,14 +1874,14 @@
               }
             },
             {
-              "id": "wouilPTB6Azi",
+              "id": "r71yY0KYvZLZ",
               "type": "shape",
               "x": 231.01952277657267,
               "y": 339.2039045553145,
               "width": 96.27765726681127,
               "height": 41.804772234273315,
               "layer": 3,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1892,14 +1892,14 @@
               }
             },
             {
-              "id": "3h6I0SzdI3GK",
+              "id": "WVsFsMy_pUZ2",
               "type": "text",
               "x": 260.15618221258137,
               "y": 344.2711496746204,
               "width": 38.004338394793926,
               "height": 15.20173535791757,
               "layer": 5,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.967462039045553,
@@ -1909,14 +1909,14 @@
               }
             },
             {
-              "id": "jnIcR_0Q8FBe",
+              "id": "5WDFyeqoLy5K",
               "type": "text",
               "x": 241.15401301518438,
               "y": 355.6724511930586,
               "width": 76.00867678958785,
               "height": 17.735357917570497,
               "layer": 5,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "text": "Incident engine",
                 "fontSize": 8.867678958785248,
@@ -1926,14 +1926,14 @@
               }
             },
             {
-              "id": "ekcCZ82S3cPZ",
+              "id": "scC0St89pcnc",
               "type": "shape",
               "x": 390.6377440347071,
               "y": 339.2039045553145,
               "width": 88.67678958785248,
               "height": 41.804772234273315,
               "layer": 3,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1944,14 +1944,14 @@
               }
             },
             {
-              "id": "XdqeKqYtoK-8",
+              "id": "YSWHL55i-OS_",
               "type": "text",
               "x": 415.9739696312364,
               "y": 344.2711496746204,
               "width": 38.004338394793926,
               "height": 15.20173535791757,
               "layer": 5,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.967462039045553,
@@ -1961,14 +1961,14 @@
               }
             },
             {
-              "id": "haGxQobQZIhX",
+              "id": "Z7NS7PzZ4Wrw",
               "type": "text",
               "x": 411.2234273318872,
               "y": 355.6724511930586,
               "width": 47.5054229934924,
               "height": 17.735357917570497,
               "layer": 5,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "text": "Postgres",
                 "fontSize": 8.867678958785248,
@@ -1978,14 +1978,14 @@
               }
             },
             {
-              "id": "FD8-3AGXAor3",
+              "id": "oiBtFaEkq2Ck",
               "type": "shape",
               "x": 542.6550976138828,
               "y": 339.2039045553145,
               "width": 88.67678958785248,
               "height": 41.804772234273315,
               "layer": 3,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1996,14 +1996,14 @@
               }
             },
             {
-              "id": "xta1JyYkAtYR",
+              "id": "gJ7VtmMdXBJu",
               "type": "text",
               "x": 567.9913232104121,
               "y": 344.2711496746204,
               "width": 38.004338394793926,
               "height": 15.20173535791757,
               "layer": 5,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.967462039045553,
@@ -2013,14 +2013,14 @@
               }
             },
             {
-              "id": "SzU3JdvGVVLm",
+              "id": "DnY2AG_GCmlS",
               "type": "text",
               "x": 556.590021691974,
               "y": 355.6724511930586,
               "width": 60.80694143167028,
               "height": 17.735357917570497,
               "layer": 5,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "text": "Status page",
                 "fontSize": 8.867678958785248,
@@ -2030,14 +2030,14 @@
               }
             },
             {
-              "id": "C_Y7wqOzIgmQ",
+              "id": "dAZhvlruzR0T",
               "type": "shape",
               "x": 167.67895878524945,
               "y": 360.10629067245117,
               "width": 63.34056399132321,
               "height": 0,
               "layer": 4,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -2047,14 +2047,14 @@
               }
             },
             {
-              "id": "7ZxOlDNCZL0o",
+              "id": "uN6u7XFWy0KX",
               "type": "shape",
               "x": 327.29718004338395,
               "y": 360.10629067245117,
               "width": 63.34056399132321,
               "height": 0,
               "layer": 4,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -2064,14 +2064,14 @@
               }
             },
             {
-              "id": "H-s4cIyUIqWz",
+              "id": "U7ltqcckfdJ3",
               "type": "shape",
               "x": 479.3145336225596,
               "y": 360.10629067245117,
               "width": 63.34056399132321,
               "height": 0,
               "layer": 4,
-              "groupId": "IxB70XH4l72T",
+              "groupId": "tXceV_65dBzB",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -2081,7 +2081,7 @@
               }
             },
             {
-              "id": "lOGc_AUuWWPX",
+              "id": "hWFi0LcmIioz",
               "type": "text",
               "x": 700,
               "y": 48,
@@ -2097,28 +2097,28 @@
               }
             },
             {
-              "id": "kwl8QzVMNFaH",
+              "id": "LSvqPPHrE6vg",
               "type": "diagram",
               "x": 700,
               "y": 144,
               "width": 584,
               "height": 90.84444444444443,
               "layer": 2,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "source": "sequenceDiagram\n  participant W as Worker\n  participant E as Engine\n  participant N as Notifier\n  participant S as Subscriber\n  W->>E: 2 failures\n  E->>N: opened\n  N->>S: message",
                 "title": "Opening an incident"
               }
             },
             {
-              "id": "xv-EsQa-Udqz",
+              "id": "HTZeUOIBctiX",
               "type": "shape",
               "x": 712.9777777777778,
               "y": 179.04,
               "width": 90.84444444444443,
               "height": 42.82666666666666,
               "layer": 3,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -2129,14 +2129,14 @@
               }
             },
             {
-              "id": "egAg71Xm3lAv",
+              "id": "SIP8ZBqBrccR",
               "type": "text",
               "x": 731.4711111111111,
               "y": 184.23111111111112,
               "width": 53.85777777777778,
               "height": 15.573333333333332,
               "layer": 5,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "text": "«participant»",
                 "fontSize": 7.137777777777777,
@@ -2146,14 +2146,14 @@
               }
             },
             {
-              "id": "tZ3MEwwrJraL",
+              "id": "MMvjIJa82Z5R",
               "type": "text",
               "x": 737.3111111111111,
               "y": 195.9111111111111,
               "width": 42.17777777777778,
               "height": 18.168888888888887,
               "layer": 5,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "text": "Worker",
                 "fontSize": 9.084444444444443,
@@ -2163,14 +2163,14 @@
               }
             },
             {
-              "id": "vZNckx8WtVKb",
+              "id": "JJaiQ4GHtjhs",
               "type": "shape",
               "x": 868.7111111111111,
               "y": 179.04,
               "width": 90.84444444444443,
               "height": 42.82666666666666,
               "layer": 3,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -2181,14 +2181,14 @@
               }
             },
             {
-              "id": "FF4LfDdc-n6B",
+              "id": "FbYlriLA6-xy",
               "type": "text",
               "x": 887.2044444444444,
               "y": 184.23111111111112,
               "width": 53.85777777777778,
               "height": 15.573333333333332,
               "layer": 5,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "text": "«participant»",
                 "fontSize": 7.137777777777777,
@@ -2198,14 +2198,14 @@
               }
             },
             {
-              "id": "HD7LhIX7k7f7",
+              "id": "RLVCzbIuv0-N",
               "type": "text",
               "x": 894.3422222222222,
               "y": 195.9111111111111,
               "width": 39.58222222222222,
               "height": 18.168888888888887,
               "layer": 5,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "text": "Engine",
                 "fontSize": 9.084444444444443,
@@ -2215,14 +2215,14 @@
               }
             },
             {
-              "id": "iE-H6L2C_Xhp",
+              "id": "Rg5dn8vk9ook",
               "type": "shape",
               "x": 1024.4444444444443,
               "y": 179.04,
               "width": 90.84444444444443,
               "height": 42.82666666666666,
               "layer": 3,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -2233,14 +2233,14 @@
               }
             },
             {
-              "id": "ZCc-giNt0Edw",
+              "id": "B9GoD12FlURW",
               "type": "text",
               "x": 1042.9377777777777,
               "y": 184.23111111111112,
               "width": 53.85777777777778,
               "height": 15.573333333333332,
               "layer": 5,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "text": "«participant»",
                 "fontSize": 7.137777777777777,
@@ -2250,14 +2250,14 @@
               }
             },
             {
-              "id": "GV8yHAZJZli0",
+              "id": "4WWZIkr7o6o6",
               "type": "text",
               "x": 1048.4533333333334,
               "y": 195.9111111111111,
               "width": 42.82666666666666,
               "height": 18.168888888888887,
               "layer": 5,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "text": "Notifier",
                 "fontSize": 9.084444444444443,
@@ -2267,14 +2267,14 @@
               }
             },
             {
-              "id": "a8d78Fm9lGIk",
+              "id": "XYeSfEBYFR_e",
               "type": "shape",
               "x": 1180.1777777777777,
               "y": 179.04,
               "width": 90.84444444444443,
               "height": 42.82666666666666,
               "layer": 3,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -2285,14 +2285,14 @@
               }
             },
             {
-              "id": "o5qj0iP0AUTr",
+              "id": "RH_vfJ2rFZx5",
               "type": "text",
               "x": 1198.671111111111,
               "y": 184.23111111111112,
               "width": 53.85777777777778,
               "height": 15.573333333333332,
               "layer": 5,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "text": "«participant»",
                 "fontSize": 7.137777777777777,
@@ -2302,14 +2302,14 @@
               }
             },
             {
-              "id": "fbiHeUKEWaDE",
+              "id": "t6q5CCRlt4D5",
               "type": "text",
               "x": 1196.4,
               "y": 195.9111111111111,
               "width": 58.4,
               "height": 18.168888888888887,
               "layer": 5,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "text": "Subscriber",
                 "fontSize": 9.084444444444443,
@@ -2319,14 +2319,14 @@
               }
             },
             {
-              "id": "9RpQTXQ6qZIY",
+              "id": "Q8CFTxbNDPOr",
               "type": "shape",
               "x": 803.8222222222222,
               "y": 200.45333333333332,
               "width": 64.88888888888889,
               "height": 0,
               "layer": 4,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -2336,14 +2336,14 @@
               }
             },
             {
-              "id": "ErdA8gAI0m7n",
+              "id": "5FnfwipJE0ul",
               "type": "text",
               "x": 810.96,
               "y": 184.55555555555554,
               "width": 50.61333333333333,
               "height": 16.22222222222222,
               "layer": 5,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "text": "1: 2 failures",
                 "fontSize": 7.786666666666666,
@@ -2353,14 +2353,14 @@
               }
             },
             {
-              "id": "buOZJ1VmoPLp",
+              "id": "oD8OP57caoon",
               "type": "shape",
               "x": 959.5555555555555,
               "y": 200.45333333333332,
               "width": 64.88888888888889,
               "height": 0,
               "layer": 4,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -2370,14 +2370,14 @@
               }
             },
             {
-              "id": "DX6qjqqMGRn6",
+              "id": "THy3VXahN8iO",
               "type": "text",
               "x": 968.64,
               "y": 184.55555555555554,
               "width": 46.72,
               "height": 16.22222222222222,
               "layer": 5,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "text": "2: opened",
                 "fontSize": 7.786666666666666,
@@ -2387,14 +2387,14 @@
               }
             },
             {
-              "id": "7JeLLC0E9wvy",
+              "id": "x9WYSm_scKbE",
               "type": "shape",
               "x": 1115.2888888888888,
               "y": 200.45333333333332,
               "width": 64.88888888888889,
               "height": 0,
               "layer": 4,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -2404,14 +2404,14 @@
               }
             },
             {
-              "id": "W8xqyEJupCHo",
+              "id": "y7y2Ucm9oHjR",
               "type": "text",
               "x": 1121.7777777777778,
               "y": 184.55555555555554,
               "width": 51.91111111111111,
               "height": 16.22222222222222,
               "layer": 5,
-              "groupId": "kwl8QzVMNFaH",
+              "groupId": "LSvqPPHrE6vg",
               "data": {
                 "text": "3: message",
                 "fontSize": 7.786666666666666,
@@ -2421,7 +2421,7 @@
               }
             },
             {
-              "id": "Kys9UDCr6Nxv",
+              "id": "5_biL1BY9vya",
               "type": "text",
               "x": 700,
               "y": 246.84444444444443,
@@ -2437,7 +2437,7 @@
               }
             },
             {
-              "id": "iUgAsYo4aHdj",
+              "id": "jNRFMuJcZhQL",
               "type": "text",
               "x": 1340,
               "y": 48,
@@ -2453,7 +2453,7 @@
               }
             },
             {
-              "id": "xRHGlScu_5S3",
+              "id": "j9byUNlOiCd3",
               "type": "text",
               "x": 1340,
               "y": 224,
@@ -2469,7 +2469,7 @@
               }
             },
             {
-              "id": "-Ot9Cjrq38Mp",
+              "id": "omJI8npH5S2_",
               "type": "text",
               "x": 1340,
               "y": 375,
@@ -2487,19 +2487,19 @@
           ],
           "scrolls": [
             {
-              "id": "cPkt5MhuUEPp",
+              "id": "fZL4HEMhmURC",
               "title": "Overview",
               "column": 0,
               "width": 600
             },
             {
-              "id": "cE3esN105fi_",
+              "id": "cz2hlQStPrpF",
               "title": "Check pipeline",
               "column": 1,
               "width": 600
             },
             {
-              "id": "Jep97MJ2E_b2",
+              "id": "8NWx7Ih9vO-_",
               "title": "Decisions",
               "column": 2,
               "width": 560
@@ -2713,11 +2713,11 @@
           ]
         },
         {
-          "id": "xVUSJe1uNJxg",
+          "id": "lX6YkOPgaKoj",
           "title": "Standups",
           "nodes": [
             {
-              "id": "tDmZsybwOvTq",
+              "id": "8PftkFlWz5nh",
               "type": "text",
               "x": 60,
               "y": 48,
@@ -2733,7 +2733,7 @@
               }
             },
             {
-              "id": "R_aFqdQKIwJi",
+              "id": "oAeWaGDn4BEp",
               "type": "text",
               "x": 60,
               "y": 238,
@@ -2749,7 +2749,7 @@
               }
             },
             {
-              "id": "zt6m6ephui9-",
+              "id": "X9baYtNTpvLv",
               "type": "text",
               "x": 580,
               "y": 48,
@@ -2765,7 +2765,7 @@
               }
             },
             {
-              "id": "jsah9U4ZcyM-",
+              "id": "-YL1QihyQbYM",
               "type": "text",
               "x": 580,
               "y": 262,
@@ -2781,7 +2781,7 @@
               }
             },
             {
-              "id": "khwgQiPyOS_W",
+              "id": "ivFYPcKYCbpo",
               "type": "text",
               "x": 1100,
               "y": 48,
@@ -2797,7 +2797,7 @@
               }
             },
             {
-              "id": "pYfkTH4cWgx6",
+              "id": "td8hFv2myxpy",
               "type": "text",
               "x": 1100,
               "y": 178,
@@ -2815,19 +2815,19 @@
           ],
           "scrolls": [
             {
-              "id": "Z0S6AKPpwPAH",
+              "id": "rbtJTFy_c9k5",
               "title": "Monday 1 Dec",
               "column": 0,
               "width": 480
             },
             {
-              "id": "XfxQp13GZbUY",
+              "id": "HZof7fo-JQa9",
               "title": "Wednesday 3 Dec",
               "column": 1,
               "width": 480
             },
             {
-              "id": "MM6sSZpQKJx9",
+              "id": "q_wgPpkEDM8T",
               "title": "Friday 5 Dec",
               "column": 2,
               "width": 480
@@ -2836,7 +2836,7 @@
           "strokes": []
         },
         {
-          "id": "NAgNr0JT-MbY",
+          "id": "n3mllD6F_sRU",
           "title": "Onboarding sketch",
           "nodes": [
             {
@@ -3250,7 +3250,7 @@
           ],
           "scrolls": [
             {
-              "id": "npNTRlXRBXsN",
+              "id": "fQZXpgOuhcRd",
               "title": "",
               "column": 0
             }
@@ -3547,7 +3547,7 @@
       ]
     }
   ],
-  "editorVersion": "0.99.10",
+  "editorVersion": "0.99.14",
   "saveRevision": 0,
   "settings": {
     "backgroundMode": "scroll",
