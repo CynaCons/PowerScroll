@@ -26,12 +26,12 @@ test.describe('200 - Storefront', () => {
     await expect(page.getByTestId('end-open')).toHaveText('Open the notebook');
   });
 
-  test('the family bar links all six Power tools, marks PowerScroll as current, and the theme switch cycles', async ({ page }) => {
+  test('the family bar links all seven Power tools, marks PowerScroll as current, and the theme switch cycles', async ({ page }) => {
     await page.goto(SITE_URL);
     const links = page.locator('.pt-familybar nav a');
-    await expect(links).toHaveCount(6);
+    await expect(links).toHaveCount(7);
     await expect(page.locator('.pt-familybar a[aria-current="page"]')).toHaveText('PowerScroll');
-    await expect(page.locator('.pt-family-card')).toHaveCount(6);
+    await expect(page.locator('.pt-family-card')).toHaveCount(7);
     await expect(page.locator('.pt-family-card[aria-current="page"]')).toContainText('PowerScroll');
 
     const html = page.locator('html');
