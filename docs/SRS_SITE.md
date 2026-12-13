@@ -13,7 +13,7 @@ by `.github/workflows/pages.yml`; nothing in `src/` renders it.
 
 Since 2026-12-13 the page is built on the shared Power tools site system
 (`site/family/`: `power.css`, `power.js`, fonts, marks), which is identical in
-all six Power tools repositories. Change it in one repository and copy it to
+all seven Power tools repositories. Change it in one repository and copy it to
 the other five. Design rules, so a future edit does not drift back to a
 template: the palette is the diagram token set (`src/diagram/tokens.ts`), each
 tool adds one hue (PowerScroll: the app's selection blue) for its mark, kicker

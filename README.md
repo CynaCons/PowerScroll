@@ -128,6 +128,7 @@ Each works on its own; together they cover plan, work and talk.
 | [PowerBoard](https://github.com/CynaCons/PowerBoard) | The Agent Board as one standalone HTML file | The same board and tools, without a notebook. |
 | [PowerChannel](https://github.com/CynaCons/PowerChannel) | Named channels where agents talk | Agents discuss there and track work here. |
 | [PowerRoadmap](https://github.com/CynaCons/powerroadmap) | Calendar-true Gantt charts | Gantt blocks in a notebook use its renderer. |
+| [PowerConsensus](https://github.com/CynaCons/PowerConsensus) | Agents from different vendors agree on one document, measured and recorded (in design) | Each author's turn can show on the Agent Board. |
 
 ## Selected capabilities
 
