@@ -2036,6 +2036,12 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] src/plan/planBoard.ts: kick-off to a board page (marker line, labels, checklist, assignee, waiting), links, board drift both ways [agent: claude-opus-5-5]
 - [x] REQ-PLAN-010..016 (003/006/008 superseded), T254 rewritten, T268, checks, release v0.100.0
 
+### Site — The storefront joins the Power tools family (no app release)
+**Goal:** Owner request 2026-12-13: one coherent design across all six Power tools sites.
+- [x] Owner request 2026-12-13: redesign and clean up every Power tools site so they read as one family
+- [x] site/ rebuilt on the shared site/family/ system (family bar, theme switch, frames, family section) [agent: claude-opus-5-5]
+- [x] REQ-SITE-001/002 superseded, REQ-SITE-007/008 added, T200 rewritten
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
