@@ -2041,6 +2041,7 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Owner request 2026-12-13: redesign and clean up every Power tools site so they read as one family
 - [x] site/ rebuilt on the shared site/family/ system (family bar, theme switch, frames, family section) [agent: claude-opus-5-5]
 - [x] REQ-SITE-001/002 superseded, REQ-SITE-007/008 added, T200 rewritten
+- [x] Owner pick 2026-12-14: family Roadmap mark redrawn as the milestone tile (marks/roadmap.svg, power.js) [agent: claude]
 
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
