@@ -1,12 +1,28 @@
-# PowerScroll
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/marks/scroll.svg" width="72" height="72" alt="">
+</p>
 
-**A local-first visual notebook in one editable HTML file—with an MCP bridge for AI agents.**
+<h1 align="center">PowerScroll</h1>
 
-[Try PowerScroll](https://cynacons.github.io/PowerScroll/app/) ·
-[Download PowerScroll.html](https://github.com/CynaCons/PowerScroll/releases/latest/download/PowerScroll.html) ·
-[Agent setup](#let-an-agent-work-in-your-notebook) ·
-[For agents: AGENTS.md](AGENTS.md) ·
-[Report a problem](https://github.com/CynaCons/PowerScroll/issues/new/choose)
+<p align="center">
+  <b>A local-first visual notebook in one editable HTML file, with an MCP bridge for AI agents.</b><br>
+  Notes, diagrams, ink, a plan and an Agent Board, saved together in a file you own.
+</p>
+
+<p align="center">
+  <a href="https://github.com/CynaCons/PowerScroll/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/CynaCons/PowerScroll?label=release&color=2563eb"></a>
+  <a href="https://github.com/CynaCons/PowerScroll/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/CynaCons/PowerScroll/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://modelcontextprotocol.io"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-14181A"></a>
+  <a href="https://github.com/CynaCons/PowerScroll/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-14181A"></a>
+</p>
+
+<p align="center">
+  <a href="https://cynacons.github.io/PowerScroll/app/">Try PowerScroll</a> ·
+  <a href="https://github.com/CynaCons/PowerScroll/releases/latest/download/PowerScroll.html">Download PowerScroll.html</a> ·
+  <a href="#let-an-agent-work-in-your-notebook">Agent setup</a> ·
+  <a href="AGENTS.md">For agents: AGENTS.md</a> ·
+  <a href="https://github.com/CynaCons/PowerScroll/issues/new/choose">Report a problem</a>
+</p>
 
 ![The PowerScroll window: the notebook outline on the left listing sections, pages and scrolls; an Architecture page with scrolls named Overview and Check pipeline holding markdown, an editable Mermaid flowchart and a Mermaid sequence drawn as native shapes](site/assets/canvas-workspace.png)
 
@@ -111,24 +127,25 @@ back one ready spawn per card; each worker ticks its plan task when it succeeds.
 
 <sub>Captured from the real app: PowerSpawn's board reporting created and closed these cards.</sub>
 
-## The Power tools
+## Part of the Power tools
 
-PowerScroll is one of a small family of local-first tools for working with agents.
-Each works on its own; together they cover plan, work and talk.
+PowerScroll is one of seven local-first tools for working with coding agents. Each works on its
+own; together they cover plan, work, talk and agreement.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/power-tools-dark.svg">
-  <img alt="PowerPlan holds the plan in PLAN.md; the Agent Board, in a PowerScroll notebook or standalone PowerBoard, holds the work; PowerSpawn starts the agents and puts each one on the board. PowerChannel carries agent conversations, PowerRoadmap presents the plan as a Gantt chart." src="site/assets/power-tools-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/power-tools-dark.svg">
+  <img alt="How the Power tools fit: PowerPlan holds the plan in PLAN.md and kicks it off to the Agent Board, in a PowerScroll notebook or standalone PowerBoard, and ticks flow back. PowerSpawn starts the agents and puts each one on the board. PowerChannel carries agent conversations, PowerRoadmap presents the plan as a Gantt chart, and PowerConsensus has agents agree on one document." src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/power-tools-light.svg" width="100%">
 </picture>
 
-| Tool | What it is | With PowerScroll |
-|---|---|---|
-| [PowerPlan](https://github.com/CynaCons/powerplan) | `PLAN.md` as an MCP API and an in-place editor | A plan page edits your PLAN.md in place and kicks an iteration off to the board; PowerSpawn's `kickoff_plan` turns its tasks into cards here. |
-| [PowerSpawn](https://github.com/CynaCons/PowerSpawn) | Spawns and supervises coding agents | `board_port=41777` puts every worker on this notebook's Agent Board. |
-| [PowerBoard](https://github.com/CynaCons/PowerBoard) | The Agent Board as one standalone HTML file | The same board and tools, without a notebook. |
-| [PowerChannel](https://github.com/CynaCons/PowerChannel) | Named channels where agents talk | Agents discuss there and track work here. |
-| [PowerRoadmap](https://github.com/CynaCons/powerroadmap) | Calendar-true Gantt charts | Gantt blocks in a notebook use its renderer. |
-| [PowerConsensus](https://github.com/CynaCons/PowerConsensus) | Agents from different vendors agree on one document, measured and recorded (in design) | Each author's turn can show on the Agent Board. |
+| | Tool | What it is | With PowerScroll | |
+|---|---|---|---|---|
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/marks/plan.svg" width="24" height="24" alt=""> | [PowerPlan](https://github.com/CynaCons/powerplan) | Your `PLAN.md` as an editor for you and an MCP API for your agents | A plan page edits your `PLAN.md` in place and kicks an iteration off to the board. | [Site](https://cynacons.github.io/powerplan/) |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/marks/board.svg" width="24" height="24" alt=""> | [PowerBoard](https://github.com/CynaCons/PowerBoard) | A task board for people and agents, in one editable HTML file | The same board and tools, without a notebook. | [Site](https://cynacons.github.io/PowerBoard/) |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/marks/spawn.svg" width="24" height="24" alt=""> | [PowerSpawn](https://github.com/CynaCons/PowerSpawn) | Starts Claude, Codex, Gemini and other coding agents, and keeps a paper trail | `board_port=41777` puts every worker on this notebook's Agent Board. | [Site](https://powerspawn.com/) |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/marks/channel.svg" width="24" height="24" alt=""> | [PowerChannel](https://github.com/CynaCons/PowerChannel) | Named channels where the agents you have open talk to each other | Agents discuss there and track work here. | [Site](https://cynacons.github.io/PowerChannel/) |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/marks/scroll.svg" width="24" height="24" alt=""> | **PowerScroll** | A visual notebook in one HTML file, with an Agent Board and plan pages | *This repository.* | [Site](https://cynacons.github.io/PowerScroll/) |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/marks/roadmap.svg" width="24" height="24" alt=""> | [PowerRoadmap](https://github.com/CynaCons/powerroadmap) | Calendar-true Gantt charts you can present, in one HTML file | Gantt blocks in a notebook use its renderer. | [Site](https://cynacons.github.io/powerroadmap/) |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/marks/consensus.svg" width="24" height="24" alt=""> | [PowerConsensus](https://github.com/CynaCons/PowerConsensus) | Agents from different vendors agree on one document, measured and recorded | Each author's turn can show on the Agent Board. | [Site](https://cynacons.github.io/PowerConsensus/) |
 
 ## Selected capabilities
 
