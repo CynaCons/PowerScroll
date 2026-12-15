@@ -5,8 +5,8 @@ PowerScroll (formerly PowerNote) is an offline-first, file-based visual note-tak
 
 ## Tech Stack
 - **Canvas**: Konva.js (react-konva) — MIT license, chosen over tldraw ($6K/year)
-- **State**: 9 Zustand stores (workspace, canvas, draw, tool, group, bridge, diagram, editor, fileBinding)
-- **Text**: Markdown rendering via `marked`, raw editing in textarea overlay
+- **State**: Zustand stores in `src/stores/` (workspace, canvas, draw, tool, group, bridge, diagram, editor, fileBinding, history, search, saveStatus, extension, agentPresence)
+- **Text**: ProseMirror blocks, edited and viewed in the same DOM; Markdown in and out through `marked` and the app's own serializer (see `docs/DESIGN_TEXT.md`)
 - **Testing**: Playwright E2E, ASPICE-style SRS docs with traceability
 
 ## Critical Workflow: Handling User Feedback
@@ -28,7 +28,7 @@ Only then proceed with implementation.
 
 ## powerplan MCP (PLAN.md operations)
 
-PowerNote vendors [powerplan](https://github.com/CynaCons/powerplan) as a git
+PowerScroll vendors [powerplan](https://github.com/CynaCons/powerplan) as a git
 submodule at `powerplan/` and registers it in project `.mcp.json`.
 
 - **Server:** `powerplan` (stdio) — `python powerplan/powerplan_server.py`

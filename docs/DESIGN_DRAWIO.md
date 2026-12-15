@@ -1,7 +1,7 @@
 # Design: draw.io as a fourth diagram language
 
-**Project:** PowerNote
-**Status:** Proposed (v0.46.0–v0.49.0)
+**Project:** PowerScroll
+**Status:** Shipped in v0.46.0–v0.49.0
 **Date:** 2026-08-17
 **Scope chosen by user:** import as native nodes · agent MCP tool · round-trip export.
 **Explicitly out of scope:** embedding the draw.io editor.
