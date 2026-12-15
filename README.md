@@ -129,8 +129,8 @@ back one ready spawn per card; each worker ticks its plan task when it succeeds.
 
 ## Part of the Power tools
 
-PowerScroll is one of seven local-first tools for working with coding agents. Each works on its
-own; together they cover plan, work, talk and agreement.
+PowerScroll is one of eight local-first tools for working with coding agents. Each works on its
+own; together they cover plan, work, talk, review and agreement.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/power-tools-dark.svg">
@@ -146,6 +146,7 @@ own; together they cover plan, work, talk and agreement.
 | <img src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/marks/scroll.svg" width="22" height="22" alt=""><br>**PowerScroll** | A visual notebook in one HTML file, with an Agent Board and plan pages. [Website](https://cynacons.github.io/PowerScroll/) | *This repository.* |
 | <img src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/marks/roadmap.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/powerroadmap">PowerRoadmap</a> | Calendar-true Gantt charts you can present, in one HTML file. [Website](https://cynacons.github.io/powerroadmap/) | Gantt blocks in a notebook use its renderer. |
 | <img src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/marks/consensus.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerConsensus">PowerConsensus</a> | Agents from different vendors agree on one document, measured and recorded. [Website](https://cynacons.github.io/PowerConsensus/) | Each author's turn can show on the Agent Board. |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerGit/powergit/website/public/logo.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerGit">PowerGit</a> | A desktop git client where your coding agents bring their work for your review. [Website](https://cynacons.github.io/PowerGit/) | — |
 
 ## Selected capabilities
 
