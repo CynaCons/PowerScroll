@@ -20,17 +20,18 @@ the `.html` file and nothing to reconcile.
 
 ## Install
 
-Run the current public package without a global installation:
+Run the server from the latest GitHub release, with Node.js 20+ and nothing to
+install:
 
 ```bash
-npx -y powerscroll-mcp
+npx -y https://github.com/CynaCons/PowerScroll/releases/latest/download/powerscroll-mcp.tgz
 ```
 
-The executable is published as [`powerscroll-mcp`](https://www.npmjs.com/package/powerscroll-mcp)
-and registered for discovery as
-[`io.github.CynaCons/powerscroll`](https://registry.modelcontextprotocol.io/?q=powerscroll).
-The latest GitHub release also contains `powerscroll-mcp.tgz` as a fallback; an
-MCP-only npm patch may be newer than that app-release attachment.
+Every app release attaches `powerscroll-mcp.tgz`. The npm package
+[`powerscroll-mcp`](https://www.npmjs.com/package/powerscroll-mcp) (registered as
+[`io.github.CynaCons/powerscroll`](https://registry.modelcontextprotocol.io/?q=powerscroll))
+is still 0.67.1, which predates the board and plan tools; `npx -y powerscroll-mcp` will
+match the release once npm is republished.
 
 Repository contributors can run `npm install --prefix powernote-mcp`; the
 server is registered in `.mcp.json`. Restart the agent session after changing
@@ -66,12 +67,16 @@ socket on their machine.
 | `update_block` | Replace an existing block's markdown, by id. Occupants below reflow. |
 | `create_diagram_plantuml` | Draw a UML diagram from PlantUML source, as native canvas shapes. See [Diagrams](#diagrams). |
 | `create_diagram_mermaid` | Draw a flowchart or sequence from Mermaid source, as native canvas shapes. See [Diagrams](#diagrams). |
+| `create_diagram_svg` | Draw an SVG as native PowerScroll shapes. See [Diagrams](#diagrams). |
+| `create_diagram_drawio` | Draw a draw.io (mxGraph) diagram as native shapes. See [Diagrams](#diagrams). |
+| `delete_diagram` | Delete a diagram frame and everything that belongs to it. |
 | `rename_page` | Retitle a page, and its `# Title` block if that still matches. |
 | `move_page` | Move a page into another section. |
 | `list_scrolls` | The named scrolls (columns) on a page, with block counts. Call before writing to a shared page. |
 | `create_scroll` | New titled scroll to the right of the existing ones. Returns a `scrollId`. |
 | `rename_scroll` | Retitle a scroll. The title shows at the top of the column on the canvas. |
 | `move_scroll` | Move a scroll left/right or to a column. Members, grouped ink and width travel with the band. |
+| `resize_scroll` | Set a scroll's width by its id (clamped to the allowed range). |
 | `delete_page` | Delete a page and its content. Requires `confirm`. |
 | `delete_section` | Delete a section and every page in it. Requires `confirm`. |
 | `delete_scroll` | Delete a scroll; keeps its blocks unless `withBlocks`. Requires `confirm`. |

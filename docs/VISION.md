@@ -2,7 +2,7 @@
 
 **Status:** Post-MVP. Not in active scope. Tracked here so ideas are not lost.
 
-This document captures product directions that depend on infrastructure PowerNote does not yet have (notably: a cloud backend). When cloud deployment exists, items here become candidates for the active roadmap in `PRD.md` §12.
+This document captures product directions that depend on infrastructure PowerScroll does not yet have (notably: a cloud backend). When cloud deployment exists, items here become candidates for the active roadmap in `PRD.md` §12.
 
 ---
 

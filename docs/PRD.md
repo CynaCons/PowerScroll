@@ -48,6 +48,9 @@ Workspace
 
 ## 6. Key Features
 
+> Sections 6.1–6.6 are the MVP definition from March 2026. What ships today (agent bridge,
+> Agent Board, plan pages, diagrams) is in the [README](../README.md) and the `SRS_*.md` files.
+
 ### 6.1 Canvas Editor (MVP)
 
 Each page is a freeform canvas with:
@@ -174,7 +177,7 @@ The MVP is complete when all of the following are true. Each criterion is binary
 | Phase | Status | Scope |
 |-------|--------|-------|
 | Phase 1 (MVP, v0.1–v0.24) | **Shipped** | Canvas (pan/zoom/scroll-to-pan), text + markdown + math, images (toolbar, crop, rotate, multi-import, drag-drop), shapes (rect/circle/triangle/arrow/line with two-vertex handles), freehand drawing + eraser, hierarchy (sections + pages), search + replace, lasso select, undo/redo, save/load standalone HTML, File System Access direct save, auto-save, auto-update, persisted canvas settings, Gantt embed |
-| Phase 2 (current) | In progress | Production polish: SRS coverage for shipped features, test backfill, SC-* success criteria green |
+| Phase 2 (v0.25–v0.100) | **Shipped** | Agents in the notebook: the MCP bridge (`powerscroll-mcp`), the Agent Board (cards, tree and lanes views, activity, questions to the owner), plan pages over `PLAN.md` with Kick off to the board, native diagrams (Mermaid, PlantUML, SVG, draw.io), named scrolls, the hosted demo. The README lists what ships today |
 | Phase 3 (planned) | Planned | Mobile touch polish, keyboard shortcuts overlay, richer image tooling (visual crop overlay, free rotation, grid layout) |
 | Phase 4 (deferred) | Deferred | Cloud sync, multi-device, collaboration — requires cloud deployment infrastructure; scope tracked in `VISION.md` |
 
