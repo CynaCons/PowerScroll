@@ -2043,6 +2043,11 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] REQ-SITE-001/002 superseded, REQ-SITE-007/008 added, T200 rewritten
 - [x] Owner pick 2026-12-14: family Roadmap mark redrawn as the milestone tile (marks/roadmap.svg, power.js) [agent: claude]
 
+### Deps — Dependabot backlog folded into one update (no app release)
+**Goal:** Owner request 2026-12-16: fix the failing and stuck PRs. 14 Dependabot PRs sat open, one conflicting.
+- [x] Bump dompurify 3.5.1, katex 0.18.10, vite 8.2.2 (pinned ~8.2: vite 8.4 builds a dist-template that fails to boot with "Invalid or unexpected token", caught by T39/T70/T87/T131/T184), lockfile refresh for js-yaml, postcss, brace-expansion, nanoid, source-map-js, and powernote-mcp (hono, @hono/node-server, zod, qs, fast-uri, body-parser) [agent: claude-opus-5-5]
+- [x] dist-template rebuilt; no SRS impact (no behaviour change)
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
