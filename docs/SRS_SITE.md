@@ -13,8 +13,8 @@ by `.github/workflows/pages.yml`; nothing in `src/` renders it.
 
 Since 2026-12-13 the page is built on the shared Power tools site system
 (`site/family/`: `power.css`, `power.js`, fonts, marks), which is identical in
-all seven Power tools repositories. Change it in one repository and copy it to
-the other five. Design rules, so a future edit does not drift back to a
+all eight Power tools repositories (PowerGit keeps its copy in `website/public/family/`).
+Change it in one repository and copy it to the other seven. Design rules, so a future edit does not drift back to a
 template: the palette is the diagram token set (`src/diagram/tokens.ts`), each
 tool adds one hue (PowerScroll: the app's selection blue) for its mark, kicker
 and frame stripe, and ACCENT (`#B4552D`) marks the one genuine hazard (a
@@ -30,5 +30,5 @@ notebook is executable HTML) and is never decoration.
 | REQ-SITE-004 | The page shall keep its discovery metadata: `<title>`, `description`, canonical URL, Open Graph tags and the `SoftwareApplication` JSON-LD block | Must | T200 |
 | REQ-SITE-005 | Every product screenshot on the page shall be captured from the running app (never mocked in HTML), and the page shall load with no console errors when served from disk | Must | T200 |
 | REQ-SITE-006 | The page shall present the agent board (cards, lanes) and the plan page with screenshots captured from the hosted demo notebook, and the bridge tools table shall list the board tools | Should | T200 |
-| REQ-SITE-007 | The page shall use the shared Power tools site system (`site/family/`): a family bar linking all six Power tools with PowerScroll marked as current, the PowerScroll header, a hero with the headline and primary actions above a captured screenshot, and a "Power tools" section with one card per tool and the family diagram | Must | T200 |
+| REQ-SITE-007 | The page shall use the shared Power tools site system (`site/family/`): a family bar linking all eight Power tools with PowerScroll marked as current, the PowerScroll header, a hero with the headline and primary actions above a captured screenshot, and a "Power tools" section with one card per tool and the family diagram | Must | T200 |
 | REQ-SITE-008 | The page shall follow the visitor's light or dark system theme, and a theme switch in the family bar shall cycle Auto, Light and Dark, remembered across visits and applied before first paint | Must | T200 |
