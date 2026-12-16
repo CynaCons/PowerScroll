@@ -208,6 +208,7 @@ Where the apps differ:
   | Channel | `#966400` | `#e0b04a` |
   | Roadmap | `#be3468` | `#f17ca7` |
   | Consensus | `#62700f` | `#b8c95a` |
+  | Git | `#1553c9` | `#7ec6ff` |
 
 - Rust (`#B4552D`, dark `#e08a63`) marks a fault or something that needs the
   user, and nothing else.
