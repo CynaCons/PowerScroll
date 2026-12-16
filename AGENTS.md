@@ -67,6 +67,11 @@ edits the PLAN.md that plan pages show.
 
 ## Part 2: working on this repository
 
+**UI work: read the [Power tools app template](docs/APP.md) first.** It is the one
+shared spec for every Power tools app (shipping form, update flow, header and
+logo, Settings, toolbars, panels, theme, agent bridge, MCP parity) and lists
+where this app still differs. Update its lines for this app when you change them.
+
 Read `CLAUDE.md` first — it is the canonical project guide (stack, patterns,
 testing rules, showcase rules). The rules below are the ones sub-agents most
 often get wrong.
