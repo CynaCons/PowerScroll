@@ -2049,6 +2049,12 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] dist-template rebuilt; no SRS impact (no behaviour change)
 - [x] Rotation snap stored 44.999999999999986 instead of 45, failing T191 on main: round the committed angle to 1e-6 [agent: claude-opus-5-5]
 
+### Site — PowerGit joins the family bar (no app release)
+**Goal:** Owner request 2026-12-16: bring every repo and site up to date and coherent; PowerGit is the eighth Power tool.
+- [x] Owner request 2026-12-16: every repo up to date, sites linked to one another, docs clean
+- [x] site/family/: PowerGit (hue #1553c9, git mark, card), family diagram regenerated with eight tools, short names in the family bar so eight fit one row [agent: claude-opus-5-5]
+- [x] REQ-SITE-007 and SRS_SITE purpose say eight tools; T200 counts eight
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
