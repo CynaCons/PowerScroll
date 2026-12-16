@@ -128,7 +128,9 @@ export function SelectionTransformer({ selectedNodeIds, selectedStrokeIds, stage
           updates.data = { ...data, fontSize: Math.max(1, data.fontSize * fontScale) };
         }
         if (storeNode.type === 'shape' || storeNode.type === 'image') {
-          updates.data = { ...storeNode.data, rotation: konvaNode.rotation() };
+          // Konva's snapped angle carries float noise (44.999999999999986 for 45);
+          // round so a snap stores the exact angle.
+          updates.data = { ...storeNode.data, rotation: Math.round(konvaNode.rotation() * 1e6) / 1e6 };
         }
         konvaNode.scaleX(1);
         konvaNode.scaleY(1);
