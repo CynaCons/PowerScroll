@@ -121,3 +121,19 @@ export function decisionsInk(block) {
   if (!block) return [];
   return [loop('arch-ink-loop', block.x + 78, block.y + 16, 96, 19, BLUE, 5)];
 }
+
+/** Ink: a loop around a heading at the top of a text block, sized to its text. */
+export function circleHeading(id, block, width, seed = 3) {
+  if (!block) return [];
+  return [loop(id, block.x + width / 2 + 2, block.y + 16, width / 2 + 16, 19, BLUE, seed)];
+}
+
+/** Ink: a hand-drawn tick to the left of a text block's first line. */
+export function tick(id, block, seed = 5) {
+  if (!block) return [];
+  const rnd = wobble(seed);
+  const x = block.x - 30;
+  const y = block.y + 14;
+  const points = [x, y, x + 6, y + 8, x + 9, y + 12, x + 15, y + 1, x + 22, y - 10].map((v) => +(v + rnd() * 1.5).toFixed(1));
+  return [{ id, points, color: BLUE, strokeWidth: 3 }];
+}
