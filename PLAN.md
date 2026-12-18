@@ -2086,7 +2086,7 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Columns: one line from the Now card down through finished cards (filled nodes) and ticked checklist items (rings), newest first, live segment in the lane colour, capped at 30 [agent: claude-fable-5-2]
 - [x] REQ-BOARD-083, T270 [agent: claude-fable-5-2]
 - [x] Owner question 2026-12-18 on lane widths, answer: idle lanes shrink to strips (click opens), busy columns 256–440 px, Shift + wheel scrolls sideways, bar says when more is to the right; REQ-BOARD-084, T271 [agent: claude-opus-5-5]
-- [ ] Release v0.103.0
+- [x] Release v0.103.0 (2026-12-18, PR #83) [agent: claude-opus-5-5]
 
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.

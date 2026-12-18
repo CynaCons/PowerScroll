@@ -4,14 +4,14 @@ This file records externally observed deployment state. Update it after every
 release or distribution change. It is a ledger, not a substitute for querying
 the live services before a new release.
 
-**Last verified:** 2026-12-18, after v0.102.0
+**Last verified:** 2026-12-18, after v0.103.0
 
 ## Current public state
 
 | Surface | Deployed state | Verification |
 |---|---|---|
-| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.102.0` at `a420ac1` | [Repository](https://github.com/CynaCons/PowerScroll) |
-| Application release | `v0.102.0`, published 2026-12-18 (release.yml dispatch, tag created by Actions), non-draft, latest; app reports `0.102.0` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.102.0) |
+| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.103.0` at `eab967d` | [Repository](https://github.com/CynaCons/PowerScroll) |
+| Application release | `v0.103.0`, published 2026-12-18 (release.yml dispatch, tag created by Actions), non-draft, latest; app reports `0.103.0` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.103.0) |
 | GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `15b27fe` (run 48596328424 succeeded 2026-12-10, docs PR #60: README, AGENTS.md, llms.txt, storefront install lines, demo workspace); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
 | npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.74.0 (0.74.0 adds batch forms: `card_get` `cards`, `card_batch`, `get_block` `blockIds`; 0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
 | Official MCP Registry | `io.github.CynaCons/powerscroll@0.67.1`, active (re-checked 2026-10-28). 0.71.0 waits for npm (Registry validation queries npm) | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
@@ -24,14 +24,25 @@ them, and the release carries the 0.70.0 tarball as an asset.
 
 ## GitHub release assets
 
-The `v0.102.0` release contains (digests reported by the GitHub API; the HTML
+The `v0.103.0` release contains (digests reported by the GitHub API; the HTML
 digest equals the committed and locally tested `dist-template/index.html`):
 
 | Asset | Size | SHA-256 | Meaning |
 |---|---:|---|---|
-| `PowerScroll.html` | 3,229,286 bytes | `8a22280e0dcedebdb9de63f7e3e3522f4d3ac3b6b97ea075245c38640ff8cd6b` | Primary self-contained notebook application |
-| `PowerNote.html` | 3,229,286 bytes | `8a22280e0dcedebdb9de63f7e3e3522f4d3ac3b6b97ea075245c38640ff8cd6b` | Byte-identical compatibility alias for legacy updates |
+| `PowerScroll.html` | 3,237,490 bytes | `f8a3879be47ca79889211169627fe2fc325a9a03469c53ddf5a3c64cddf6ee47` | Primary self-contained notebook application |
+| `PowerNote.html` | 3,237,490 bytes | `f8a3879be47ca79889211169627fe2fc325a9a03469c53ddf5a3c64cddf6ee47` | Byte-identical compatibility alias for legacy updates |
 | `powerscroll-mcp.tgz` | 35,577 bytes | `2d97dd5ed18677d99070728fbbbc8578a4578a8b8c16c9d660f2b55415cf2481` | MCP package snapshot, version `0.74.0` (batch tools); not on npm yet (npm serves `0.67.1`) |
+
+## Verified for v0.103.0
+
+- Owner requests 2026-12-18: a vertical trail per agent in Lanes (finished
+  cards and ticked checklist items, newest first, under the card in hand;
+  design by Fable 5.2) and lane width (idle agents shrink to strips, busy
+  columns 256-440 px, Shift + wheel scrolls sideways). PR #83 merged at
+  `eab967d`; REQ-BOARD-083/084, T270/T271. Full campaign 1,105 passed,
+  1 failed (T234 Markdown paste; passed alone 15/15). Release HTML digest
+  equals the committed `dist-template/index.html`. MCP tarball unchanged
+  (0.74.0). Showcase: https://claude.ai/artifact/WdCTxG4mEKDUuCRWYtnKz4
 
 ## Verified for v0.102.0
 
