@@ -80,6 +80,7 @@ import type {
   DiagramSummary,
   FitDiagramResult,
   GetBlockResult,
+  GetBlocksResult,
   ImageSummary,
   InsertBlockResult,
   InsertImageResult,
@@ -120,6 +121,7 @@ import {
   cardClaim,
   cardCreate,
   cardGet,
+  cardBatch,
   cardMove,
   cardNote,
   cardRelease,
@@ -1897,7 +1899,81 @@ function deleteBlockCmd(params: Record<string, unknown>): DeleteResult {
   return { deleted: 'block', id: blockId };
 }
 
-function getBlockCmd(params: Record<string, unknown>): GetBlockResult {
+/** Most blocks one get_block call takes with `blockIds` (REQ-AGENT-081). */
+const MAX_BLOCK_BATCH = 50;
+
+/**
+ * get_block for several blocks in one call (REQ-AGENT-081). Blocks come back
+ * whole, in the order asked, until the response budget is spent; the rest are
+ * listed in `remaining` to ask for next. A block too large to come back whole
+ * is also left in `remaining`: read it alone with blockId and offset. Unknown
+ * ids are listed in `missing` and never fail the call.
+ */
+function getBlocksCmd(params: Record<string, unknown>): GetBlocksResult {
+  flush();
+  const ids = params.blockIds;
+  if (params.blockId !== undefined || params.offset !== undefined) {
+    throw new BridgeCommandError('BAD_PARAMS', 'Pass "blockIds" alone, without "blockId" or "offset"');
+  }
+  if (
+    !Array.isArray(ids)
+    || ids.length === 0
+    || ids.length > MAX_BLOCK_BATCH
+    || ids.some((id) => typeof id !== 'string' || id.trim() === '')
+  ) {
+    throw new BridgeCommandError(
+      'BAD_PARAMS',
+      `"blockIds" must be an array of 1 to ${MAX_BLOCK_BATCH} block ids`,
+    );
+  }
+  const result: GetBlocksResult = { blocks: [], missing: [], remaining: [] };
+  const seen = new Set<string>();
+  let spent = false;
+  // Room kept for `remaining` (every id, at worst) and the notice.
+  const reserve = 300 + (ids as string[]).reduce((sum, id) => sum + id.length + 3, 0);
+  for (const raw of ids as string[]) {
+    const blockId = raw.trim();
+    if (seen.has(blockId)) continue;
+    seen.add(blockId);
+    if (spent) {
+      result.remaining.push(blockId);
+      continue;
+    }
+    let block: GetBlockResult;
+    try {
+      block = getBlockCmd({ blockId }) as GetBlockResult;
+    } catch (err) {
+      if (err instanceof BridgeCommandError && err.code === 'NOT_FOUND') {
+        result.missing.push(blockId);
+        continue;
+      }
+      throw err;
+    }
+    if (block.nextOffset !== undefined) {
+      // Too large to come back whole: the caller pages it alone.
+      result.remaining.push(blockId);
+      continue;
+    }
+    const next = { ...result, blocks: [...result.blocks, block] };
+    if (serializedLength(next) > READ_PAGE_RESPONSE_BUDGET - reserve) {
+      spent = true;
+      result.remaining.push(blockId);
+      continue;
+    }
+    result.blocks.push(block);
+  }
+  if (result.remaining.length > 0) {
+    result.notice =
+      `${result.remaining.length} block(s) did not fit in this response. ` +
+      'Call get_block again with blockIds = remaining' +
+      (result.blocks.length === 0 ? ', or read the first one alone with blockId (and offset).' : '.');
+  }
+  assertWithinBudget(result, 'get_block');
+  return result;
+}
+
+function getBlockCmd(params: Record<string, unknown>): GetBlockResult | GetBlocksResult {
+  if (params.blockIds !== undefined) return getBlocksCmd(params);
   flush();
   const blockId = requireString(params, 'blockId');
   const found = findNodeInNotebook(blockId);
@@ -2582,6 +2658,7 @@ const HANDLERS: Record<BridgeCommandName, Handler> = {
   card_checklist_set: cardChecklistSet,
   card_archive: cardArchive,
   card_restore: cardRestore,
+  card_batch: cardBatch,
   agent_status: agentStatus,
   agent_leave: agentLeave,
 };

@@ -113,6 +113,7 @@ const BOARD_ME_TOOLS = new Set([
   'card_checklist_set',
   'card_archive',
   'card_restore',
+  'card_batch',
   'agent_status',
   'agent_leave',
   'board_updates',
@@ -706,18 +707,28 @@ const TOOLS = [
       'Use this after read_page hits the size cap. A block larger than the 20000-character ' +
       'budget is returned in slices: the response carries markdownTruncated {fullLength, notice} ' +
       'and nextOffset — pass nextOffset back as offset to continue. Any block, any size, is ' +
-      'fully readable in bounded calls. Unknown or non-block ids are NOT_FOUND.',
+      'fully readable in bounded calls. Unknown or non-block ids are NOT_FOUND. ' +
+      'To read several blocks in ONE call pass blockIds (up to 50) instead of blockId: ' +
+      'returns {blocks, missing, remaining}. Blocks come back whole until the budget is spent; ' +
+      'ask again with blockIds = remaining. A block too large to return whole stays in ' +
+      'remaining: read it alone with blockId and offset.',
     inputSchema: {
       type: 'object',
       properties: {
         blockId: { type: 'string', description: 'Block id from read_page.' },
+        blockIds: {
+          type: 'array',
+          items: { type: 'string' },
+          minItems: 1,
+          maxItems: 50,
+          description: 'Several block ids, read in one call. Use instead of blockId.',
+        },
         offset: {
           type: 'number',
           description:
             "Character offset into the block markdown (from a previous response's nextOffset). Omit to start at 0.",
         },
       },
-      required: ['blockId'],
       additionalProperties: false,
     },
   },
@@ -1779,15 +1790,23 @@ const TOOLS = [
     name: 'card_get',
     description:
       'Read one card in full, including notes, checklist and history events. ' +
-      '`card` accepts the id or the number (15 or "#15"). ' +
+      '`card` accepts the id or the number (15 or "#15"). To read several cards in one call, ' +
+      'pass `cards` (up to 50) instead: returns {cards, missing}, where missing lists the ' +
+      'references that matched no card. ' +
       BOARD_WORKFLOW,
     inputSchema: {
       type: 'object',
       properties: {
         boardId: { type: 'string' },
         card: { description: 'Card id, number, or "#15".' },
+        cards: {
+          type: 'array',
+          minItems: 1,
+          maxItems: 50,
+          description: 'Several card ids or numbers, read in one call. Use instead of `card`.',
+        },
       },
-      required: ['boardId', 'card'],
+      required: ['boardId'],
       additionalProperties: false,
     },
   },
@@ -2032,6 +2051,44 @@ const TOOLS = [
     },
   },
   {
+    name: 'card_batch',
+    description:
+      'Run several card writes on one board in ONE call, all or nothing: one round trip and one ' +
+      'lease instead of one per write. `ops` is a list of up to 50 operations; each is the ' +
+      'arguments of a card tool plus `op`, the tool name with or without "card_" (create, update, ' +
+      'claim, release, move, note, check, checklist_add, checklist_update, checklist_remove, ' +
+      'checklist_move, checklist_set, archive, restore). boardId and me are given once for the ' +
+      'batch. Ops run in order; if one fails nothing is applied and the error names it ' +
+      '(ops[i]). Returns {applied, results: [{op, result}]}. Example: ops [{op:"claim",card:12}, ' +
+      '{op:"move",card:12,to:"doing"}, {op:"note",card:12,text:"Starting"}]. ' +
+      BOARD_WORKFLOW,
+    inputSchema: {
+      type: 'object',
+      properties: {
+        boardId: { type: 'string' },
+        ops: {
+          type: 'array',
+          minItems: 1,
+          maxItems: 50,
+          items: {
+            type: 'object',
+            properties: {
+              op: {
+                type: 'string',
+                description: 'Card tool to run, e.g. "move" or "card_move".',
+              },
+            },
+            required: ['op'],
+            additionalProperties: true,
+          },
+        },
+        me: ME_PROP,
+      },
+      required: ['boardId', 'ops'],
+      additionalProperties: false,
+    },
+  },
+  {
     name: 'agent_status',
     description:
       'Set the one-line status shown in the board agents strip. Naming a card marks you active on it. ' +
@@ -2234,7 +2291,7 @@ async function writeReadImageFile(result, params) {
 }
 
 const server = new Server(
-  { name: 'powerscroll-mcp', version: '0.73.0' },
+  { name: 'powerscroll-mcp', version: '0.74.0' },
   { capabilities: { tools: {} } },
 );
 

@@ -56,7 +56,7 @@ socket on their machine.
 | `read_page` | A page as ordered markdown blocks plus diagrams[] and images[] indexes. Labels no longer leak; image payloads never appear. Supports include (default `blocks,diagrams,images`), scrollId, limit/cursor, and a hard 20k size cap (blocks, then sources, then diagrams, then images, then markdown). Flow: `images[].id` → `read_image`. |
 | `read_diagram` | One diagram (source + a page of members). `member_limit`/`member_cursor` page members; source that alone blows the 20k cap is truncated. Ids come from read_page diagrams[]. |
 | `read_image` | Export one image by id to a local file (`out_path` or a temp file). Response is path + format + bytes + dims + alt — never the base64. Then open the file. |
-| `get_block` | One markdown block by id. Cheap re-fetch after a capped read_page. Oversized markdown is truncated to the 20k cap. |
+| `get_block` | One markdown block by id. Cheap re-fetch after a capped read_page. Oversized markdown is truncated to the 20k cap. `blockIds: [..]` reads up to 50 whole blocks in one call; what did not fit comes back in `remaining`. |
 | `fit_diagram` | Refit a diagram to its scroll band in both directions (grow or shrink). |
 | `create_section` | New section (sidebar tab), with an initial empty page. |
 | `create_page` | New titled page, opened. Also writes an `# Title` block unless `withHeading: false`. |
@@ -91,12 +91,13 @@ socket on their machine.
 | `board_list` | Boards in the notebook: id, title, section, counts per column. |
 | `board_create` | New board page. Does **not** switch the owner's active page. |
 | `board_read` | Cards on a board (filter by `column` / `assignee`). Archived cards omitted unless `include_archived`. |
-| `card_create` / `card_get` / `card_update` | Create, read (id or `#15`) and edit a card. |
+| `card_create` / `card_get` / `card_update` | Create, read (id or `#15`; `cards: [..]` reads up to 50 in one call) and edit a card. |
 | `card_claim` / `card_release` | Assign the card to `me` / clear the assignee. |
 | `card_move` | Move to todo/doing/waiting/done. `question` is required for waiting. |
 | `card_note` / `card_check` | Signed notes and checklist ticks (`item` is id or 1-based index). |
 | `card_checklist_add` / `_update` / `_remove` / `_move` / `_set` | Edit the checklist: add (at the end, `under` an item or at a `position`), change text, done or `depth` (0-3, nested like PowerPlan), remove, move, or replace the whole list from `- [ ]` lines. |
 | `card_archive` / `card_restore` | Archive a card (hide it; stays in the file) / restore it to the end of its column. |
+| `card_batch` | Several card writes in one call, all or nothing: `ops: [{op: "claim", card: 12}, {op: "move", card: 12, to: "doing"}]`. |
 | `agent_status` | One-line status for the agents strip; naming a card marks you active on it. |
 | `agent_leave` | Sign off: drop this name from the board's active agents. |
 | `board_updates` | Events after `since` (omit for cursor only). `mine` + `wait_seconds` long-polls the owner's replies. |

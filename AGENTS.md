@@ -31,7 +31,8 @@ has no board tools.
 2. `list_scrolls(pageId)`: the columns on a page. Write into the right one, or
    `create_scroll` a new column for your work instead of crowding someone else's.
 3. `read_page(pageId)`: ordered Markdown blocks plus `diagrams[]` and `images[]`
-   indexes, capped at 20k; `get_block`, `read_diagram`, `read_image` for one item.
+   indexes, capped at 20k; `get_block`, `read_diagram`, `read_image` for one item
+   (`get_block` with `blockIds` reads up to 50 blocks in one call).
 
 ### Write
 
@@ -52,6 +53,10 @@ has no board tools.
 the person, then `board_updates(mine: true, wait_seconds: …)` for the answer →
 `card_move` to `done` → `agent_leave`. A card you create in doing/waiting/done is
 assigned to you; in todo it stays open for anyone.
+
+Batch to save calls: `card_get` with `cards: [3, 7, "#12"]` reads several cards at
+once, and `card_batch` chains writes on one board in one call, all or nothing:
+`ops: [{op: "claim", card: 12}, {op: "move", card: 12, to: "doing"}, {op: "note", card: 12, text: "Starting"}]`.
 
 ### Several agents at once
 
