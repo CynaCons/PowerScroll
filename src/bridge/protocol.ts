@@ -72,6 +72,7 @@ export type BridgeCommandName =
   | 'card_checklist_set'
   | 'card_archive'
   | 'card_restore'
+  | 'card_batch'
   | 'agent_status'
   | 'agent_leave';
 
@@ -381,6 +382,18 @@ export interface GetBlockResult extends BlockSummary {
    * calls — the budget truncates a call, never strands content.
    */
   nextOffset?: number;
+}
+
+/** get_block with `blockIds` (REQ-AGENT-081). */
+export interface GetBlocksResult {
+  /** Whole blocks, in the order asked. */
+  blocks: GetBlockResult[];
+  /** Ids that name no block. */
+  missing: string[];
+  /** Ids not returned because the response budget ran out, or too large to return whole. */
+  remaining: string[];
+  /** Says what to do with `remaining`, when there is any. */
+  notice?: string;
 }
 
 export interface FitDiagramResult {
@@ -757,6 +770,20 @@ export interface BoardCardDetail {
 export interface CardGetResult {
   boardId: string;
   card: BoardCardDetail;
+}
+
+/** `card_get` with `cards`: the cards found, in the order asked, and the refs that were not. */
+export interface CardGetManyResult {
+  boardId: string;
+  cards: BoardCardDetail[];
+  missing: Array<{ card: unknown; error: string }>;
+}
+
+/** `card_batch`: every op ran; `results[i]` is what op i's own tool returns. */
+export interface CardBatchResult {
+  boardId: string;
+  applied: number;
+  results: Array<{ op: string; result: unknown }>;
 }
 
 export interface BoardEventEntry {

@@ -2065,6 +2065,18 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] REQ-BOARD-082, T269; T257–T259 pass in both orientations [agent: claude-opus-5-5]
 - [x] Release v0.101.0 (2026-12-18, PR #76) [agent: claude-opus-5-5]
 
+## v0.102 — Fewer round trips
+> An agent that reads five cards or claims, moves and notes a card pays one call, not five.
+
+### v0.102.0 — Batch board and block operations
+**Goal:** Owner request 2026-12-18: "Can we evaluate all our Powertools and look for examples where we can batch operations in our bridges and MCPs? Like for power board or powerscroll boards get API. We need this implemented and rolled out."
+- [x] Owner request 2026-12-18: batch operations in bridges and MCPs
+- [x] `card_get` takes `cards` (up to 50), returns `{cards, missing}` (REQ-BOARD-090, T270) [agent: claude-opus-5-5]
+- [x] `card_batch`: up to 50 card writes in one bridge command under one lease, all or nothing (REQ-BOARD-091, T270) [agent: claude-opus-5-5]
+- [x] `get_block` takes `blockIds` (up to 50), returns `{blocks, missing, remaining}` within the response budget (REQ-AGENT-081, T271) [agent: claude-opus-5-5]
+- [x] powerscroll-mcp 0.74.0 (tool schemas; same as PowerBoard v0.6.0) [agent: claude-opus-5-5]
+- [ ] Release v0.102.0 [agent: claude-opus-5-5]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
