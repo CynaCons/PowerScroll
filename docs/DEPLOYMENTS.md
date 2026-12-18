@@ -12,7 +12,7 @@ the live services before a new release.
 |---|---|---|
 | Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.103.1` at `d3ec686` | [Repository](https://github.com/CynaCons/PowerScroll) |
 | Application release | `v0.103.1`, published 2026-12-18 (release.yml dispatch, tag created by Actions), non-draft, latest; app reports `0.103.1` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.103.1) |
-| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `d3ec686` (run 50225454350 succeeded 2026-12-18, PR #86: busy demo Agent board opening in Lanes, storefront leads with Lanes); live HTML not fetched (cloud proxy) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
+| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `47a0355` (run 50225998809 succeeded 2026-12-18, PR #85: richer demo notebook with Product brief, Incident review, SVG diagrams and a plan with subtasks, on top of PR #86's busy Lanes board); live HTML not fetched (cloud proxy) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
 | npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.74.0 (0.74.0 adds batch forms: `card_get` `cards`, `card_batch`, `get_block` `blockIds`; 0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
 | Official MCP Registry | `io.github.CynaCons/powerscroll@0.67.1`, active (re-checked 2026-10-28). 0.71.0 waits for npm (Registry validation queries npm) | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
 
@@ -32,6 +32,17 @@ digest equals the committed and locally tested `dist-template/index.html`):
 | `PowerScroll.html` | 3,237,508 bytes | `058b77e1dc15551c5bb544987eb261a9f03f60a6f49c50cb45f2c8d74e1078c8` | Primary self-contained notebook application |
 | `PowerNote.html` | 3,237,508 bytes | `058b77e1dc15551c5bb544987eb261a9f03f60a6f49c50cb45f2c8d74e1078c8` | Byte-identical compatibility alias for legacy updates |
 | `powerscroll-mcp.tgz` | 35,577 bytes | `2d97dd5ed18677d99070728fbbbc8578a4578a8b8c16c9d660f2b55415cf2481` | MCP package snapshot, version `0.74.0` (batch tools); not on npm yet (npm serves `0.67.1`) |
+
+## Site update after v0.103.1 (no app release)
+
+- Owner feedback 2026-12-18: the live app's default data was weak. PR #85
+  merged at `47a0355`: Product brief and Incident review pages, Architecture
+  redrawn as hand-laid SVG, Release plan with subtasks and an agent, undated
+  standups with ink, board and plan pages no longer carrying a copy of the
+  Start here blocks; storefront canvas.webp and plan-page.webp recaptured.
+  REQ-FILE-026 (T203). Full campaign 1,105/1,106 (Markdown paste test in
+  234-audit-fixes flaked, 15/15 on re-run). Pages run 50225998809 and CI
+  succeeded. Showcase: https://claude.ai/artifact/WsmyLmohZqRmzoGgKKqJYL
 
 ## Verified for v0.103.1
 
