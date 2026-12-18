@@ -2463,3 +2463,269 @@
   .agent-lane__pip--now::after,
   .agent-lane__tape li { animation: none; }
 }
+
+/* ── Lanes as columns or rows: the switch in the bar ── */
+.agent-lanes__tally { margin-right: auto; }
+
+.agent-lanes__orientation {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--lanes-rule);
+  border-radius: 7px;
+  background: var(--lanes-paper);
+}
+
+.agent-lanes__orientation button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--lanes-muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.agent-lanes__orientation button:hover { color: var(--lanes-ink); }
+.agent-lanes__orientation button[aria-checked='true'] { background: var(--lanes-ink); color: var(--lanes-on-ink); }
+.agent-lanes__orientation button:focus-visible { outline: 2px solid var(--lanes-ink); outline-offset: 2px; }
+
+/* Three bars, standing or lying: the layout the button gives. */
+.agent-lanes__glyph {
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(to right, currentColor 2px, transparent 2px) 0 0 / 4px 100%;
+}
+
+.agent-lanes__glyph--rows { background: linear-gradient(to bottom, currentColor 2px, transparent 2px) 0 0 / 100% 4px; }
+
+/* ── Lanes as columns: one column per agent. Top down: who, what it holds now, what it finished. ── */
+.agent-lanes--columns .agent-lanes__scroll {
+  /* One scroller both ways, so the column heads can stay put while a long history scrolls under them. */
+  overflow: auto;
+  max-height: max(380px, calc(100vh - 232px));
+  background: var(--lanes-bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--lanes-rule) transparent;
+}
+
+.agent-lanes--columns .agent-lanes__track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  min-width: 100%;
+}
+
+.agent-lanes--columns .agent-lane {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  flex: 1 1 236px;
+  max-width: 330px;
+  min-width: 176px;
+  min-height: 248px;
+  height: auto;
+  padding: 0 0 16px;
+  border-top: 0;
+  border-right: 1px solid var(--lanes-rule);
+  container: agent-lane / inline-size;
+}
+
+/* An agent with nothing in hand takes less room and sits back on the ground colour. */
+.agent-lanes--columns .agent-lane--idle {
+  flex: 0 1 172px;
+  min-width: 112px;
+  background: var(--lanes-bg);
+}
+
+.agent-lanes--columns .agent-lane__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  grid-template-columns: 26px minmax(0, 1fr);
+  box-sizing: border-box;
+  min-height: 59px;
+  padding: 10px 14px;
+  border-top: 3px solid var(--lane-color);
+  background: inherit;
+}
+
+/* A column squeezed slim stacks its head, so the name is still read whole; the box below says the rest. */
+@container agent-lane (max-width: 150px) {
+  .agent-lanes--columns .agent-lane__head { grid-template-columns: minmax(0, 1fr); padding: 7px 12px 6px; row-gap: 3px; }
+  .agent-lanes--columns .agent-lane__avatar { grid-row: auto; width: 20px; height: 20px; font-size: 10px; }
+  .agent-lanes--columns .agent-lane--idle .agent-lane__status { display: none; }
+  .agent-lanes--columns .agent-lane__now { margin-left: 8px; margin-right: 8px; }
+}
+
+.agent-lanes--columns .agent-lane__avatar { width: 26px; height: 26px; font-size: 12px; }
+.agent-lanes--columns .agent-lane--idle .agent-lane__head { border-top-color: var(--lanes-rule); }
+.agent-lanes--columns .agent-lane--idle .agent-lane__name { color: var(--lanes-muted); }
+
+/* Needs you: the whole head goes to ink. Ink, not the fault colour: nothing is broken, it waits. */
+.agent-lanes--columns .agent-lane--needs .agent-lane__head {
+  border-top-color: var(--lanes-ink);
+  background: var(--lanes-ink);
+  color: var(--lanes-on-ink);
+}
+
+.agent-lanes--columns .agent-lane--needs .agent-lane__avatar { box-shadow: 0 0 0 1.5px var(--lanes-on-ink); }
+
+.agent-lanes--columns .agent-lane--needs .agent-lane__status {
+  justify-self: stretch;
+  padding: 0;
+  background: none;
+  color: var(--lanes-on-ink);
+  font-size: 11.5px;
+  opacity: 0.85;
+}
+
+.agent-lanes--columns .agent-lane__now {
+  flex: none;
+  width: auto;
+  margin: 12px 10px 0;
+  padding: 10px 12px 11px;
+  gap: 5px;
+}
+
+.agent-lanes--columns .agent-lane--needs .agent-lane__now { margin-top: 12px; }
+.agent-lanes--columns .agent-lane__now--working { box-shadow: inset 3px 0 0 var(--lane-color); padding-left: 14px; }
+.agent-lanes--columns .agent-lane__now--working:hover { box-shadow: inset 3px 0 0 var(--lane-color), 0 1px 6px rgba(20, 24, 26, 0.12); }
+
+/* Room to read: titles, items and questions wrap instead of being cut. */
+.agent-lanes--columns .agent-lane__title {
+  font-size: 13.5px;
+  line-height: 1.3;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+
+.agent-lanes--columns .agent-lane__line { align-items: flex-start; line-height: 1.35; }
+
+.agent-lanes--columns .agent-lane__line > span:last-child {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.agent-lanes--columns .agent-lane__ping { margin-top: 4px; }
+.agent-lanes--columns .agent-lane__now--needs .agent-lane__line { flex-direction: column; gap: 6px; margin-top: 2px; }
+
+.agent-lanes--columns .agent-lane__now--needs .agent-lane__line > .agent-lane__question {
+  -webkit-line-clamp: 6;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.agent-lanes--columns .agent-lane__foot { margin-top: 5px; }
+.agent-lanes--columns .agent-lane__now--needs .agent-lane__pips { display: none; }
+.agent-lanes--columns .agent-lane__now--idle { padding: 12px; }
+.agent-lanes--columns .agent-lane__now--idle span { white-space: normal; }
+
+.agent-lanes--columns .agent-lane__done {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 16px 14px 4px;
+  font: 9.5px ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lanes-faint);
+}
+
+.agent-lanes--columns .agent-lane__done::after { content: ''; flex: 1; height: 1px; background: var(--lanes-rule); order: 1; }
+.agent-lanes--columns .agent-lane__done span + span { order: 2; }
+
+.agent-lanes--columns .agent-lane__tape {
+  flex-direction: column;
+  gap: 0;
+  overflow: visible;
+  padding: 0 6px;
+  background: none;
+  mask-image: none;
+}
+
+.agent-lanes--columns .agent-lane__tape li {
+  display: flex;
+  flex-direction: column;
+  animation-name: agent-lane-row-in;
+}
+
+@keyframes agent-lane-row-in {
+  from { transform: translateY(-10px); opacity: 0; }
+}
+
+.agent-lanes--columns .agent-lane__chip {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  align-items: baseline;
+  gap: 7px;
+  padding: 5px 8px 1px;
+  border-radius: 5px;
+  background: none;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.agent-lanes--columns .agent-lane__chip:hover { box-shadow: none; background: var(--lanes-tint); }
+.agent-lanes--columns .agent-lane--idle .agent-lane__chip:hover { background: var(--lanes-paper); }
+
+.agent-lanes--columns .agent-lane__chip-title {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.agent-lanes--columns .agent-lane__ago {
+  position: static;
+  padding: 0 8px 5px 28px;
+}
+
+/* The inactive fold closes the board as a slim rail; its columns open after it. */
+.agent-lanes--columns .agent-lanes__fold {
+  flex: 0 0 40px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  padding: 16px 0;
+  border-top: 0;
+  border-right: 1px solid var(--lanes-rule);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.agent-lanes--columns .agent-lanes__fold:hover { background: var(--lanes-tint); }
+.agent-lanes--columns .agent-lanes__fold-caret { width: auto; position: sticky; top: 16px; }
+.agent-lanes--columns .agent-lanes__fold-title { writing-mode: vertical-rl; position: sticky; top: 42px; }
+.agent-lanes--columns .agent-lanes__fold-note { display: none; }
+.agent-lanes--columns .agent-lanes__fold[aria-expanded='true'] { color: var(--lanes-ink); }
+.agent-lanes--columns .agent-lanes__none { flex: 1 0 220px; }
+.agent-lanes--columns .agent-lane--inactive { background: var(--lanes-bg); }
+
+@media (max-width: 760px) {
+  .agent-lanes--columns .agent-lane { flex-basis: 212px; }
+  .agent-lanes--columns .agent-lane--idle { flex-basis: 150px; }
+  .agent-lanes--columns .agent-lane__tape { display: flex; }
+  .agent-lanes__tally { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-lanes--columns .agent-lane__tape li { animation: none; }
+}
