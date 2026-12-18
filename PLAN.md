@@ -2088,6 +2088,14 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Owner question 2026-12-18 on lane widths, answer: idle lanes shrink to strips (click opens), busy columns 256–440 px, Shift + wheel scrolls sideways, bar says when more is to the right; REQ-BOARD-084, T271 [agent: claude-opus-5-5]
 - [x] Release v0.103.0 (2026-12-18, PR #83) [agent: claude-opus-5-5]
 
+### v0.103.1 — Lanes on a busy demo board
+**Goal:** Owner request 2026-12-18: "The new vertical plus agent trail is very very good. We should have this highlighted on a real complex example and also shown for PowerScroll."
+- [x] Demo Agent board rewritten as a busy day: nine agents (one waiting on you, five working, one quiet, one folded to a strip, one just finished) plus two inactive; every tick carries its item text so trails show sub-tasks (scripts/demo/board.mjs) [agent: claude-opus-5-5]
+- [x] Pages build opens the Agent board in Lanes on a first visit, keeping a view the visitor chose [agent: claude-opus-5-5]
+- [x] Fix: an open idle lane (just finished, or opened from its strip) was squeezed to about 110 px when columns overflowed; now 232 px (REQ-BOARD-084, T271) [agent: claude-opus-5-5]
+- [x] REQ-FILE-035, T272 [agent: claude-opus-5-5]
+- [ ] Release v0.103.1 [agent: claude-opus-5-5]
+
 ### Site — Richer hosted demo notebook (no app release)
 **Goal:** The live app opens on a sample project worth exploring (owner feedback 2026-12-18: "the default data in the online PowerScroll is not good").
 - [x] Product brief page: brief, scope and pricing tables, an editable SVG wireframe of the public status page, ink

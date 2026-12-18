@@ -17,6 +17,9 @@ const safeJson = JSON.stringify(workspace, null, 2).replace(/</g, '\\u003c');
 // must keep the times it has.
 const clock = `<script>(function () {
   if (document.currentScript) document.currentScript.remove();
+  // The demo's Agent board opens in Lanes on a first visit: one column per
+  // agent with its trail. A view the visitor picked later is kept.
+  try { if (!localStorage.getItem('powerscroll-board-view')) localStorage.setItem('powerscroll-board-view', 'lanes'); } catch (e) { /* storage off */ }
   var tag = document.getElementById('powernote-data');
   try {
     var ws = JSON.parse(tag.textContent);
