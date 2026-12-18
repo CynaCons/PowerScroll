@@ -2063,7 +2063,7 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Owner request 2026-12-17: vertical lanes on the Agent Board and in PowerBoard
 - [x] Lanes Columns layout: sticky agent header, Now card under it, finished cards stacked newest first, idle columns narrower, inactive fold as a slim rail; Columns | Rows switch (Columns default, kept in the browser) [agent: claude-fable-5-2]
 - [x] REQ-BOARD-082, T269; T257–T259 pass in both orientations [agent: claude-opus-5-5]
-- [ ] Release v0.101.0
+- [x] Release v0.101.0 (2026-12-18, PR #76) [agent: claude-opus-5-5]
 
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
