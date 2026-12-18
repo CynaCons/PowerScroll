@@ -2094,7 +2094,7 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Pages build opens the Agent board in Lanes on a first visit, keeping a view the visitor chose [agent: claude-opus-5-5]
 - [x] Fix: an open idle lane (just finished, or opened from its strip) was squeezed to about 110 px when columns overflowed; now 232 px (REQ-BOARD-084, T271) [agent: claude-opus-5-5]
 - [x] REQ-FILE-035, T272 [agent: claude-opus-5-5]
-- [ ] Release v0.103.1 [agent: claude-opus-5-5]
+- [x] Release v0.103.1 (2026-12-18, PR #86) [agent: claude-opus-5-5]
 
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
