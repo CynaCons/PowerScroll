@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import type { BoardCard } from '../../types/data';
 import { bubbleLanes, laneDuration, type AgentLane } from '../../board/agentLanes';
 import { displayName, prefersReducedMotion } from './boardUi';
@@ -22,33 +22,58 @@ function writeBubble(on: boolean) {
   }
 }
 
+/** Lanes stand side by side as columns, or lie stacked as rows; kept in this browser. Columns by default. */
+const ORIENTATION_KEY = 'powerscroll-lanes-orientation';
+type Orientation = 'columns' | 'rows';
+
+function readOrientation(): Orientation {
+  try {
+    return localStorage.getItem(ORIENTATION_KEY) === 'rows' ? 'rows' : 'columns';
+  } catch {
+    return 'columns';
+  }
+}
+
+function writeOrientation(orientation: Orientation) {
+  try {
+    localStorage.setItem(ORIENTATION_KEY, orientation);
+  } catch {
+    // not kept
+  }
+}
+
 /**
  * Lanes that change place glide there (FLIP): each lane is measured after the render and
  * starts from where it was before.
  */
-function useGlide(order: string) {
+function useGlide(order: string, orientation: Orientation) {
   const box = useRef<HTMLDivElement>(null);
-  const tops = useRef(new Map<string, number>());
+  const places = useRef(new Map<string, { left: number; top: number }>());
+  const laidOut = useRef(orientation);
   useLayoutEffect(() => {
     const root = box.current;
     if (!root) return;
-    const next = new Map<string, number>();
+    const next = new Map<string, { left: number; top: number }>();
     const rows = [...root.querySelectorAll<HTMLElement>('[data-lane-name]')];
-    for (const row of rows) next.set(row.dataset.laneName!, row.offsetTop);
-    if (!prefersReducedMotion()) {
+    for (const row of rows) next.set(row.dataset.laneName!, { left: row.offsetLeft, top: row.offsetTop });
+    // Turning rows into columns is a new layout, not a lane changing place: nothing glides.
+    const turned = laidOut.current !== orientation;
+    laidOut.current = orientation;
+    if (!turned && !prefersReducedMotion()) {
       for (const row of rows) {
-        const before = tops.current.get(row.dataset.laneName!);
-        const shift = before === undefined ? 0 : before - row.offsetTop;
-        if (!shift) continue;
+        const before = places.current.get(row.dataset.laneName!);
+        const dx = before ? before.left - row.offsetLeft : 0;
+        const dy = before ? before.top - row.offsetTop : 0;
+        if (!dx && !dy) continue;
         row.style.transition = 'none';
-        row.style.transform = `translateY(${shift}px)`;
+        row.style.transform = `translate(${dx}px, ${dy}px)`;
         void row.offsetHeight;
         row.style.transition = 'transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1)';
         row.style.transform = '';
       }
     }
-    tops.current = next;
-  }, [order]);
+    places.current = next;
+  }, [order, orientation]);
   return box;
 }
 
@@ -93,20 +118,46 @@ function statusLine(lane: AgentLane, now: number): string {
 export function AgentLanes({ lanes, inactive = [], windowPhrase = 'in the last 24 hours', emptyText, now, boardTitle, onOpenCard }: AgentLanesProps) {
   const [unfolded, setUnfolded] = useState(false);
   const [bubble, setBubble] = useState(readBubble);
+  const [orientation, setOrientation] = useState<Orientation>(readOrientation);
+  const columns = orientation === 'columns';
   const ordered = bubble ? bubbleLanes(lanes) : lanes;
-  const box = useGlide(ordered.map((lane) => lane.name).join('|') + (unfolded ? '+' : ''));
+  const box = useGlide(ordered.map((lane) => lane.name).join('|') + (unfolded ? '+' : ''), orientation);
+  // Unfolded columns open past the right edge: bring them into view.
+  useEffect(() => {
+    const scroller = box.current?.parentElement;
+    if (!unfolded || !columns || !scroller) return;
+    scroller.scrollTo({ left: scroller.scrollWidth, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, [unfolded, columns, box]);
   if (!lanes.length && !inactive.length) {
     return (
-      <div className="agent-lanes agent-lanes--empty" data-testid="agent-lanes">
+      <div className="agent-lanes agent-lanes--empty" data-testid="agent-lanes" data-orientation={orientation}>
         <p>{emptyText ?? 'No agent has worked on this board yet. Each agent gets a lane here once it creates, claims or moves a card.'}</p>
       </div>
     );
   }
   const lastSeen = inactive.reduce((latest, lane) => Math.max(latest, lane.lastAt), 0);
   return (
-    <div className="agent-lanes" data-testid="agent-lanes">
+    <div className={`agent-lanes agent-lanes--${orientation}`} data-testid="agent-lanes" data-orientation={orientation}>
       <div className="agent-lanes__bar">
-        <span>{lanes.length} {lanes.length === 1 ? 'agent' : 'agents'} at work</span>
+        <span className="agent-lanes__tally">{lanes.length} {lanes.length === 1 ? 'agent' : 'agents'} at work</span>
+        <span className="agent-lanes__orientation" role="radiogroup" aria-label="Lane layout">
+          {(['columns', 'rows'] as const).map((choice) => (
+            <button
+              key={choice}
+              type="button"
+              role="radio"
+              aria-checked={orientation === choice}
+              data-testid={`agent-lanes-orientation-${choice}`}
+              onClick={() => {
+                setOrientation(choice);
+                writeOrientation(choice);
+              }}
+            >
+              <i className={`agent-lanes__glyph agent-lanes__glyph--${choice}`} aria-hidden="true" />
+              {choice === 'columns' ? 'Columns' : 'Rows'}
+            </button>
+          ))}
+        </span>
         <label className="agent-lanes__switch">
           <input
             type="checkbox"
@@ -121,8 +172,9 @@ export function AgentLanes({ lanes, inactive = [], windowPhrase = 'in the last 2
           Active lanes first
         </label>
       </div>
-      <div ref={box} role="list" aria-label="Agent lanes">
-      {ordered.map((lane) => <Lane key={lane.name} lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} />)}
+      <div className="agent-lanes__scroll">
+      <div ref={box} className="agent-lanes__track" role="list" aria-label="Agent lanes">
+      {ordered.map((lane) => <Lane key={lane.name} lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} columns={columns} />)}
       {!lanes.length && (
         <p className="agent-lanes__none" role="listitem">No agent has been active {windowPhrase}.</p>
       )}
@@ -133,24 +185,27 @@ export function AgentLanes({ lanes, inactive = [], windowPhrase = 'in the last 2
           role="listitem"
           data-testid="agent-lanes-inactive"
           aria-expanded={unfolded}
+          title={columns ? `No activity ${windowPhrase}${lastSeen ? `, last seen ${ago(now - lastSeen)}` : ''}` : undefined}
           onClick={() => setUnfolded((open) => !open)}
         >
-          <span className="agent-lanes__fold-caret" aria-hidden="true">{unfolded ? '▾' : '▸'}</span>
-          {inactive.length} inactive {inactive.length === 1 ? 'agent' : 'agents'}
+          <span className="agent-lanes__fold-caret" aria-hidden="true">{unfolded ? (columns ? '◂' : '▾') : '▸'}</span>
+          <span className="agent-lanes__fold-title">{inactive.length} inactive {inactive.length === 1 ? 'agent' : 'agents'}</span>
           <span className="agent-lanes__fold-note">
             no activity {windowPhrase}{lastSeen ? ` · last seen ${ago(now - lastSeen)}` : ''}
           </span>
         </button>
       )}
       {unfolded && inactive.map((lane) => (
-        <Lane key={lane.name} lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} inactive />
+        <Lane key={lane.name} lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} columns={columns} inactive />
       ))}
+      </div>
       </div>
     </div>
   );
 }
 
-function Lane({ lane, now, boardTitle, onOpenCard, inactive }: { lane: AgentLane; now: number; boardTitle: string; onOpenCard: (card: BoardCard) => void; inactive?: boolean }) {
+function Lane({ lane, now, boardTitle, onOpenCard, columns, inactive }: { lane: AgentLane; now: number; boardTitle: string; onOpenCard: (card: BoardCard) => void; columns: boolean; inactive?: boolean }) {
+  const nowCard = <NowCard lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} />;
   return (
     <div
       className={`agent-lane agent-lane--${lane.status}${inactive ? ' agent-lane--inactive' : ''}`}
@@ -169,6 +224,15 @@ function Lane({ lane, now, boardTitle, onOpenCard, inactive }: { lane: AgentLane
         </span>
       </div>
 
+      {/* Columns read top down: what the agent holds now, then what it finished, newest first. */}
+      {columns && nowCard}
+      {columns && lane.finished.length > 0 && (
+        <div className="agent-lane__done" aria-hidden="true">
+          <span>Finished</span>
+          <span>{lane.finished.length}</span>
+        </div>
+      )}
+
       <ol className="agent-lane__tape" data-testid={`agent-lane-tape-${lane.name}`} aria-label={`Cards ${lane.name} finished`}>
         {lane.finished.map(({ card, at }) => (
           <li key={card.id} style={{ opacity: Math.max(TAPE_FLOOR, 1 - (now - at) / TAPE_FADE_MS) }}>
@@ -181,7 +245,7 @@ function Lane({ lane, now, boardTitle, onOpenCard, inactive }: { lane: AgentLane
         ))}
       </ol>
 
-      <NowCard lane={lane} now={now} boardTitle={boardTitle} onOpenCard={onOpenCard} />
+      {!columns && nowCard}
     </div>
   );
 }

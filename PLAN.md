@@ -2055,6 +2055,16 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] site/family/: PowerGit (hue #1553c9, git mark, card), family diagram regenerated with eight tools, short names in the family bar so eight fit one row [agent: claude-opus-5-5]
 - [x] REQ-SITE-007 and SRS_SITE purpose say eight tools; T200 counts eight
 
+## v0.101 — Agent lanes stand up
+> Lanes read top to bottom: one column per agent, like the board's own columns.
+
+### v0.101.0 — Vertical agent lanes
+**Goal:** Owner request 2026-12-17: "Can we try having lanes which are vertical instead on PowerScroll agent board and in PowerBoard? Will be more readable I think." Designed by Fable 5.2.
+- [x] Owner request 2026-12-17: vertical lanes on the Agent Board and in PowerBoard
+- [x] Lanes Columns layout: sticky agent header, Now card under it, finished cards stacked newest first, idle columns narrower, inactive fold as a slim rail; Columns | Rows switch (Columns default, kept in the browser) [agent: claude-fable-5-2]
+- [x] REQ-BOARD-082, T269; T257–T259 pass in both orientations [agent: claude-opus-5-5]
+- [ ] Release v0.101.0
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
