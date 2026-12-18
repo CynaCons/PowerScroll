@@ -2075,7 +2075,7 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] `card_batch`: up to 50 card writes in one bridge command under one lease, all or nothing (REQ-BOARD-091, T270) [agent: claude-opus-5-5]
 - [x] `get_block` takes `blockIds` (up to 50), returns `{blocks, missing, remaining}` within the response budget (REQ-AGENT-081, T271) [agent: claude-opus-5-5]
 - [x] powerscroll-mcp 0.74.0 (tool schemas; same as PowerBoard v0.6.0) [agent: claude-opus-5-5]
-- [ ] Release v0.102.0 [agent: claude-opus-5-5]
+- [x] Release v0.102.0 (2026-12-18, PR #81) [agent: claude-opus-5-5]
 
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
