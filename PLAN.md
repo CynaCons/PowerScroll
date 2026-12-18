@@ -2088,6 +2088,17 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Owner question 2026-12-18 on lane widths, answer: idle lanes shrink to strips (click opens), busy columns 256–440 px, Shift + wheel scrolls sideways, bar says when more is to the right; REQ-BOARD-084, T271 [agent: claude-opus-5-5]
 - [x] Release v0.103.0 (2026-12-18, PR #83) [agent: claude-opus-5-5]
 
+### Site — Richer hosted demo notebook (no app release)
+**Goal:** The live app opens on a sample project worth exploring (owner feedback 2026-12-18: "the default data in the online PowerScroll is not good").
+- [x] Product brief page: brief, scope and pricing tables, an editable SVG wireframe of the public status page, ink
+- [x] Incident review page: impact and timeline tables, an SVG latency chart with the target line, root cause with a diff, an SVG state flow, follow-ups
+- [x] Architecture redrawn as hand-laid SVG (system overview with regions, sequence with lifelines) instead of one-row Mermaid/PlantUML chains; code block added
+- [x] Release plan: subtasks, `**Agent:** claude`, a Launch iteration, owner requests and reports
+- [x] Standups undated (Monday, Wednesday, Friday) with ink ticks; Start here table lists every page
+- [x] Generator: board and plan pages no longer carry a copy of the Start here blocks
+- [x] REQ-FILE-026 extended, T203 checks the new pages, SVG frames, subtasks and empty board/plan nodes
+- Agent board data and its Lanes default are owned by the vertical lanes work (scripts/demo/board.mjs), not this change
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 

@@ -26,7 +26,9 @@ test.describe('203 - Hosted demo notebook', () => {
     const plan = byTitle('Release plan');
     const arch = byTitle('Architecture');
     const sketch = byTitle('Onboarding sketch');
-    expect(start && board && plan && arch && sketch).toBeTruthy();
+    const brief = byTitle('Product brief');
+    const review = byTitle('Incident review');
+    expect(start && board && plan && arch && sketch && brief && review).toBeTruthy();
     expect(pages[0].title).toBe('Start here');
     expect(start.scrolls.map((s: any) => s.title)).toEqual(['Welcome', 'Try it', 'Bring an agent']);
 
@@ -42,7 +44,22 @@ test.describe('203 - Hosted demo notebook', () => {
     expect(board.board.events.length).toBeGreaterThan(cards.length);
 
     expect(plan.kind).toBe('plan');
+    // Board and plan pages hold no canvas blocks of their own.
+    for (const p of [board, plan]) expect(p.nodes ?? []).toEqual([]);
     expect(plan.plan.source).toMatch(/^### v\d+\.\d+\.\d+ - .+\(ACTIVE\)$/m);
+    // Subtasks under tasks, and a plan someone runs.
+    expect(plan.plan.source).toMatch(/^ {2}- \[[ x]\] /m);
+    expect(plan.plan.source).toMatch(/^\*\*Agent:\*\* \S+/m);
+
+    // The richer drawings are SVG imports: shapes laid out by hand, not a one-row chain.
+    const svgFrames = [arch, brief, review].flatMap((p: any) => p.nodes.filter((n: any) => n.type === 'diagram' && n.data.source.trimStart().startsWith('<svg')));
+    expect(svgFrames.length).toBeGreaterThanOrEqual(4);
+    for (const p of [arch, brief, review]) {
+      const frames = p.nodes.filter((n: any) => n.type === 'diagram');
+      for (const f of frames) expect(p.nodes.filter((n: any) => n.groupId === f.id).length, `${p.title}: ${f.data.title} is empty`).toBeGreaterThan(5);
+    }
+    expect(review.nodes.some((n: any) => n.type === 'text' && n.data.text.includes('```'))).toBe(true);
+    expect((brief.strokes ?? []).length).toBeGreaterThanOrEqual(1);
 
     expect(arch.nodes.filter((n: any) => n.type === 'diagram').length).toBeGreaterThanOrEqual(2);
     expect(arch.nodes.some((n: any) => n.type === 'text' && n.data.text.includes('$$'))).toBe(true);
