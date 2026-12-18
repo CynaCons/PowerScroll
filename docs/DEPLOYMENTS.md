@@ -4,14 +4,14 @@ This file records externally observed deployment state. Update it after every
 release or distribution change. It is a ledger, not a substitute for querying
 the live services before a new release.
 
-**Last verified:** 2026-12-10, after v0.100.0
+**Last verified:** 2026-12-18, after v0.101.0
 
 ## Current public state
 
 | Surface | Deployed state | Verification |
 |---|---|---|
-| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.100.0` at `dda875c` | [Repository](https://github.com/CynaCons/PowerScroll) |
-| Application release | `v0.100.0`, published 2026-12-10, non-draft, latest; app reports `0.100.0` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.100.0) |
+| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.101.0` at `18a0811` | [Repository](https://github.com/CynaCons/PowerScroll) |
+| Application release | `v0.101.0`, published 2026-12-18 (release.yml dispatch, tag created by Actions), non-draft, latest; app reports `0.101.0` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.101.0) |
 | GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `15b27fe` (run 48596328424 succeeded 2026-12-10, docs PR #60: README, AGENTS.md, llms.txt, storefront install lines, demo workspace); live HTML not fetched (the release machine's proxy refuses github.io) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
 | npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.73.0 (0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
 | Official MCP Registry | `io.github.CynaCons/powerscroll@0.67.1`, active (re-checked 2026-10-28). 0.71.0 waits for npm (Registry validation queries npm) | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
@@ -24,14 +24,24 @@ them, and the release carries the 0.70.0 tarball as an asset.
 
 ## GitHub release assets
 
-The `v0.100.0` release contains (digests reported by the GitHub API; the HTML
+The `v0.101.0` release contains (digests reported by the GitHub API; the HTML
 digest equals the committed and locally tested `dist-template/index.html`):
 
 | Asset | Size | SHA-256 | Meaning |
 |---|---:|---|---|
-| `PowerScroll.html` | 3,214,424 bytes | `cfb9e6eda7c8f596c8a54026f64a59e9f1348ce9cd33573ec11ff7032d3a8fba` | Primary self-contained notebook application |
-| `PowerNote.html` | 3,214,424 bytes | `cfb9e6eda7c8f596c8a54026f64a59e9f1348ce9cd33573ec11ff7032d3a8fba` | Byte-identical compatibility alias for legacy updates |
-| `powerscroll-mcp.tgz` | 34,685 bytes | `dead4fb277afccee3dced9876eb39839bc221fe45f4b06a94c543111d84ce820` | MCP package snapshot, version `0.73.0` (committed `02feec8`, unchanged in v0.99.5 to v0.100.0); not on npm yet (npm serves `0.67.1`) |
+| `PowerScroll.html` | 3,226,419 bytes | `6c7be71be93d1bc3018e8de70e1323b38704a2f6a9a6df78f8016a12fea12240` | Primary self-contained notebook application |
+| `PowerNote.html` | 3,226,419 bytes | `6c7be71be93d1bc3018e8de70e1323b38704a2f6a9a6df78f8016a12fea12240` | Byte-identical compatibility alias for legacy updates |
+| `powerscroll-mcp.tgz` | 34,801 bytes | `15e4446f14bda1135293dfb149a7e83f936eeb9edbd436caf63aaca22d45587e` | MCP package snapshot, version `0.73.0` (committed `02feec8`, unchanged in v0.99.5 to v0.101.0; tarball bytes differ by pack metadata); not on npm yet (npm serves `0.67.1`) |
+
+## Verified for v0.101.0
+
+- Owner request 2026-12-17: agent Lanes as columns, one per agent (Columns |
+  Rows switch, Columns default), designed by Fable 5.2. PR #76 merged at
+  `18a0811`; REQ-BOARD-082, T269. Full campaign 1,100 passed, 1 failed (T198
+  shape labels, timeout under load; passed alone on re-run). Release assets'
+  HTML digest equals the committed `dist-template/index.html`. Showcase:
+  https://claude.ai/artifact/WdCTxG4mEKDUuCRWYtnKz4
+- npm and the MCP Registry are unchanged (no MCP change).
 
 ## Verified for v0.100.0
 
