@@ -3,15 +3,15 @@
   "filename": "Welcome to PowerScroll",
   "sections": [
     {
-      "id": "7a3rHklrwFaA",
+      "id": "WKZVt6du6AxN",
       "title": "Welcome",
       "pages": [
         {
-          "id": "sO0bqhsnQm_l",
+          "id": "dJUv-Cj7SJ8r",
           "title": "Start here",
           "nodes": [
             {
-              "id": "UiXx5yIQ1lvI",
+              "id": "qNib1pxCVTX6",
               "type": "text",
               "x": 60,
               "y": 48,
@@ -27,7 +27,7 @@
               }
             },
             {
-              "id": "dSBeePFpAcFH",
+              "id": "5uO02aB4jkwW",
               "type": "text",
               "x": 60,
               "y": 151,
@@ -43,7 +43,7 @@
               }
             },
             {
-              "id": "ZNKkqCTU9OOo",
+              "id": "9UR2thuBoddJ",
               "type": "text",
               "x": 60,
               "y": 467,
@@ -59,7 +59,7 @@
               }
             },
             {
-              "id": "b1vIyGKXRBCG",
+              "id": "QlLNwnm79F03",
               "type": "text",
               "x": 700,
               "y": 48,
@@ -75,7 +75,7 @@
               }
             },
             {
-              "id": "4v1mPJmaOfYS",
+              "id": "NsloRV1I73iD",
               "type": "text",
               "x": 700,
               "y": 272,
@@ -91,28 +91,28 @@
               }
             },
             {
-              "id": "3eawMPuVylMh",
+              "id": "dRfpF2bIe8PZ",
               "type": "diagram",
               "x": 700,
               "y": 413,
               "width": 544,
               "height": 81.89247311827957,
               "layer": 2,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "source": "flowchart LR\n  A[Write and draw] --> B[Press Ctrl+S]\n  B --> C[One HTML file]\n  C --> D[Open anywhere]",
                 "title": "One file, start to finish"
               }
             },
             {
-              "id": "U5i7BovZzQB_",
+              "id": "Ir3VYNPGKORr",
               "type": "shape",
               "x": 711.6989247311828,
               "y": 444.5870967741935,
               "width": 88.32688172043011,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -123,14 +123,14 @@
               }
             },
             {
-              "id": "7PmV80SzfqpB",
+              "id": "NX2Fp1jNRCUG",
               "type": "text",
               "x": 738.3139784946236,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -140,14 +140,14 @@
               }
             },
             {
-              "id": "Rbp9OwOkeEwD",
+              "id": "Yd2h8mzJjrvB",
               "type": "text",
               "x": 721.3505376344086,
               "y": 459.7956989247312,
               "width": 69.0236559139785,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "Write and draw",
                 "fontSize": 8.189247311827957,
@@ -157,14 +157,14 @@
               }
             },
             {
-              "id": "Getxs7PjCQ3e",
+              "id": "E3S8NzWVD5zB",
               "type": "shape",
               "x": 858.5204301075269,
               "y": 444.5870967741935,
               "width": 81.89247311827957,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -175,14 +175,14 @@
               }
             },
             {
-              "id": "AYh3y5bAKFwY",
+              "id": "R7naqbZM4cLO",
               "type": "text",
               "x": 881.9182795698925,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -192,14 +192,14 @@
               }
             },
             {
-              "id": "aFUeeM_KQnAw",
+              "id": "gFLScus_psAJ",
               "type": "text",
               "x": 870.2193548387097,
               "y": 459.7956989247312,
               "width": 58.49462365591398,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "Press Ctrl+S",
                 "fontSize": 8.189247311827957,
@@ -209,14 +209,14 @@
               }
             },
             {
-              "id": "6hpcUrvD6y1g",
+              "id": "xQRY5xQq03Fo",
               "type": "shape",
               "x": 998.9075268817205,
               "y": 444.5870967741935,
               "width": 84.23225806451613,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -227,14 +227,14 @@
               }
             },
             {
-              "id": "my-eqXaZdg-1",
+              "id": "6gnmQWt3BNpQ",
               "type": "text",
               "x": 1023.4752688172043,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -244,14 +244,14 @@
               }
             },
             {
-              "id": "pk4FLL2LErSg",
+              "id": "3JJSVbJz6vT5",
               "type": "text",
               "x": 1008.5591397849462,
               "y": 459.7956989247312,
               "width": 64.92903225806452,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "One HTML file",
                 "fontSize": 8.189247311827957,
@@ -261,14 +261,14 @@
               }
             },
             {
-              "id": "A9PMKSOKyY2K",
+              "id": "G_pGeGGtewNk",
               "type": "shape",
               "x": 1141.6344086021504,
               "y": 444.5870967741935,
               "width": 90.66666666666667,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -279,14 +279,14 @@
               }
             },
             {
-              "id": "1uc_TFTLp6Jq",
+              "id": "sEREw5RWnQpY",
               "type": "text",
               "x": 1169.4193548387098,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -296,14 +296,14 @@
               }
             },
             {
-              "id": "ubzsPTSay5iz",
+              "id": "DEvE-o27zmBT",
               "type": "text",
               "x": 1151.2860215053763,
               "y": 459.7956989247312,
               "width": 71.36344086021505,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "Open anywhere",
                 "fontSize": 8.189247311827957,
@@ -313,14 +313,14 @@
               }
             },
             {
-              "id": "HgC1aV9Dw8uZ",
+              "id": "gUL0H8lIKkwL",
               "type": "shape",
               "x": 800.0258064516129,
               "y": 463.89032258064515,
               "width": 58.49462365591398,
               "height": 0,
               "layer": 4,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -330,14 +330,14 @@
               }
             },
             {
-              "id": "baGlJ7M1waqI",
+              "id": "8oLY7rEADDY8",
               "type": "shape",
               "x": 940.4129032258064,
               "y": 463.89032258064515,
               "width": 58.49462365591398,
               "height": 0,
               "layer": 4,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -347,14 +347,14 @@
               }
             },
             {
-              "id": "xqbloXfjchI4",
+              "id": "ov3zUE65cfYf",
               "type": "shape",
               "x": 1083.1397849462364,
               "y": 463.89032258064515,
               "width": 58.49462365591398,
               "height": 0,
               "layer": 4,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -364,7 +364,7 @@
               }
             },
             {
-              "id": "CqgUnxTID6qQ",
+              "id": "St8m3TS_-LCO",
               "type": "text",
               "x": 1300,
               "y": 48,
@@ -380,7 +380,7 @@
               }
             },
             {
-              "id": "39NZqmpD9oQO",
+              "id": "DWw5nyNDKPmN",
               "type": "text",
               "x": 1300,
               "y": 257,
@@ -396,7 +396,7 @@
               }
             },
             {
-              "id": "kB8D1dtm5trI",
+              "id": "46iv_7ewazVg",
               "type": "text",
               "x": 1300,
               "y": 425,
@@ -414,19 +414,19 @@
           ],
           "scrolls": [
             {
-              "id": "Mj5LfPHpib3b",
+              "id": "ftaOxIx86AaO",
               "title": "Welcome",
               "column": 0,
               "width": 600
             },
             {
-              "id": "qGeqExeYHx4T",
+              "id": "G409mahwLtbJ",
               "title": "Try it",
               "column": 1,
               "width": 560
             },
             {
-              "id": "a2GzeqYmwSsS",
+              "id": "G7X9dj9-wiok",
               "title": "Bring an agent",
               "column": 2,
               "width": 560
@@ -437,11 +437,11 @@
       ]
     },
     {
-      "id": "-xgTC-KwgXji",
+      "id": "rIw6W3cyAvgT",
       "title": "Pulse",
       "pages": [
         {
-          "id": "PlgikXivyqnv",
+          "id": "Zh7m_DcN7hK5",
           "title": "Agent board",
           "kind": "board",
           "board": {
@@ -452,7 +452,7 @@
                 "title": "Scaffold the monorepo",
                 "description": "pnpm workspace with `apps/web`, `apps/worker` and `packages/db`. CI runs lint, typecheck and tests on every push.",
                 "column": "done",
-                "order": 3,
+                "order": 17,
                 "assignee": "claude",
                 "labels": [
                   "infra"
@@ -492,7 +492,7 @@
                 "title": "Incident data model",
                 "description": "An incident has a status (investigating, identified, monitoring, resolved), affected components and a list of timestamped updates.",
                 "column": "done",
-                "order": 2,
+                "order": 16,
                 "assignee": "claude",
                 "labels": [
                   "api"
@@ -522,239 +522,121 @@
               {
                 "id": "pulse-03",
                 "number": 3,
-                "title": "Uptime check worker",
-                "description": "HTTP probes every 30 s from three regions. Two failures in a row open an incident; three passes close it.",
+                "title": "Magic-link sign-in",
+                "description": "No passwords: a sign-in link by email, valid for 15 minutes and for one use.",
                 "column": "done",
-                "order": 1,
-                "assignee": "gemini",
+                "order": 8,
+                "assignee": "claude",
                 "labels": [
-                  "api"
+                  "api",
+                  "web"
                 ],
                 "checklist": [
                   {
                     "id": "pulse-03-i1",
-                    "text": "Probe scheduler",
+                    "text": "Token table and expiry",
                     "done": true
                   },
                   {
                     "id": "pulse-03-i2",
-                    "text": "Retry and timeout policy",
+                    "text": "Send the link through the notifier",
                     "done": true
                   },
                   {
                     "id": "pulse-03-i3",
-                    "text": "Open and close incidents automatically",
+                    "text": "Sign-in page",
                     "done": true
                   },
                   {
                     "id": "pulse-03-i4",
-                    "text": "Unit tests for flapping checks",
+                    "text": "Rate limit per address",
                     "done": true
                   }
                 ],
                 "notes": [
                   {
                     "id": "pulse-03-n1",
-                    "author": "gemini",
-                    "at": 1796371200000,
-                    "text": "Flapping guard added: a check has to fail twice in a row before it counts."
+                    "author": "claude",
+                    "at": 1796441100000,
+                    "text": "Links expire after 15 min and work once. Tested with the local SMTP catcher."
                   }
                 ],
                 "createdBy": "you",
-                "createdAt": 1796290500000,
-                "updatedAt": 1796371800000
+                "createdAt": 1796371200000,
+                "updatedAt": 1796441400000,
+                "dependsOn": [
+                  "pulse-01"
+                ]
               },
               {
                 "id": "pulse-04",
                 "number": 4,
-                "title": "Status page layout",
-                "description": "Header with overall status, one row per component with a 90-day uptime bar, incident history below.",
+                "title": "Team invites and roles",
+                "description": "Owners invite people by email. Roles: owner, editor (can post incident updates), viewer.",
                 "column": "done",
-                "order": 0,
-                "assignee": "aider",
+                "order": 2,
+                "assignee": "claude",
                 "labels": [
+                  "api",
                   "web"
                 ],
                 "checklist": [
                   {
                     "id": "pulse-04-i1",
-                    "text": "Overall status banner",
+                    "text": "Invite by email",
                     "done": true
                   },
                   {
                     "id": "pulse-04-i2",
-                    "text": "Component rows with 90-day bars",
+                    "text": "Roles: owner, editor, viewer",
                     "done": true
                   },
                   {
                     "id": "pulse-04-i3",
-                    "text": "Responsive down to 360 px",
+                    "text": "Guard every write route",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-04-i4",
+                    "text": "Editors post updates",
+                    "done": true,
+                    "depth": 1
+                  },
+                  {
+                    "id": "pulse-04-i5",
+                    "text": "Viewers read only",
+                    "done": true,
+                    "depth": 1
+                  },
+                  {
+                    "id": "pulse-04-i6",
+                    "text": "Members page",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-04-i7",
+                    "text": "Revoke and resend invites",
                     "done": true
                   }
                 ],
-                "notes": [],
+                "notes": [
+                  {
+                    "id": "pulse-04-n1",
+                    "author": "claude",
+                    "at": 1796455200000,
+                    "text": "Every write route checks the role now; the members page lists pending invites too."
+                  }
+                ],
                 "createdBy": "you",
-                "createdAt": 1796305200000,
-                "updatedAt": 1796383800000
+                "createdAt": 1796374200000,
+                "updatedAt": 1796455500000,
+                "dependsOn": [
+                  "pulse-03"
+                ]
               },
               {
                 "id": "pulse-05",
                 "number": 5,
-                "title": "Incident timeline on the public page",
-                "description": "Each incident shows its updates newest first, with the status at each step. Uses the incident model.",
-                "column": "doing",
-                "order": 1,
-                "assignee": "aider",
-                "labels": [
-                  "web"
-                ],
-                "checklist": [
-                  {
-                    "id": "pulse-05-i1",
-                    "text": "Timeline component",
-                    "done": true
-                  },
-                  {
-                    "id": "pulse-05-i2",
-                    "text": "Status chips",
-                    "done": true
-                  },
-                  {
-                    "id": "pulse-05-i3",
-                    "text": "Relative times (\"12 min ago\")",
-                    "done": false
-                  },
-                  {
-                    "id": "pulse-05-i4",
-                    "text": "Collapse resolved incidents",
-                    "done": false
-                  },
-                  {
-                    "id": "pulse-05-i5",
-                    "text": "Older than 7 days folded",
-                    "done": false,
-                    "depth": 1
-                  },
-                  {
-                    "id": "pulse-05-i6",
-                    "text": "\"Show all\" link",
-                    "done": false,
-                    "depth": 1
-                  }
-                ],
-                "notes": [
-                  {
-                    "id": "pulse-05-n1",
-                    "author": "aider",
-                    "at": 1796455500000,
-                    "text": "Timeline renders from seed data. Working on relative times next."
-                  }
-                ],
-                "createdBy": "you",
-                "createdAt": 1796384400000,
-                "updatedAt": 1796460960000,
-                "dependsOn": [
-                  "pulse-02",
-                  "pulse-04"
-                ]
-              },
-              {
-                "id": "pulse-06",
-                "number": 6,
-                "title": "Slack and email notifications",
-                "description": "Subscribers get a message when an incident opens, changes status or resolves.",
-                "column": "doing",
-                "order": 0,
-                "assignee": "gemini",
-                "labels": [
-                  "api"
-                ],
-                "checklist": [
-                  {
-                    "id": "pulse-06-i1",
-                    "text": "Notifier interface",
-                    "done": true
-                  },
-                  {
-                    "id": "pulse-06-i2",
-                    "text": "Slack webhook adapter",
-                    "done": true
-                  },
-                  {
-                    "id": "pulse-06-i3",
-                    "text": "Email adapter (SMTP)",
-                    "done": false
-                  },
-                  {
-                    "id": "pulse-06-i4",
-                    "text": "Digest for subscribers who mute updates",
-                    "done": false
-                  },
-                  {
-                    "id": "pulse-06-i5",
-                    "text": "Rate limit: one message per incident per 5 min",
-                    "done": false
-                  }
-                ],
-                "notes": [
-                  {
-                    "id": "pulse-06-n1",
-                    "author": "gemini",
-                    "at": 1796457600000,
-                    "text": "Slack messages go out on open and resolve. Email next."
-                  }
-                ],
-                "createdBy": "you",
-                "createdAt": 1796372400000,
-                "updatedAt": 1796461080000,
-                "dependsOn": [
-                  "pulse-03"
-                ]
-              },
-              {
-                "id": "pulse-07",
-                "number": 7,
-                "title": "Response-time chart per region",
-                "description": "p50 and p95 for the last 24 h, one line per region, on the component detail page.",
-                "column": "doing",
-                "order": 2,
-                "assignee": "claude",
-                "labels": [
-                  "web"
-                ],
-                "checklist": [
-                  {
-                    "id": "pulse-07-i1",
-                    "text": "Aggregate query (5-min buckets)",
-                    "done": true
-                  },
-                  {
-                    "id": "pulse-07-i2",
-                    "text": "Chart component",
-                    "done": false
-                  },
-                  {
-                    "id": "pulse-07-i3",
-                    "text": "Empty and loading states",
-                    "done": false
-                  },
-                  {
-                    "id": "pulse-07-i4",
-                    "text": "Region legend",
-                    "done": false
-                  }
-                ],
-                "notes": [],
-                "createdBy": "you",
-                "createdAt": 1796377200000,
-                "updatedAt": 1796460780000,
-                "dependsOn": [
-                  "pulse-03"
-                ]
-              },
-              {
-                "id": "pulse-08",
-                "number": 8,
                 "title": "Custom domain with TLS",
                 "description": "Let a team serve its status page from `status.theirdomain.com`, with certificates issued and renewed automatically.",
                 "column": "waiting",
@@ -765,37 +647,850 @@
                 ],
                 "checklist": [
                   {
-                    "id": "pulse-08-i1",
+                    "id": "pulse-05-i1",
+                    "text": "Domain settings form",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-05-i2",
                     "text": "CNAME verification flow",
                     "done": true
                   },
                   {
-                    "id": "pulse-08-i2",
+                    "id": "pulse-05-i3",
+                    "text": "Poll until the record resolves",
+                    "done": true,
+                    "depth": 1
+                  },
+                  {
+                    "id": "pulse-05-i4",
+                    "text": "Show the record to add",
+                    "done": true,
+                    "depth": 1
+                  },
+                  {
+                    "id": "pulse-05-i5",
                     "text": "ACME certificate issuance",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-05-i6",
+                    "text": "Provider API for automatic records",
                     "done": false
                   },
                   {
+                    "id": "pulse-05-i7",
+                    "text": "Renewal job",
+                    "done": false
+                  }
+                ],
+                "notes": [
+                  {
+                    "id": "pulse-05-n1",
+                    "author": "claude",
+                    "at": 1796460780000,
+                    "text": "Verification and certificates work. Automatic records need a provider API, so I need a pick before going on."
+                  }
+                ],
+                "question": "Which DNS provider should I support first for automatic records: Cloudflare or Route 53?",
+                "createdBy": "you",
+                "createdAt": 1796389200000,
+                "updatedAt": 1796460840000
+              },
+              {
+                "id": "pulse-06",
+                "number": 6,
+                "title": "Uptime check worker",
+                "description": "HTTP probes every 30 s from three regions. Two failures in a row open an incident; three passes close it.",
+                "column": "done",
+                "order": 12,
+                "assignee": "gemini",
+                "labels": [
+                  "api"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-06-i1",
+                    "text": "Probe scheduler",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-06-i2",
+                    "text": "Retry and timeout policy",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-06-i3",
+                    "text": "Open and close incidents automatically",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-06-i4",
+                    "text": "Unit tests for flapping checks",
+                    "done": true
+                  }
+                ],
+                "notes": [
+                  {
+                    "id": "pulse-06-n1",
+                    "author": "gemini",
+                    "at": 1796371200000,
+                    "text": "Flapping guard added: a check has to fail twice in a row before it counts."
+                  }
+                ],
+                "createdBy": "you",
+                "createdAt": 1796290500000,
+                "updatedAt": 1796371800000
+              },
+              {
+                "id": "pulse-07",
+                "number": 7,
+                "title": "Region quorum for failures",
+                "description": "One region failing is a network blip; two of three is an outage. Only open an incident on quorum.",
+                "column": "done",
+                "order": 6,
+                "assignee": "gemini",
+                "labels": [
+                  "api"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-07-i1",
+                    "text": "Collect results per region",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-07-i2",
+                    "text": "Quorum rule: two of three",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-07-i3",
+                    "text": "Show failing regions on the incident",
+                    "done": true
+                  }
+                ],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796377200000,
+                "updatedAt": 1796445480000,
+                "dependsOn": [
+                  "pulse-06"
+                ]
+              },
+              {
+                "id": "pulse-08",
+                "number": 8,
+                "title": "Slack and email notifications",
+                "description": "Subscribers get a message when an incident opens, changes status or resolves.",
+                "column": "doing",
+                "order": 1,
+                "assignee": "gemini",
+                "labels": [
+                  "api"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-08-i1",
+                    "text": "Notifier interface",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-08-i2",
+                    "text": "Slack webhook adapter",
+                    "done": true
+                  },
+                  {
                     "id": "pulse-08-i3",
-                    "text": "Provider API for automatic records",
+                    "text": "Email adapter (SMTP)",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-08-i4",
+                    "text": "Templates",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-08-i5",
+                    "text": "Opened and resolved",
+                    "done": true,
+                    "depth": 1
+                  },
+                  {
+                    "id": "pulse-08-i6",
+                    "text": "Status changed",
+                    "done": true,
+                    "depth": 1
+                  },
+                  {
+                    "id": "pulse-08-i7",
+                    "text": "Unsubscribe link in every email",
+                    "done": true,
+                    "depth": 1
+                  },
+                  {
+                    "id": "pulse-08-i8",
+                    "text": "Digest for subscribers who mute updates",
+                    "done": false
+                  },
+                  {
+                    "id": "pulse-08-i9",
+                    "text": "Rate limit: one message per incident per 5 min",
                     "done": false
                   }
                 ],
                 "notes": [
                   {
                     "id": "pulse-08-n1",
-                    "author": "claude",
-                    "at": 1796459400000,
-                    "text": "Verification works by CNAME. Automatic records need a provider API, so I need a pick before going on."
+                    "author": "gemini",
+                    "at": 1796457600000,
+                    "text": "Slack and email both go out on open and resolve. Templates next, then the digest."
                   }
                 ],
-                "question": "Which DNS provider should I support first: Cloudflare or Route 53?",
                 "createdBy": "you",
-                "createdAt": 1796389200000,
-                "updatedAt": 1796459460000
+                "createdAt": 1796372400000,
+                "updatedAt": 1796461080000,
+                "dependsOn": [
+                  "pulse-06"
+                ]
               },
               {
                 "id": "pulse-09",
                 "number": 9,
+                "title": "Status page layout",
+                "description": "Header with overall status, one row per component, incident history below.",
+                "column": "done",
+                "order": 11,
+                "assignee": "aider",
+                "labels": [
+                  "web"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-09-i1",
+                    "text": "Overall status banner",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-09-i2",
+                    "text": "Component rows",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-09-i3",
+                    "text": "Responsive down to 360 px",
+                    "done": true
+                  }
+                ],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796305200000,
+                "updatedAt": 1796383800000
+              },
+              {
+                "id": "pulse-10",
+                "number": 10,
+                "title": "90-day uptime bars",
+                "description": "One bar per day per component, coloured by the worst status that day, with a tooltip.",
+                "column": "done",
+                "order": 5,
+                "assignee": "aider",
+                "labels": [
+                  "web"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-10-i1",
+                    "text": "Daily rollup query",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-10-i2",
+                    "text": "Bar component",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-10-i3",
+                    "text": "Tooltip with incidents that day",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-10-i4",
+                    "text": "Keyboard focus on bars",
+                    "done": true
+                  }
+                ],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796384400000,
+                "updatedAt": 1796447280000,
+                "dependsOn": [
+                  "pulse-09"
+                ]
+              },
+              {
+                "id": "pulse-11",
+                "number": 11,
+                "title": "Incident timeline on the public page",
+                "description": "Each incident shows its updates newest first, with the status at each step. Uses the incident model.",
+                "column": "doing",
+                "order": 2,
+                "assignee": "aider",
+                "labels": [
+                  "web"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-11-i1",
+                    "text": "Timeline component",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-11-i2",
+                    "text": "Status chips",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-11-i3",
+                    "text": "Relative times (\"12 min ago\")",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-11-i4",
+                    "text": "Collapse resolved incidents",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-11-i5",
+                    "text": "Older than 7 days folded",
+                    "done": true,
+                    "depth": 1
+                  },
+                  {
+                    "id": "pulse-11-i6",
+                    "text": "\"Show all\" link",
+                    "done": false,
+                    "depth": 1
+                  },
+                  {
+                    "id": "pulse-11-i7",
+                    "text": "Permalink per update",
+                    "done": false
+                  }
+                ],
+                "notes": [
+                  {
+                    "id": "pulse-11-n1",
+                    "author": "aider",
+                    "at": 1796455500000,
+                    "text": "Timeline renders from seed data with relative times. Folding old incidents next."
+                  }
+                ],
+                "createdBy": "you",
+                "createdAt": 1796385000000,
+                "updatedAt": 1796460960000,
+                "dependsOn": [
+                  "pulse-02",
+                  "pulse-09"
+                ]
+              },
+              {
+                "id": "pulse-12",
+                "number": 12,
+                "title": "API keys for teams",
+                "description": "Teams create read-only keys for their own scripts. Keys are shown once and stored hashed.",
+                "column": "done",
+                "order": 7,
+                "assignee": "opencode",
+                "labels": [
+                  "api"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-12-i1",
+                    "text": "Hashed key storage",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-12-i2",
+                    "text": "Create and revoke in settings",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-12-i3",
+                    "text": "Last-used timestamp",
+                    "done": true
+                  }
+                ],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796395200000,
+                "updatedAt": 1796443440000,
+                "dependsOn": [
+                  "pulse-04"
+                ]
+              },
+              {
+                "id": "pulse-13",
+                "number": 13,
+                "title": "Public read-only API for incidents",
+                "description": "`GET /v1/incidents` and `GET /v1/components`, cached for 30 s, so teams can embed their status elsewhere.",
+                "column": "doing",
+                "order": 0,
+                "assignee": "opencode",
+                "labels": [
+                  "api"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-13-i1",
+                    "text": "GET /v1/incidents",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-13-i2",
+                    "text": "GET /v1/components",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-13-i3",
+                    "text": "Cursor pagination",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-13-i4",
+                    "text": "Cache headers (30 s)",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-13-i5",
+                    "text": "OpenAPI document",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-13-i6",
+                    "text": "Rate limits per key",
+                    "done": false
+                  },
+                  {
+                    "id": "pulse-13-i7",
+                    "text": "Examples in the docs",
+                    "done": false
+                  }
+                ],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796395800000,
+                "updatedAt": 1796461140000,
+                "dependsOn": [
+                  "pulse-02",
+                  "pulse-12"
+                ]
+              },
+              {
+                "id": "pulse-14",
+                "number": 14,
+                "title": "Staging environment",
+                "description": "A copy of production with its own database, deployed on every merge to main.",
+                "column": "done",
+                "order": 9,
+                "assignee": "junie",
+                "labels": [
+                  "infra"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-14-i1",
+                    "text": "Terraform for the staging stack",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-14-i2",
+                    "text": "Deploy on merge to main",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-14-i3",
+                    "text": "Seeded with anonymised demo data",
+                    "done": true
+                  }
+                ],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796383200000,
+                "updatedAt": 1796437320000
+              },
+              {
+                "id": "pulse-15",
+                "number": 15,
+                "title": "Load test the check worker",
+                "description": "Ten thousand checks at a 30 s interval on one worker. Find where it falls over.",
+                "column": "doing",
+                "order": 3,
+                "assignee": "junie",
+                "labels": [
+                  "infra"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-15-i1",
+                    "text": "k6 script",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-15-i2",
+                    "text": "Ramp to 1,000 checks",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-15-i3",
+                    "text": "Ramp to 5,000 checks",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-15-i4",
+                    "text": "Profile the scheduler hot path",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-15-i5",
+                    "text": "Ramp to 10,000 checks",
+                    "done": false
+                  },
+                  {
+                    "id": "pulse-15-i6",
+                    "text": "Write up the numbers",
+                    "done": false
+                  }
+                ],
+                "notes": [
+                  {
+                    "id": "pulse-15-n1",
+                    "author": "junie",
+                    "at": 1796454600000,
+                    "text": "5,000 checks hold with p95 at 180 ms. The scheduler starts to lag past 6,000; profiling it."
+                  }
+                ],
+                "createdBy": "gemini",
+                "createdAt": 1796419200000,
+                "updatedAt": 1796460720000,
+                "dependsOn": [
+                  "pulse-06",
+                  "pulse-14"
+                ]
+              },
+              {
+                "id": "pulse-16",
+                "number": 16,
+                "title": "Metrics retention policy",
+                "description": "Raw probe results for 7 days, 5-minute rollups for 90 days, daily rollups forever.",
+                "column": "done",
+                "order": 10,
+                "assignee": "kiro",
+                "labels": [
+                  "api"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-16-i1",
+                    "text": "Rollup jobs",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-16-i2",
+                    "text": "Delete raw results after 7 days",
+                    "done": true
+                  }
+                ],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796380200000,
+                "updatedAt": 1796425320000
+              },
+              {
+                "id": "pulse-17",
+                "number": 17,
+                "title": "Response-time chart per region",
+                "description": "p50 and p95 for the last 24 h, one line per region, on the component detail page.",
+                "column": "doing",
+                "order": 4,
+                "assignee": "kiro",
+                "labels": [
+                  "web"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-17-i1",
+                    "text": "Aggregate query (5-min buckets)",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-17-i2",
+                    "text": "Chart component",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-17-i3",
+                    "text": "Empty and loading states",
+                    "done": false
+                  },
+                  {
+                    "id": "pulse-17-i4",
+                    "text": "Region legend",
+                    "done": false
+                  }
+                ],
+                "notes": [
+                  {
+                    "id": "pulse-17-n1",
+                    "author": "kiro",
+                    "at": 1796458680000,
+                    "text": "Chart draws, but the p95 line looks wrong for the Asia region. Checking the rollup before going on."
+                  }
+                ],
+                "createdBy": "you",
+                "createdAt": 1796377200000,
+                "updatedAt": 1796458680000,
+                "dependsOn": [
+                  "pulse-06",
+                  "pulse-16"
+                ]
+              },
+              {
+                "id": "pulse-18",
+                "number": 18,
+                "title": "Favicon shows the overall status",
+                "description": "Green, amber or red dot on the favicon so a pinned tab tells you the state.",
+                "column": "done",
+                "order": 4,
+                "assignee": "roo",
+                "labels": [
+                  "web"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-18-i1",
+                    "text": "Three favicon variants",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-18-i2",
+                    "text": "Swap on status change",
+                    "done": true
+                  }
+                ],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796407200000,
+                "updatedAt": 1796449320000
+              },
+              {
+                "id": "pulse-19",
+                "number": 19,
+                "title": "Dark theme for the status page",
+                "description": "Follow the visitor's system setting. Keep the status colours readable on both.",
+                "column": "done",
+                "order": 1,
+                "assignee": "roo",
+                "labels": [
+                  "web"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-19-i1",
+                    "text": "Colour tokens",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-19-i2",
+                    "text": "Follow the system setting",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-19-i3",
+                    "text": "Contrast check on status colours",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-19-i4",
+                    "text": "Screenshots for the docs",
+                    "done": true
+                  }
+                ],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796422200000,
+                "updatedAt": 1796459700000
+              },
+              {
+                "id": "pulse-20",
+                "number": 20,
+                "title": "Accessibility pass on the public page",
+                "description": "Screen reader labels, focus order and colour that is never the only signal.",
+                "column": "done",
+                "order": 3,
+                "assignee": "windsurf",
+                "labels": [
+                  "web"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-20-i1",
+                    "text": "Landmarks and labels",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-20-i2",
+                    "text": "Focus order",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-20-i3",
+                    "text": "Status text beside every colour",
+                    "done": true
+                  }
+                ],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796413200000,
+                "updatedAt": 1796452320000
+              },
+              {
+                "id": "pulse-21",
+                "number": 21,
+                "title": "Embeddable status badge",
+                "description": "An SVG badge teams can put in a README: \"status: operational\".",
+                "column": "done",
+                "order": 0,
+                "assignee": "windsurf",
+                "labels": [
+                  "web",
+                  "api"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-21-i1",
+                    "text": "SVG endpoint",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-21-i2",
+                    "text": "Cache for 60 s",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-21-i3",
+                    "text": "Snippet in settings",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-21-i4",
+                    "text": "Light and dark variants",
+                    "done": true
+                  }
+                ],
+                "notes": [
+                  {
+                    "id": "pulse-21-n1",
+                    "author": "windsurf",
+                    "at": 1796460960000,
+                    "text": "Badge is live on staging. Snippet copies Markdown or HTML."
+                  }
+                ],
+                "createdBy": "you",
+                "createdAt": 1796425200000,
+                "updatedAt": 1796461020000,
+                "dependsOn": [
+                  "pulse-02"
+                ]
+              },
+              {
+                "id": "pulse-22",
+                "number": 22,
+                "title": "Logo and favicon set",
+                "description": "A simple pulse mark in three sizes.",
+                "column": "done",
+                "order": 15,
+                "assignee": "tabnine",
+                "labels": [
+                  "web"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-22-i1",
+                    "text": "Mark in SVG",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-22-i2",
+                    "text": "Sizes 16, 32 and 180",
+                    "done": true
+                  }
+                ],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796311200000,
+                "updatedAt": 1796335200000
+              },
+              {
+                "id": "pulse-23",
+                "number": 23,
+                "title": "Landing page hero",
+                "description": "One sentence, one screenshot, one button.",
+                "column": "done",
+                "order": 14,
+                "assignee": "tabnine",
+                "labels": [
+                  "web"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-23-i1",
+                    "text": "Copy",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-23-i2",
+                    "text": "Screenshot",
+                    "done": true
+                  }
+                ],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796317200000,
+                "updatedAt": 1796347200000
+              },
+              {
+                "id": "pulse-24",
+                "number": 24,
+                "title": "Dependency upgrades",
+                "description": "Weekly bump of patch and minor versions, one PR, tests must pass.",
+                "column": "done",
+                "order": 13,
+                "assignee": "sweep",
+                "labels": [
+                  "infra"
+                ],
+                "checklist": [
+                  {
+                    "id": "pulse-24-i1",
+                    "text": "Patch and minor bumps",
+                    "done": true
+                  },
+                  {
+                    "id": "pulse-24-i2",
+                    "text": "Lockfile refresh",
+                    "done": true
+                  }
+                ],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796353200000,
+                "updatedAt": 1796359200000
+              },
+              {
+                "id": "pulse-25",
+                "number": 25,
                 "title": "Pricing page copy",
                 "description": "Free for one page and five checks. Team plan for more. Draft is in the Standups page.",
                 "column": "waiting",
@@ -806,12 +1501,12 @@
                 ],
                 "checklist": [
                   {
-                    "id": "pulse-09-i1",
+                    "id": "pulse-25-i1",
                     "text": "Draft",
                     "done": true
                   },
                   {
-                    "id": "pulse-09-i2",
+                    "id": "pulse-25-i2",
                     "text": "Review with a friendly customer",
                     "done": false
                   }
@@ -822,10 +1517,10 @@
                 "updatedAt": 1796425320000
               },
               {
-                "id": "pulse-10",
-                "number": 10,
-                "title": "Public read-only API for incidents",
-                "description": "`GET /v1/incidents` and `GET /v1/components`, cached for 30 s, so teams can embed their status elsewhere.",
+                "id": "pulse-26",
+                "number": 26,
+                "title": "Scheduled maintenance windows",
+                "description": "Announce planned downtime ahead of time; checks inside the window do not open incidents.",
                 "column": "todo",
                 "order": 0,
                 "labels": [
@@ -833,34 +1528,34 @@
                 ],
                 "checklist": [
                   {
-                    "id": "pulse-10-i1",
-                    "text": "Endpoints and pagination",
+                    "id": "pulse-26-i1",
+                    "text": "Window model",
                     "done": false
                   },
                   {
-                    "id": "pulse-10-i2",
-                    "text": "OpenAPI document",
+                    "id": "pulse-26-i2",
+                    "text": "Mute checks inside a window",
                     "done": false
                   },
                   {
-                    "id": "pulse-10-i3",
-                    "text": "Cache headers",
+                    "id": "pulse-26-i3",
+                    "text": "Announce to subscribers",
                     "done": false
                   }
                 ],
                 "notes": [],
                 "createdBy": "you",
-                "createdAt": 1796395200000,
-                "updatedAt": 1796395200000,
+                "createdAt": 1796401200000,
+                "updatedAt": 1796401200000,
                 "dependsOn": [
-                  "pulse-02"
+                  "pulse-13"
                 ]
               },
               {
-                "id": "pulse-11",
-                "number": 11,
-                "title": "Scheduled maintenance windows",
-                "description": "Announce planned downtime ahead of time; checks inside the window do not open incidents.",
+                "id": "pulse-27",
+                "number": 27,
+                "title": "Outgoing webhooks for subscribers",
+                "description": "Signed POST on every incident change, retried with backoff.",
                 "column": "todo",
                 "order": 1,
                 "labels": [
@@ -868,67 +1563,52 @@
                 ],
                 "checklist": [],
                 "notes": [],
-                "createdBy": "you",
-                "createdAt": 1796401200000,
-                "updatedAt": 1796401200000,
+                "createdBy": "gemini",
+                "createdAt": 1796422800000,
+                "updatedAt": 1796422800000,
                 "dependsOn": [
-                  "pulse-10"
+                  "pulse-08"
                 ]
               },
               {
-                "id": "pulse-12",
-                "number": 12,
-                "title": "Load test the check worker",
-                "description": "Ten thousand checks at a 30 s interval on one worker. Find where it falls over.",
+                "id": "pulse-28",
+                "number": 28,
+                "title": "Postmortem template on resolved incidents",
+                "description": "After an incident resolves, editors can attach a short write-up: impact, cause, what changes.",
                 "column": "todo",
                 "order": 2,
                 "labels": [
-                  "infra"
-                ],
-                "checklist": [
-                  {
-                    "id": "pulse-12-i1",
-                    "text": "k6 script",
-                    "done": false
-                  },
-                  {
-                    "id": "pulse-12-i2",
-                    "text": "Run against staging",
-                    "done": false
-                  },
-                  {
-                    "id": "pulse-12-i3",
-                    "text": "Write up the numbers",
-                    "done": false
-                  }
-                ],
-                "notes": [],
-                "createdBy": "gemini",
-                "createdAt": 1796419200000,
-                "updatedAt": 1796419200000,
-                "dependsOn": [
-                  "pulse-03"
-                ]
-              },
-              {
-                "id": "pulse-13",
-                "number": 13,
-                "title": "Dark theme for the status page",
-                "description": "Follow the visitor's system setting. Keep the status colours readable on both.",
-                "column": "todo",
-                "order": 3,
-                "labels": [
-                  "web"
+                  "web",
+                  "docs"
                 ],
                 "checklist": [],
                 "notes": [],
                 "createdBy": "you",
-                "createdAt": 1796422200000,
-                "updatedAt": 1796422200000
+                "createdAt": 1796427600000,
+                "updatedAt": 1796427600000,
+                "dependsOn": [
+                  "pulse-11"
+                ]
               },
               {
-                "id": "pulse-14",
-                "number": 14,
+                "id": "pulse-29",
+                "number": 29,
+                "title": "Export incident history as CSV",
+                "description": "For teams who report uptime to their own customers.",
+                "column": "todo",
+                "order": 3,
+                "labels": [
+                  "api"
+                ],
+                "checklist": [],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796430000000,
+                "updatedAt": 1796430000000
+              },
+              {
+                "id": "pulse-30",
+                "number": 30,
                 "title": "Self-hosting guide",
                 "description": "Docker Compose file, environment variables, and how to point the worker at your own SMTP server.",
                 "column": "todo",
@@ -942,8 +1622,24 @@
                 "createdAt": 1796431200000,
                 "updatedAt": 1796431200000,
                 "dependsOn": [
-                  "pulse-06"
+                  "pulse-08"
                 ]
+              },
+              {
+                "id": "pulse-31",
+                "number": 31,
+                "title": "Translate the public page",
+                "description": "Status words and dates in the visitor's language; start with German, French and Spanish.",
+                "column": "todo",
+                "order": 5,
+                "labels": [
+                  "web"
+                ],
+                "checklist": [],
+                "notes": [],
+                "createdBy": "you",
+                "createdAt": 1796443200000,
+                "updatedAt": 1796443200000
               }
             ],
             "events": [
@@ -963,7 +1659,7 @@
               },
               {
                 "seq": 3,
-                "at": 1796287860000,
+                "at": 1796287830000,
                 "actor": "claude",
                 "type": "moved",
                 "cardId": "pulse-01",
@@ -972,20 +1668,37 @@
               },
               {
                 "seq": 4,
-                "at": 1796289480000,
+                "at": 1796288160000,
                 "actor": "claude",
                 "type": "checked",
-                "cardId": "pulse-01"
+                "cardId": "pulse-01",
+                "text": "Workspace and shared tsconfig"
               },
               {
                 "seq": 5,
+                "at": 1796288880000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-01",
+                "text": "GitHub Actions: lint, typecheck, test"
+              },
+              {
+                "seq": 6,
+                "at": 1796289480000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-01",
+                "text": "Dev containers for Postgres and Redis"
+              },
+              {
+                "seq": 7,
                 "at": 1796289600000,
                 "actor": "claude",
                 "type": "noted",
                 "cardId": "pulse-01"
               },
               {
-                "seq": 6,
+                "seq": 8,
                 "at": 1796289720000,
                 "actor": "claude",
                 "type": "moved",
@@ -994,29 +1707,29 @@
                 "to": "done"
               },
               {
-                "seq": 7,
+                "seq": 9,
                 "at": 1796290200000,
                 "actor": "you",
                 "type": "created",
                 "cardId": "pulse-02"
               },
               {
-                "seq": 8,
+                "seq": 10,
                 "at": 1796290500000,
                 "actor": "you",
                 "type": "created",
-                "cardId": "pulse-03"
+                "cardId": "pulse-06"
               },
               {
-                "seq": 9,
+                "seq": 11,
                 "at": 1796290800000,
                 "actor": "claude",
                 "type": "claimed",
                 "cardId": "pulse-02"
               },
               {
-                "seq": 10,
-                "at": 1796290860000,
+                "seq": 12,
+                "at": 1796290830000,
                 "actor": "claude",
                 "type": "moved",
                 "cardId": "pulse-02",
@@ -1024,30 +1737,47 @@
                 "to": "doing"
               },
               {
-                "seq": 11,
+                "seq": 13,
+                "at": 1796292600000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-02",
+                "text": "Schema and migration"
+              },
+              {
+                "seq": 14,
+                "at": 1796295600000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-02",
+                "text": "Status transitions with guard rails"
+              },
+              {
+                "seq": 15,
                 "at": 1796299200000,
                 "actor": "claude",
                 "type": "checked",
-                "cardId": "pulse-02"
+                "cardId": "pulse-02",
+                "text": "Seed data for local dev"
               },
               {
-                "seq": 12,
+                "seq": 16,
                 "at": 1796299200000,
                 "actor": "gemini",
                 "type": "claimed",
-                "cardId": "pulse-03"
+                "cardId": "pulse-06"
               },
               {
-                "seq": 13,
-                "at": 1796299260000,
+                "seq": 17,
+                "at": 1796299230000,
                 "actor": "gemini",
                 "type": "moved",
-                "cardId": "pulse-03",
+                "cardId": "pulse-06",
                 "from": "todo",
                 "to": "doing"
               },
               {
-                "seq": 14,
+                "seq": 18,
                 "at": 1796299800000,
                 "actor": "claude",
                 "type": "moved",
@@ -1056,307 +1786,1428 @@
                 "to": "done"
               },
               {
-                "seq": 15,
+                "seq": 19,
                 "at": 1796305200000,
                 "actor": "you",
                 "type": "created",
-                "cardId": "pulse-04"
+                "cardId": "pulse-09"
               },
               {
-                "seq": 16,
+                "seq": 20,
+                "at": 1796311200000,
+                "actor": "gemini",
+                "type": "checked",
+                "cardId": "pulse-06",
+                "text": "Probe scheduler"
+              },
+              {
+                "seq": 21,
+                "at": 1796311200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-22"
+              },
+              {
+                "seq": 22,
                 "at": 1796317200000,
                 "actor": "aider",
                 "type": "claimed",
-                "cardId": "pulse-04"
+                "cardId": "pulse-09"
               },
               {
-                "seq": 17,
-                "at": 1796317260000,
+                "seq": 23,
+                "at": 1796317200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-23"
+              },
+              {
+                "seq": 24,
+                "at": 1796317230000,
                 "actor": "aider",
                 "type": "moved",
-                "cardId": "pulse-04",
+                "cardId": "pulse-09",
                 "from": "todo",
                 "to": "doing"
               },
               {
-                "seq": 18,
-                "at": 1796365200000,
+                "seq": 25,
+                "at": 1796323200000,
+                "actor": "tabnine",
+                "type": "claimed",
+                "cardId": "pulse-22"
+              },
+              {
+                "seq": 26,
+                "at": 1796323230000,
+                "actor": "tabnine",
+                "type": "moved",
+                "cardId": "pulse-22",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 27,
+                "at": 1796329200000,
+                "actor": "tabnine",
+                "type": "checked",
+                "cardId": "pulse-22",
+                "text": "Mark in SVG"
+              },
+              {
+                "seq": 28,
+                "at": 1796334000000,
+                "actor": "tabnine",
+                "type": "checked",
+                "cardId": "pulse-22",
+                "text": "Sizes 16, 32 and 180"
+              },
+              {
+                "seq": 29,
+                "at": 1796335200000,
                 "actor": "gemini",
                 "type": "checked",
-                "cardId": "pulse-03"
+                "cardId": "pulse-06",
+                "text": "Retry and timeout policy"
               },
               {
-                "seq": 19,
-                "at": 1796371200000,
-                "actor": "gemini",
-                "type": "noted",
-                "cardId": "pulse-03"
+                "seq": 30,
+                "at": 1796335200000,
+                "actor": "aider",
+                "type": "checked",
+                "cardId": "pulse-09",
+                "text": "Overall status banner"
               },
               {
-                "seq": 20,
-                "at": 1796371800000,
-                "actor": "gemini",
+                "seq": 31,
+                "at": 1796335200000,
+                "actor": "tabnine",
                 "type": "moved",
-                "cardId": "pulse-03",
+                "cardId": "pulse-22",
                 "from": "doing",
                 "to": "done"
               },
               {
-                "seq": 21,
-                "at": 1796372400000,
+                "seq": 32,
+                "at": 1796338200000,
+                "actor": "tabnine",
+                "type": "claimed",
+                "cardId": "pulse-23"
+              },
+              {
+                "seq": 33,
+                "at": 1796338230000,
+                "actor": "tabnine",
+                "type": "moved",
+                "cardId": "pulse-23",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 34,
+                "at": 1796341200000,
+                "actor": "tabnine",
+                "type": "checked",
+                "cardId": "pulse-23",
+                "text": "Copy"
+              },
+              {
+                "seq": 35,
+                "at": 1796344200000,
+                "actor": "tabnine",
+                "type": "checked",
+                "cardId": "pulse-23",
+                "text": "Screenshot"
+              },
+              {
+                "seq": 36,
+                "at": 1796347200000,
+                "actor": "tabnine",
+                "type": "moved",
+                "cardId": "pulse-23",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 37,
+                "at": 1796353200000,
                 "actor": "you",
                 "type": "created",
+                "cardId": "pulse-24"
+              },
+              {
+                "seq": 38,
+                "at": 1796353800000,
+                "actor": "sweep",
+                "type": "claimed",
+                "cardId": "pulse-24"
+              },
+              {
+                "seq": 39,
+                "at": 1796353830000,
+                "actor": "sweep",
+                "type": "moved",
+                "cardId": "pulse-24",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 40,
+                "at": 1796355600000,
+                "actor": "sweep",
+                "type": "checked",
+                "cardId": "pulse-24",
+                "text": "Patch and minor bumps"
+              },
+              {
+                "seq": 41,
+                "at": 1796358000000,
+                "actor": "sweep",
+                "type": "checked",
+                "cardId": "pulse-24",
+                "text": "Lockfile refresh"
+              },
+              {
+                "seq": 42,
+                "at": 1796359200000,
+                "actor": "gemini",
+                "type": "checked",
+                "cardId": "pulse-06",
+                "text": "Open and close incidents automatically"
+              },
+              {
+                "seq": 43,
+                "at": 1796359200000,
+                "actor": "aider",
+                "type": "checked",
+                "cardId": "pulse-09",
+                "text": "Component rows"
+              },
+              {
+                "seq": 44,
+                "at": 1796359200000,
+                "actor": "sweep",
+                "type": "moved",
+                "cardId": "pulse-24",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 45,
+                "at": 1796365200000,
+                "actor": "gemini",
+                "type": "checked",
+                "cardId": "pulse-06",
+                "text": "Unit tests for flapping checks"
+              },
+              {
+                "seq": 46,
+                "at": 1796371200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-03"
+              },
+              {
+                "seq": 47,
+                "at": 1796371200000,
+                "actor": "gemini",
+                "type": "noted",
                 "cardId": "pulse-06"
               },
               {
-                "seq": 22,
+                "seq": 48,
+                "at": 1796371800000,
+                "actor": "gemini",
+                "type": "moved",
+                "cardId": "pulse-06",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 49,
+                "at": 1796372400000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-08"
+              },
+              {
+                "seq": 50,
+                "at": 1796374200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-04"
+              },
+              {
+                "seq": 51,
                 "at": 1796377200000,
                 "actor": "you",
                 "type": "created",
                 "cardId": "pulse-07"
               },
               {
-                "seq": 23,
+                "seq": 52,
+                "at": 1796377200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-17"
+              },
+              {
+                "seq": 53,
+                "at": 1796380200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-16"
+              },
+              {
+                "seq": 54,
                 "at": 1796383200000,
                 "actor": "aider",
                 "type": "checked",
-                "cardId": "pulse-04"
-              },
-              {
-                "seq": 24,
-                "at": 1796383800000,
-                "actor": "aider",
-                "type": "moved",
-                "cardId": "pulse-04",
-                "from": "doing",
-                "to": "done"
-              },
-              {
-                "seq": 25,
-                "at": 1796384400000,
-                "actor": "you",
-                "type": "created",
-                "cardId": "pulse-05"
-              },
-              {
-                "seq": 26,
-                "at": 1796389200000,
-                "actor": "you",
-                "type": "created",
-                "cardId": "pulse-08"
-              },
-              {
-                "seq": 27,
-                "at": 1796395200000,
-                "actor": "you",
-                "type": "created",
-                "cardId": "pulse-10"
-              },
-              {
-                "seq": 28,
-                "at": 1796401200000,
-                "actor": "you",
-                "type": "created",
-                "cardId": "pulse-11"
-              },
-              {
-                "seq": 29,
-                "at": 1796407200000,
-                "actor": "you",
-                "type": "created",
-                "cardId": "pulse-09"
-              },
-              {
-                "seq": 30,
-                "at": 1796407800000,
-                "actor": "you",
-                "type": "moved",
                 "cardId": "pulse-09",
-                "from": "todo",
-                "to": "doing"
+                "text": "Responsive down to 360 px"
               },
               {
-                "seq": 31,
-                "at": 1796419200000,
-                "actor": "gemini",
-                "type": "created",
-                "cardId": "pulse-12"
-              },
-              {
-                "seq": 32,
-                "at": 1796422200000,
-                "actor": "you",
-                "type": "created",
-                "cardId": "pulse-13"
-              },
-              {
-                "seq": 33,
-                "at": 1796425200000,
-                "actor": "you",
-                "type": "checked",
-                "cardId": "pulse-09"
-              },
-              {
-                "seq": 34,
-                "at": 1796425320000,
-                "actor": "you",
-                "type": "moved",
-                "cardId": "pulse-09",
-                "from": "doing",
-                "to": "waiting"
-              },
-              {
-                "seq": 35,
-                "at": 1796431200000,
+                "seq": 55,
+                "at": 1796383200000,
                 "actor": "you",
                 "type": "created",
                 "cardId": "pulse-14"
               },
               {
-                "seq": 36,
-                "at": 1796437200000,
-                "actor": "gemini",
-                "type": "claimed",
-                "cardId": "pulse-06"
-              },
-              {
-                "seq": 37,
-                "at": 1796437260000,
-                "actor": "gemini",
-                "type": "moved",
-                "cardId": "pulse-06",
-                "from": "todo",
-                "to": "doing"
-              },
-              {
-                "seq": 38,
-                "at": 1796443200000,
+                "seq": 56,
+                "at": 1796383800000,
                 "actor": "aider",
-                "type": "claimed",
+                "type": "moved",
+                "cardId": "pulse-09",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 57,
+                "at": 1796384400000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-10"
+              },
+              {
+                "seq": 58,
+                "at": 1796385000000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-11"
+              },
+              {
+                "seq": 59,
+                "at": 1796389200000,
+                "actor": "you",
+                "type": "created",
                 "cardId": "pulse-05"
               },
               {
-                "seq": 39,
-                "at": 1796443260000,
-                "actor": "aider",
+                "seq": 60,
+                "at": 1796395200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-12"
+              },
+              {
+                "seq": 61,
+                "at": 1796395800000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-13"
+              },
+              {
+                "seq": 62,
+                "at": 1796401200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-26"
+              },
+              {
+                "seq": 63,
+                "at": 1796407200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-18"
+              },
+              {
+                "seq": 64,
+                "at": 1796407200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-25"
+              },
+              {
+                "seq": 65,
+                "at": 1796407830000,
+                "actor": "you",
                 "type": "moved",
-                "cardId": "pulse-05",
+                "cardId": "pulse-25",
                 "from": "todo",
                 "to": "doing"
               },
               {
-                "seq": 40,
-                "at": 1796446800000,
+                "seq": 66,
+                "at": 1796413200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-20"
+              },
+              {
+                "seq": 67,
+                "at": 1796419200000,
+                "actor": "gemini",
+                "type": "created",
+                "cardId": "pulse-15"
+              },
+              {
+                "seq": 68,
+                "at": 1796419200000,
+                "actor": "kiro",
+                "type": "claimed",
+                "cardId": "pulse-16"
+              },
+              {
+                "seq": 69,
+                "at": 1796419230000,
+                "actor": "kiro",
+                "type": "moved",
+                "cardId": "pulse-16",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 70,
+                "at": 1796421600000,
+                "actor": "kiro",
+                "type": "checked",
+                "cardId": "pulse-16",
+                "text": "Rollup jobs"
+              },
+              {
+                "seq": 71,
+                "at": 1796422200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-19"
+              },
+              {
+                "seq": 72,
+                "at": 1796422800000,
+                "actor": "gemini",
+                "type": "created",
+                "cardId": "pulse-27"
+              },
+              {
+                "seq": 73,
+                "at": 1796424300000,
+                "actor": "kiro",
+                "type": "checked",
+                "cardId": "pulse-16",
+                "text": "Delete raw results after 7 days"
+              },
+              {
+                "seq": 74,
+                "at": 1796425200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-21"
+              },
+              {
+                "seq": 75,
+                "at": 1796425200000,
+                "actor": "you",
+                "type": "checked",
+                "cardId": "pulse-25",
+                "text": "Draft"
+              },
+              {
+                "seq": 76,
+                "at": 1796425320000,
+                "actor": "kiro",
+                "type": "moved",
+                "cardId": "pulse-16",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 77,
+                "at": 1796425320000,
+                "actor": "you",
+                "type": "moved",
+                "cardId": "pulse-25",
+                "from": "doing",
+                "to": "waiting"
+              },
+              {
+                "seq": 78,
+                "at": 1796427600000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-28"
+              },
+              {
+                "seq": 79,
+                "at": 1796430000000,
+                "actor": "junie",
+                "type": "claimed",
+                "cardId": "pulse-14"
+              },
+              {
+                "seq": 80,
+                "at": 1796430000000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-29"
+              },
+              {
+                "seq": 81,
+                "at": 1796430030000,
+                "actor": "junie",
+                "type": "moved",
+                "cardId": "pulse-14",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 82,
+                "at": 1796431200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-30"
+              },
+              {
+                "seq": 83,
+                "at": 1796432400000,
+                "actor": "junie",
+                "type": "checked",
+                "cardId": "pulse-14",
+                "text": "Terraform for the staging stack"
+              },
+              {
+                "seq": 84,
+                "at": 1796433000000,
                 "actor": "claude",
                 "type": "claimed",
-                "cardId": "pulse-08"
+                "cardId": "pulse-03"
               },
               {
-                "seq": 41,
-                "at": 1796446860000,
+                "seq": 85,
+                "at": 1796433030000,
                 "actor": "claude",
                 "type": "moved",
-                "cardId": "pulse-08",
+                "cardId": "pulse-03",
                 "from": "todo",
                 "to": "doing"
               },
               {
-                "seq": 42,
-                "at": 1796449200000,
+                "seq": 86,
+                "at": 1796434200000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-03",
+                "text": "Token table and expiry"
+              },
+              {
+                "seq": 87,
+                "at": 1796434800000,
+                "actor": "junie",
+                "type": "checked",
+                "cardId": "pulse-14",
+                "text": "Deploy on merge to main"
+              },
+              {
+                "seq": 88,
+                "at": 1796436000000,
                 "actor": "gemini",
-                "type": "checked",
-                "cardId": "pulse-06"
-              },
-              {
-                "seq": 43,
-                "at": 1796452200000,
-                "actor": "claude",
-                "type": "checked",
-                "cardId": "pulse-08"
-              },
-              {
-                "seq": 44,
-                "at": 1796452800000,
-                "actor": "aider",
-                "type": "checked",
-                "cardId": "pulse-05"
-              },
-              {
-                "seq": 45,
-                "at": 1796454000000,
-                "actor": "claude",
                 "type": "claimed",
                 "cardId": "pulse-07"
               },
               {
-                "seq": 46,
-                "at": 1796454060000,
-                "actor": "claude",
+                "seq": 89,
+                "at": 1796436030000,
+                "actor": "gemini",
                 "type": "moved",
                 "cardId": "pulse-07",
                 "from": "todo",
                 "to": "doing"
               },
               {
-                "seq": 47,
+                "seq": 90,
+                "at": 1796436300000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-03",
+                "text": "Send the link through the notifier"
+              },
+              {
+                "seq": 91,
+                "at": 1796436900000,
+                "actor": "junie",
+                "type": "checked",
+                "cardId": "pulse-14",
+                "text": "Seeded with anonymised demo data"
+              },
+              {
+                "seq": 92,
+                "at": 1796437200000,
+                "actor": "aider",
+                "type": "claimed",
+                "cardId": "pulse-10"
+              },
+              {
+                "seq": 93,
+                "at": 1796437230000,
+                "actor": "aider",
+                "type": "moved",
+                "cardId": "pulse-10",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 94,
+                "at": 1796437320000,
+                "actor": "junie",
+                "type": "moved",
+                "cardId": "pulse-14",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 95,
+                "at": 1796438400000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-03",
+                "text": "Sign-in page"
+              },
+              {
+                "seq": 96,
+                "at": 1796438400000,
+                "actor": "gemini",
+                "type": "checked",
+                "cardId": "pulse-07",
+                "text": "Collect results per region"
+              },
+              {
+                "seq": 97,
+                "at": 1796439000000,
+                "actor": "aider",
+                "type": "checked",
+                "cardId": "pulse-10",
+                "text": "Daily rollup query"
+              },
+              {
+                "seq": 98,
+                "at": 1796439300000,
+                "actor": "junie",
+                "type": "claimed",
+                "cardId": "pulse-15"
+              },
+              {
+                "seq": 99,
+                "at": 1796439330000,
+                "actor": "junie",
+                "type": "moved",
+                "cardId": "pulse-15",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 100,
+                "at": 1796439600000,
+                "actor": "opencode",
+                "type": "claimed",
+                "cardId": "pulse-12"
+              },
+              {
+                "seq": 101,
+                "at": 1796439630000,
+                "actor": "opencode",
+                "type": "moved",
+                "cardId": "pulse-12",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 102,
+                "at": 1796440080000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-03",
+                "text": "Rate limit per address"
+              },
+              {
+                "seq": 103,
+                "at": 1796440500000,
+                "actor": "opencode",
+                "type": "checked",
+                "cardId": "pulse-12",
+                "text": "Hashed key storage"
+              },
+              {
+                "seq": 104,
+                "at": 1796441100000,
+                "actor": "claude",
+                "type": "noted",
+                "cardId": "pulse-03"
+              },
+              {
+                "seq": 105,
+                "at": 1796441400000,
+                "actor": "claude",
+                "type": "moved",
+                "cardId": "pulse-03",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 106,
+                "at": 1796441400000,
+                "actor": "gemini",
+                "type": "checked",
+                "cardId": "pulse-07",
+                "text": "Quorum rule: two of three"
+              },
+              {
+                "seq": 107,
+                "at": 1796441880000,
+                "actor": "opencode",
+                "type": "checked",
+                "cardId": "pulse-12",
+                "text": "Create and revoke in settings"
+              },
+              {
+                "seq": 108,
+                "at": 1796442000000,
+                "actor": "claude",
+                "type": "claimed",
+                "cardId": "pulse-04"
+              },
+              {
+                "seq": 109,
+                "at": 1796442000000,
+                "actor": "aider",
+                "type": "checked",
+                "cardId": "pulse-10",
+                "text": "Bar component"
+              },
+              {
+                "seq": 110,
+                "at": 1796442030000,
+                "actor": "claude",
+                "type": "moved",
+                "cardId": "pulse-04",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 111,
+                "at": 1796442900000,
+                "actor": "junie",
+                "type": "checked",
+                "cardId": "pulse-15",
+                "text": "k6 script"
+              },
+              {
+                "seq": 112,
+                "at": 1796443200000,
+                "actor": "opencode",
+                "type": "checked",
+                "cardId": "pulse-12",
+                "text": "Last-used timestamp"
+              },
+              {
+                "seq": 113,
+                "at": 1796443200000,
+                "actor": "you",
+                "type": "created",
+                "cardId": "pulse-31"
+              },
+              {
+                "seq": 114,
+                "at": 1796443440000,
+                "actor": "opencode",
+                "type": "moved",
+                "cardId": "pulse-12",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 115,
+                "at": 1796443800000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-04",
+                "text": "Invite by email"
+              },
+              {
+                "seq": 116,
+                "at": 1796444100000,
+                "actor": "opencode",
+                "type": "claimed",
+                "cardId": "pulse-13"
+              },
+              {
+                "seq": 117,
+                "at": 1796444130000,
+                "actor": "opencode",
+                "type": "moved",
+                "cardId": "pulse-13",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 118,
+                "at": 1796444400000,
+                "actor": "gemini",
+                "type": "checked",
+                "cardId": "pulse-07",
+                "text": "Show failing regions on the incident"
+              },
+              {
+                "seq": 119,
+                "at": 1796445120000,
+                "actor": "aider",
+                "type": "checked",
+                "cardId": "pulse-10",
+                "text": "Tooltip with incidents that day"
+              },
+              {
+                "seq": 120,
+                "at": 1796445480000,
+                "actor": "gemini",
+                "type": "moved",
+                "cardId": "pulse-07",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 121,
+                "at": 1796445600000,
+                "actor": "roo",
+                "type": "claimed",
+                "cardId": "pulse-18"
+              },
+              {
+                "seq": 122,
+                "at": 1796445630000,
+                "actor": "roo",
+                "type": "moved",
+                "cardId": "pulse-18",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 123,
+                "at": 1796446080000,
+                "actor": "opencode",
+                "type": "checked",
+                "cardId": "pulse-13",
+                "text": "GET /v1/incidents"
+              },
+              {
+                "seq": 124,
+                "at": 1796446200000,
+                "actor": "gemini",
+                "type": "claimed",
+                "cardId": "pulse-08"
+              },
+              {
+                "seq": 125,
+                "at": 1796446230000,
+                "actor": "gemini",
+                "type": "moved",
+                "cardId": "pulse-08",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 126,
+                "at": 1796446800000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-04",
+                "text": "Roles: owner, editor, viewer"
+              },
+              {
+                "seq": 127,
+                "at": 1796446800000,
+                "actor": "aider",
+                "type": "checked",
+                "cardId": "pulse-10",
+                "text": "Keyboard focus on bars"
+              },
+              {
+                "seq": 128,
+                "at": 1796446800000,
+                "actor": "roo",
+                "type": "checked",
+                "cardId": "pulse-18",
+                "text": "Three favicon variants"
+              },
+              {
+                "seq": 129,
+                "at": 1796446800000,
+                "actor": "windsurf",
+                "type": "claimed",
+                "cardId": "pulse-20"
+              },
+              {
+                "seq": 130,
+                "at": 1796446830000,
+                "actor": "windsurf",
+                "type": "moved",
+                "cardId": "pulse-20",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 131,
+                "at": 1796447280000,
+                "actor": "aider",
+                "type": "moved",
+                "cardId": "pulse-10",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 132,
+                "at": 1796447520000,
+                "actor": "gemini",
+                "type": "checked",
+                "cardId": "pulse-08",
+                "text": "Notifier interface"
+              },
+              {
+                "seq": 133,
+                "at": 1796448000000,
+                "actor": "aider",
+                "type": "claimed",
+                "cardId": "pulse-11"
+              },
+              {
+                "seq": 134,
+                "at": 1796448030000,
+                "actor": "aider",
+                "type": "moved",
+                "cardId": "pulse-11",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 135,
+                "at": 1796448360000,
+                "actor": "junie",
+                "type": "checked",
+                "cardId": "pulse-15",
+                "text": "Ramp to 1,000 checks"
+              },
+              {
+                "seq": 136,
+                "at": 1796448600000,
+                "actor": "windsurf",
+                "type": "checked",
+                "cardId": "pulse-20",
+                "text": "Landmarks and labels"
+              },
+              {
+                "seq": 137,
+                "at": 1796448900000,
+                "actor": "roo",
+                "type": "checked",
+                "cardId": "pulse-18",
+                "text": "Swap on status change"
+              },
+              {
+                "seq": 138,
+                "at": 1796449200000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-04",
+                "text": "Guard every write route"
+              },
+              {
+                "seq": 139,
+                "at": 1796449320000,
+                "actor": "roo",
+                "type": "moved",
+                "cardId": "pulse-18",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 140,
+                "at": 1796449440000,
+                "actor": "aider",
+                "type": "checked",
+                "cardId": "pulse-11",
+                "text": "Timeline component"
+              },
+              {
+                "seq": 141,
+                "at": 1796449560000,
+                "actor": "opencode",
+                "type": "checked",
+                "cardId": "pulse-13",
+                "text": "GET /v1/components"
+              },
+              {
+                "seq": 142,
+                "at": 1796449800000,
+                "actor": "kiro",
+                "type": "claimed",
+                "cardId": "pulse-17"
+              },
+              {
+                "seq": 143,
+                "at": 1796449830000,
+                "actor": "kiro",
+                "type": "moved",
+                "cardId": "pulse-17",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 144,
+                "at": 1796450100000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-04",
+                "text": "Editors post updates"
+              },
+              {
+                "seq": 145,
+                "at": 1796450400000,
+                "actor": "roo",
+                "type": "claimed",
+                "cardId": "pulse-19"
+              },
+              {
+                "seq": 146,
+                "at": 1796450430000,
+                "actor": "roo",
+                "type": "moved",
+                "cardId": "pulse-19",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 147,
+                "at": 1796450640000,
+                "actor": "gemini",
+                "type": "checked",
+                "cardId": "pulse-08",
+                "text": "Slack webhook adapter"
+              },
+              {
+                "seq": 148,
+                "at": 1796450640000,
+                "actor": "windsurf",
+                "type": "checked",
+                "cardId": "pulse-20",
+                "text": "Focus order"
+              },
+              {
+                "seq": 149,
+                "at": 1796451000000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-04",
+                "text": "Viewers read only"
+              },
+              {
+                "seq": 150,
+                "at": 1796452080000,
+                "actor": "kiro",
+                "type": "checked",
+                "cardId": "pulse-17",
+                "text": "Aggregate query (5-min buckets)"
+              },
+              {
+                "seq": 151,
+                "at": 1796452080000,
+                "actor": "windsurf",
+                "type": "checked",
+                "cardId": "pulse-20",
+                "text": "Status text beside every colour"
+              },
+              {
+                "seq": 152,
+                "at": 1796452200000,
+                "actor": "aider",
+                "type": "checked",
+                "cardId": "pulse-11",
+                "text": "Status chips"
+              },
+              {
+                "seq": 153,
+                "at": 1796452200000,
+                "actor": "roo",
+                "type": "checked",
+                "cardId": "pulse-19",
+                "text": "Colour tokens"
+              },
+              {
+                "seq": 154,
+                "at": 1796452320000,
+                "actor": "windsurf",
+                "type": "moved",
+                "cardId": "pulse-20",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 155,
+                "at": 1796453400000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-04",
+                "text": "Members page"
+              },
+              {
+                "seq": 156,
+                "at": 1796453880000,
+                "actor": "opencode",
+                "type": "checked",
+                "cardId": "pulse-13",
+                "text": "Cursor pagination"
+              },
+              {
+                "seq": 157,
+                "at": 1796454120000,
+                "actor": "gemini",
+                "type": "checked",
+                "cardId": "pulse-08",
+                "text": "Email adapter (SMTP)"
+              },
+              {
+                "seq": 158,
+                "at": 1796454120000,
+                "actor": "kiro",
+                "type": "checked",
+                "cardId": "pulse-17",
+                "text": "Chart component"
+              },
+              {
+                "seq": 159,
+                "at": 1796454480000,
+                "actor": "junie",
+                "type": "checked",
+                "cardId": "pulse-15",
+                "text": "Ramp to 5,000 checks"
+              },
+              {
+                "seq": 160,
+                "at": 1796454600000,
+                "actor": "junie",
+                "type": "noted",
+                "cardId": "pulse-15"
+              },
+              {
+                "seq": 161,
+                "at": 1796454720000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-04",
+                "text": "Revoke and resend invites"
+              },
+              {
+                "seq": 162,
+                "at": 1796455200000,
+                "actor": "claude",
+                "type": "noted",
+                "cardId": "pulse-04"
+              },
+              {
+                "seq": 163,
+                "at": 1796455440000,
+                "actor": "roo",
+                "type": "checked",
+                "cardId": "pulse-19",
+                "text": "Follow the system setting"
+              },
+              {
+                "seq": 164,
+                "at": 1796455500000,
+                "actor": "claude",
+                "type": "moved",
+                "cardId": "pulse-04",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 165,
                 "at": 1796455500000,
                 "actor": "aider",
                 "type": "noted",
+                "cardId": "pulse-11"
+              },
+              {
+                "seq": 166,
+                "at": 1796455800000,
+                "actor": "claude",
+                "type": "claimed",
                 "cardId": "pulse-05"
               },
               {
-                "seq": 48,
-                "at": 1796457600000,
-                "actor": "gemini",
-                "type": "noted",
-                "cardId": "pulse-06"
+                "seq": 167,
+                "at": 1796455830000,
+                "actor": "claude",
+                "type": "moved",
+                "cardId": "pulse-05",
+                "from": "todo",
+                "to": "doing"
               },
               {
-                "seq": 49,
-                "at": 1796459400000,
+                "seq": 168,
+                "at": 1796456760000,
+                "actor": "aider",
+                "type": "checked",
+                "cardId": "pulse-11",
+                "text": "Relative times (\"12 min ago\")"
+              },
+              {
+                "seq": 169,
+                "at": 1796456880000,
                 "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-05",
+                "text": "Domain settings form"
+              },
+              {
+                "seq": 170,
+                "at": 1796457000000,
+                "actor": "windsurf",
+                "type": "claimed",
+                "cardId": "pulse-21"
+              },
+              {
+                "seq": 171,
+                "at": 1796457030000,
+                "actor": "windsurf",
+                "type": "moved",
+                "cardId": "pulse-21",
+                "from": "todo",
+                "to": "doing"
+              },
+              {
+                "seq": 172,
+                "at": 1796457360000,
+                "actor": "gemini",
+                "type": "checked",
+                "cardId": "pulse-08",
+                "text": "Templates"
+              },
+              {
+                "seq": 173,
+                "at": 1796457540000,
+                "actor": "roo",
+                "type": "checked",
+                "cardId": "pulse-19",
+                "text": "Contrast check on status colours"
+              },
+              {
+                "seq": 174,
+                "at": 1796457600000,
+                "actor": "gemini",
                 "type": "noted",
                 "cardId": "pulse-08"
               },
               {
-                "seq": 50,
-                "at": 1796459460000,
+                "seq": 175,
+                "at": 1796457840000,
+                "actor": "opencode",
+                "type": "checked",
+                "cardId": "pulse-13",
+                "text": "Cache headers (30 s)"
+              },
+              {
+                "seq": 176,
+                "at": 1796458080000,
+                "actor": "gemini",
+                "type": "checked",
+                "cardId": "pulse-08",
+                "text": "Opened and resolved"
+              },
+              {
+                "seq": 177,
+                "at": 1796458080000,
+                "actor": "windsurf",
+                "type": "checked",
+                "cardId": "pulse-21",
+                "text": "SVG endpoint"
+              },
+              {
+                "seq": 178,
+                "at": 1796458320000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-05",
+                "text": "CNAME verification flow"
+              },
+              {
+                "seq": 179,
+                "at": 1796458680000,
+                "actor": "kiro",
+                "type": "noted",
+                "cardId": "pulse-17"
+              },
+              {
+                "seq": 180,
+                "at": 1796458920000,
+                "actor": "gemini",
+                "type": "checked",
+                "cardId": "pulse-08",
+                "text": "Status changed"
+              },
+              {
+                "seq": 181,
+                "at": 1796459220000,
+                "actor": "windsurf",
+                "type": "checked",
+                "cardId": "pulse-21",
+                "text": "Cache for 60 s"
+              },
+              {
+                "seq": 182,
+                "at": 1796459340000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-05",
+                "text": "Poll until the record resolves"
+              },
+              {
+                "seq": 183,
+                "at": 1796459340000,
+                "actor": "roo",
+                "type": "checked",
+                "cardId": "pulse-19",
+                "text": "Screenshots for the docs"
+              },
+              {
+                "seq": 184,
+                "at": 1796459400000,
+                "actor": "aider",
+                "type": "checked",
+                "cardId": "pulse-11",
+                "text": "Collapse resolved incidents"
+              },
+              {
+                "seq": 185,
+                "at": 1796459700000,
+                "actor": "roo",
+                "type": "moved",
+                "cardId": "pulse-19",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 186,
+                "at": 1796459760000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-05",
+                "text": "Show the record to add"
+              },
+              {
+                "seq": 187,
+                "at": 1796460360000,
+                "actor": "windsurf",
+                "type": "checked",
+                "cardId": "pulse-21",
+                "text": "Snippet in settings"
+              },
+              {
+                "seq": 188,
+                "at": 1796460480000,
+                "actor": "claude",
+                "type": "checked",
+                "cardId": "pulse-05",
+                "text": "ACME certificate issuance"
+              },
+              {
+                "seq": 189,
+                "at": 1796460720000,
+                "actor": "junie",
+                "type": "checked",
+                "cardId": "pulse-15",
+                "text": "Profile the scheduler hot path"
+              },
+              {
+                "seq": 190,
+                "at": 1796460780000,
+                "actor": "claude",
+                "type": "noted",
+                "cardId": "pulse-05"
+              },
+              {
+                "seq": 191,
+                "at": 1796460840000,
                 "actor": "claude",
                 "type": "moved",
-                "cardId": "pulse-08",
+                "cardId": "pulse-05",
                 "from": "doing",
                 "to": "waiting"
               },
               {
-                "seq": 51,
-                "at": 1796460780000,
-                "actor": "claude",
+                "seq": 192,
+                "at": 1796460840000,
+                "actor": "windsurf",
                 "type": "checked",
-                "cardId": "pulse-07"
+                "cardId": "pulse-21",
+                "text": "Light and dark variants"
               },
               {
-                "seq": 52,
+                "seq": 193,
                 "at": 1796460960000,
                 "actor": "aider",
                 "type": "checked",
-                "cardId": "pulse-05"
+                "cardId": "pulse-11",
+                "text": "Older than 7 days folded"
               },
               {
-                "seq": 53,
+                "seq": 194,
+                "at": 1796460960000,
+                "actor": "windsurf",
+                "type": "noted",
+                "cardId": "pulse-21"
+              },
+              {
+                "seq": 195,
+                "at": 1796461020000,
+                "actor": "windsurf",
+                "type": "moved",
+                "cardId": "pulse-21",
+                "from": "doing",
+                "to": "done"
+              },
+              {
+                "seq": 196,
                 "at": 1796461080000,
                 "actor": "gemini",
-                "type": "updated",
-                "cardId": "pulse-06"
+                "type": "checked",
+                "cardId": "pulse-08",
+                "text": "Unsubscribe link in every email"
+              },
+              {
+                "seq": 197,
+                "at": 1796461140000,
+                "actor": "opencode",
+                "type": "checked",
+                "cardId": "pulse-13",
+                "text": "OpenAPI document"
               }
             ],
-            "nextNumber": 15,
-            "nextSeq": 54
+            "nextNumber": 32,
+            "nextSeq": 198
           },
           "nodes": [],
           "scrolls": []
         },
         {
-          "id": "7qQIP_sWb4Pg",
+          "id": "fgpxg2pizdNm",
           "title": "Release plan",
           "kind": "plan",
           "plan": {
@@ -1367,7 +3218,7 @@
           },
           "nodes": [
             {
-              "id": "UiXx5yIQ1lvI",
+              "id": "qNib1pxCVTX6",
               "type": "text",
               "x": 60,
               "y": 48,
@@ -1383,7 +3234,7 @@
               }
             },
             {
-              "id": "dSBeePFpAcFH",
+              "id": "5uO02aB4jkwW",
               "type": "text",
               "x": 60,
               "y": 151,
@@ -1399,7 +3250,7 @@
               }
             },
             {
-              "id": "ZNKkqCTU9OOo",
+              "id": "9UR2thuBoddJ",
               "type": "text",
               "x": 60,
               "y": 467,
@@ -1415,7 +3266,7 @@
               }
             },
             {
-              "id": "b1vIyGKXRBCG",
+              "id": "QlLNwnm79F03",
               "type": "text",
               "x": 700,
               "y": 48,
@@ -1431,7 +3282,7 @@
               }
             },
             {
-              "id": "4v1mPJmaOfYS",
+              "id": "NsloRV1I73iD",
               "type": "text",
               "x": 700,
               "y": 272,
@@ -1447,28 +3298,28 @@
               }
             },
             {
-              "id": "3eawMPuVylMh",
+              "id": "dRfpF2bIe8PZ",
               "type": "diagram",
               "x": 700,
               "y": 413,
               "width": 544,
               "height": 81.89247311827957,
               "layer": 2,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "source": "flowchart LR\n  A[Write and draw] --> B[Press Ctrl+S]\n  B --> C[One HTML file]\n  C --> D[Open anywhere]",
                 "title": "One file, start to finish"
               }
             },
             {
-              "id": "U5i7BovZzQB_",
+              "id": "Ir3VYNPGKORr",
               "type": "shape",
               "x": 711.6989247311828,
               "y": 444.5870967741935,
               "width": 88.32688172043011,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1479,14 +3330,14 @@
               }
             },
             {
-              "id": "7PmV80SzfqpB",
+              "id": "NX2Fp1jNRCUG",
               "type": "text",
               "x": 738.3139784946236,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -1496,14 +3347,14 @@
               }
             },
             {
-              "id": "Rbp9OwOkeEwD",
+              "id": "Yd2h8mzJjrvB",
               "type": "text",
               "x": 721.3505376344086,
               "y": 459.7956989247312,
               "width": 69.0236559139785,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "Write and draw",
                 "fontSize": 8.189247311827957,
@@ -1513,14 +3364,14 @@
               }
             },
             {
-              "id": "Getxs7PjCQ3e",
+              "id": "E3S8NzWVD5zB",
               "type": "shape",
               "x": 858.5204301075269,
               "y": 444.5870967741935,
               "width": 81.89247311827957,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1531,14 +3382,14 @@
               }
             },
             {
-              "id": "AYh3y5bAKFwY",
+              "id": "R7naqbZM4cLO",
               "type": "text",
               "x": 881.9182795698925,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -1548,14 +3399,14 @@
               }
             },
             {
-              "id": "aFUeeM_KQnAw",
+              "id": "gFLScus_psAJ",
               "type": "text",
               "x": 870.2193548387097,
               "y": 459.7956989247312,
               "width": 58.49462365591398,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "Press Ctrl+S",
                 "fontSize": 8.189247311827957,
@@ -1565,14 +3416,14 @@
               }
             },
             {
-              "id": "6hpcUrvD6y1g",
+              "id": "xQRY5xQq03Fo",
               "type": "shape",
               "x": 998.9075268817205,
               "y": 444.5870967741935,
               "width": 84.23225806451613,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1583,14 +3434,14 @@
               }
             },
             {
-              "id": "my-eqXaZdg-1",
+              "id": "6gnmQWt3BNpQ",
               "type": "text",
               "x": 1023.4752688172043,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -1600,14 +3451,14 @@
               }
             },
             {
-              "id": "pk4FLL2LErSg",
+              "id": "3JJSVbJz6vT5",
               "type": "text",
               "x": 1008.5591397849462,
               "y": 459.7956989247312,
               "width": 64.92903225806452,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "One HTML file",
                 "fontSize": 8.189247311827957,
@@ -1617,14 +3468,14 @@
               }
             },
             {
-              "id": "A9PMKSOKyY2K",
+              "id": "G_pGeGGtewNk",
               "type": "shape",
               "x": 1141.6344086021504,
               "y": 444.5870967741935,
               "width": 90.66666666666667,
               "height": 38.60645161290323,
               "layer": 3,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1635,14 +3486,14 @@
               }
             },
             {
-              "id": "1uc_TFTLp6Jq",
+              "id": "sEREw5RWnQpY",
               "type": "text",
               "x": 1169.4193548387098,
               "y": 449.26666666666665,
               "width": 35.096774193548384,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.434408602150538,
@@ -1652,14 +3503,14 @@
               }
             },
             {
-              "id": "ubzsPTSay5iz",
+              "id": "DEvE-o27zmBT",
               "type": "text",
               "x": 1151.2860215053763,
               "y": 459.7956989247312,
               "width": 71.36344086021505,
               "height": 24,
               "layer": 5,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "text": "Open anywhere",
                 "fontSize": 8.189247311827957,
@@ -1669,14 +3520,14 @@
               }
             },
             {
-              "id": "HgC1aV9Dw8uZ",
+              "id": "gUL0H8lIKkwL",
               "type": "shape",
               "x": 800.0258064516129,
               "y": 463.89032258064515,
               "width": 58.49462365591398,
               "height": 0,
               "layer": 4,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -1686,14 +3537,14 @@
               }
             },
             {
-              "id": "baGlJ7M1waqI",
+              "id": "8oLY7rEADDY8",
               "type": "shape",
               "x": 940.4129032258064,
               "y": 463.89032258064515,
               "width": 58.49462365591398,
               "height": 0,
               "layer": 4,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -1703,14 +3554,14 @@
               }
             },
             {
-              "id": "xqbloXfjchI4",
+              "id": "ov3zUE65cfYf",
               "type": "shape",
               "x": 1083.1397849462364,
               "y": 463.89032258064515,
               "width": 58.49462365591398,
               "height": 0,
               "layer": 4,
-              "groupId": "3eawMPuVylMh",
+              "groupId": "dRfpF2bIe8PZ",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -1720,7 +3571,7 @@
               }
             },
             {
-              "id": "CqgUnxTID6qQ",
+              "id": "St8m3TS_-LCO",
               "type": "text",
               "x": 1300,
               "y": 48,
@@ -1736,7 +3587,7 @@
               }
             },
             {
-              "id": "39NZqmpD9oQO",
+              "id": "DWw5nyNDKPmN",
               "type": "text",
               "x": 1300,
               "y": 257,
@@ -1752,7 +3603,7 @@
               }
             },
             {
-              "id": "kB8D1dtm5trI",
+              "id": "46iv_7ewazVg",
               "type": "text",
               "x": 1300,
               "y": 425,
@@ -1772,11 +3623,11 @@
           "strokes": []
         },
         {
-          "id": "7-y6pyC_eUmB",
+          "id": "85hMlNHyMgfd",
           "title": "Architecture",
           "nodes": [
             {
-              "id": "ZyFtw9U5RZRD",
+              "id": "aQVCqZD5Hgd1",
               "type": "text",
               "x": 60,
               "y": 48,
@@ -1792,7 +3643,7 @@
               }
             },
             {
-              "id": "aBEzp6dSaZtt",
+              "id": "e8dHja999tVV",
               "type": "text",
               "x": 60,
               "y": 151,
@@ -1808,28 +3659,28 @@
               }
             },
             {
-              "id": "tXceV_65dBzB",
+              "id": "UPB5B0FXPKK-",
               "type": "diagram",
               "x": 60,
               "y": 305,
               "width": 584,
               "height": 88.67678958785248,
               "layer": 2,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "source": "flowchart LR\n  W[Check workers] --> E[Incident engine]\n  E --> D[Postgres]\n  D --> P[Status page]",
                 "title": "Pulse at a glance"
               }
             },
             {
-              "id": "eQ1DTHLaE_6o",
+              "id": "Jigb3wA9dc_l",
               "type": "shape",
               "x": 72.66811279826464,
               "y": 339.2039045553145,
               "width": 95.0108459869848,
               "height": 41.804772234273315,
               "layer": 3,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1840,14 +3691,14 @@
               }
             },
             {
-              "id": "QYWLzl8rHd28",
+              "id": "7dkuXhc6yFlc",
               "type": "text",
               "x": 101.17136659436008,
               "y": 344.2711496746204,
               "width": 38.004338394793926,
               "height": 15.20173535791757,
               "layer": 5,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.967462039045553,
@@ -1857,14 +3708,14 @@
               }
             },
             {
-              "id": "BciCPvPgTTKR",
+              "id": "aU6ig8pyiVYr",
               "type": "text",
               "x": 83.11930585683297,
               "y": 355.6724511930586,
               "width": 74.10845986984815,
               "height": 17.735357917570497,
               "layer": 5,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "text": "Check workers",
                 "fontSize": 8.867678958785248,
@@ -1874,14 +3725,14 @@
               }
             },
             {
-              "id": "r71yY0KYvZLZ",
+              "id": "FcG2IHlRRPvw",
               "type": "shape",
               "x": 231.01952277657267,
               "y": 339.2039045553145,
               "width": 96.27765726681127,
               "height": 41.804772234273315,
               "layer": 3,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1892,14 +3743,14 @@
               }
             },
             {
-              "id": "WVsFsMy_pUZ2",
+              "id": "OUXpCWw8AHBi",
               "type": "text",
               "x": 260.15618221258137,
               "y": 344.2711496746204,
               "width": 38.004338394793926,
               "height": 15.20173535791757,
               "layer": 5,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.967462039045553,
@@ -1909,14 +3760,14 @@
               }
             },
             {
-              "id": "5WDFyeqoLy5K",
+              "id": "5SNK1XXXKhzg",
               "type": "text",
               "x": 241.15401301518438,
               "y": 355.6724511930586,
               "width": 76.00867678958785,
               "height": 17.735357917570497,
               "layer": 5,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "text": "Incident engine",
                 "fontSize": 8.867678958785248,
@@ -1926,14 +3777,14 @@
               }
             },
             {
-              "id": "scC0St89pcnc",
+              "id": "vYJPyIojNALM",
               "type": "shape",
               "x": 390.6377440347071,
               "y": 339.2039045553145,
               "width": 88.67678958785248,
               "height": 41.804772234273315,
               "layer": 3,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1944,14 +3795,14 @@
               }
             },
             {
-              "id": "YSWHL55i-OS_",
+              "id": "i10tOP0utz_J",
               "type": "text",
               "x": 415.9739696312364,
               "y": 344.2711496746204,
               "width": 38.004338394793926,
               "height": 15.20173535791757,
               "layer": 5,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.967462039045553,
@@ -1961,14 +3812,14 @@
               }
             },
             {
-              "id": "Z7NS7PzZ4Wrw",
+              "id": "hk7v6IIOhT5_",
               "type": "text",
               "x": 411.2234273318872,
               "y": 355.6724511930586,
               "width": 47.5054229934924,
               "height": 17.735357917570497,
               "layer": 5,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "text": "Postgres",
                 "fontSize": 8.867678958785248,
@@ -1978,14 +3829,14 @@
               }
             },
             {
-              "id": "oiBtFaEkq2Ck",
+              "id": "XxXMu87p999m",
               "type": "shape",
               "x": 542.6550976138828,
               "y": 339.2039045553145,
               "width": 88.67678958785248,
               "height": 41.804772234273315,
               "layer": 3,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -1996,14 +3847,14 @@
               }
             },
             {
-              "id": "gJ7VtmMdXBJu",
+              "id": "J5SFWIIQvKg3",
               "type": "text",
               "x": 567.9913232104121,
               "y": 344.2711496746204,
               "width": 38.004338394793926,
               "height": 15.20173535791757,
               "layer": 5,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "text": "«step»",
                 "fontSize": 6.967462039045553,
@@ -2013,14 +3864,14 @@
               }
             },
             {
-              "id": "DnY2AG_GCmlS",
+              "id": "pXoOPAZQei2V",
               "type": "text",
               "x": 556.590021691974,
               "y": 355.6724511930586,
               "width": 60.80694143167028,
               "height": 17.735357917570497,
               "layer": 5,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "text": "Status page",
                 "fontSize": 8.867678958785248,
@@ -2030,14 +3881,14 @@
               }
             },
             {
-              "id": "dAZhvlruzR0T",
+              "id": "1GvzmmohTdoR",
               "type": "shape",
               "x": 167.67895878524945,
               "y": 360.10629067245117,
               "width": 63.34056399132321,
               "height": 0,
               "layer": 4,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -2047,14 +3898,14 @@
               }
             },
             {
-              "id": "uN6u7XFWy0KX",
+              "id": "0yRwcsqLPNBO",
               "type": "shape",
               "x": 327.29718004338395,
               "y": 360.10629067245117,
               "width": 63.34056399132321,
               "height": 0,
               "layer": 4,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -2064,14 +3915,14 @@
               }
             },
             {
-              "id": "U7ltqcckfdJ3",
+              "id": "XkRABzaCPRxf",
               "type": "shape",
               "x": 479.3145336225596,
               "y": 360.10629067245117,
               "width": 63.34056399132321,
               "height": 0,
               "layer": 4,
-              "groupId": "tXceV_65dBzB",
+              "groupId": "UPB5B0FXPKK-",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -2081,7 +3932,7 @@
               }
             },
             {
-              "id": "hWFi0LcmIioz",
+              "id": "Dq8-uQNGjjsf",
               "type": "text",
               "x": 700,
               "y": 48,
@@ -2097,28 +3948,28 @@
               }
             },
             {
-              "id": "LSvqPPHrE6vg",
+              "id": "6kUbcKPehw1F",
               "type": "diagram",
               "x": 700,
               "y": 144,
               "width": 584,
               "height": 90.84444444444443,
               "layer": 2,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "source": "sequenceDiagram\n  participant W as Worker\n  participant E as Engine\n  participant N as Notifier\n  participant S as Subscriber\n  W->>E: 2 failures\n  E->>N: opened\n  N->>S: message",
                 "title": "Opening an incident"
               }
             },
             {
-              "id": "HTZeUOIBctiX",
+              "id": "83pjp6OCMMJT",
               "type": "shape",
               "x": 712.9777777777778,
               "y": 179.04,
               "width": 90.84444444444443,
               "height": 42.82666666666666,
               "layer": 3,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -2129,14 +3980,14 @@
               }
             },
             {
-              "id": "SIP8ZBqBrccR",
+              "id": "HI5IkAq37nCF",
               "type": "text",
               "x": 731.4711111111111,
               "y": 184.23111111111112,
               "width": 53.85777777777778,
               "height": 15.573333333333332,
               "layer": 5,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "text": "«participant»",
                 "fontSize": 7.137777777777777,
@@ -2146,14 +3997,14 @@
               }
             },
             {
-              "id": "MMvjIJa82Z5R",
+              "id": "_e8gslf3ZF72",
               "type": "text",
               "x": 737.3111111111111,
               "y": 195.9111111111111,
               "width": 42.17777777777778,
               "height": 18.168888888888887,
               "layer": 5,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "text": "Worker",
                 "fontSize": 9.084444444444443,
@@ -2163,14 +4014,14 @@
               }
             },
             {
-              "id": "JJaiQ4GHtjhs",
+              "id": "hoygGHLWBrdr",
               "type": "shape",
               "x": 868.7111111111111,
               "y": 179.04,
               "width": 90.84444444444443,
               "height": 42.82666666666666,
               "layer": 3,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -2181,14 +4032,14 @@
               }
             },
             {
-              "id": "FbYlriLA6-xy",
+              "id": "M_Kjg9Sk9rT3",
               "type": "text",
               "x": 887.2044444444444,
               "y": 184.23111111111112,
               "width": 53.85777777777778,
               "height": 15.573333333333332,
               "layer": 5,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "text": "«participant»",
                 "fontSize": 7.137777777777777,
@@ -2198,14 +4049,14 @@
               }
             },
             {
-              "id": "RLVCzbIuv0-N",
+              "id": "Ia7OpFay-Shz",
               "type": "text",
               "x": 894.3422222222222,
               "y": 195.9111111111111,
               "width": 39.58222222222222,
               "height": 18.168888888888887,
               "layer": 5,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "text": "Engine",
                 "fontSize": 9.084444444444443,
@@ -2215,14 +4066,14 @@
               }
             },
             {
-              "id": "Rg5dn8vk9ook",
+              "id": "2N3nJp_siMFx",
               "type": "shape",
               "x": 1024.4444444444443,
               "y": 179.04,
               "width": 90.84444444444443,
               "height": 42.82666666666666,
               "layer": 3,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -2233,14 +4084,14 @@
               }
             },
             {
-              "id": "B9GoD12FlURW",
+              "id": "3Mqdc2qeokHU",
               "type": "text",
               "x": 1042.9377777777777,
               "y": 184.23111111111112,
               "width": 53.85777777777778,
               "height": 15.573333333333332,
               "layer": 5,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "text": "«participant»",
                 "fontSize": 7.137777777777777,
@@ -2250,14 +4101,14 @@
               }
             },
             {
-              "id": "4WWZIkr7o6o6",
+              "id": "o2-d1RaybGKy",
               "type": "text",
               "x": 1048.4533333333334,
               "y": 195.9111111111111,
               "width": 42.82666666666666,
               "height": 18.168888888888887,
               "layer": 5,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "text": "Notifier",
                 "fontSize": 9.084444444444443,
@@ -2267,14 +4118,14 @@
               }
             },
             {
-              "id": "XYeSfEBYFR_e",
+              "id": "Ik0Ui4lznOKo",
               "type": "shape",
               "x": 1180.1777777777777,
               "y": 179.04,
               "width": 90.84444444444443,
               "height": 42.82666666666666,
               "layer": 3,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "shapeType": "rect",
                 "fill": "#EEF1F0",
@@ -2285,14 +4136,14 @@
               }
             },
             {
-              "id": "RH_vfJ2rFZx5",
+              "id": "3CUi0ATp1rVF",
               "type": "text",
               "x": 1198.671111111111,
               "y": 184.23111111111112,
               "width": 53.85777777777778,
               "height": 15.573333333333332,
               "layer": 5,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "text": "«participant»",
                 "fontSize": 7.137777777777777,
@@ -2302,14 +4153,14 @@
               }
             },
             {
-              "id": "t6q5CCRlt4D5",
+              "id": "ghPfJH0pUZYS",
               "type": "text",
               "x": 1196.4,
               "y": 195.9111111111111,
               "width": 58.4,
               "height": 18.168888888888887,
               "layer": 5,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "text": "Subscriber",
                 "fontSize": 9.084444444444443,
@@ -2319,14 +4170,14 @@
               }
             },
             {
-              "id": "Q8CFTxbNDPOr",
+              "id": "KyWEY0nRaS9i",
               "type": "shape",
               "x": 803.8222222222222,
               "y": 200.45333333333332,
               "width": 64.88888888888889,
               "height": 0,
               "layer": 4,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -2336,14 +4187,14 @@
               }
             },
             {
-              "id": "5FnfwipJE0ul",
+              "id": "vJGvziiptMiS",
               "type": "text",
               "x": 810.96,
               "y": 184.55555555555554,
               "width": 50.61333333333333,
               "height": 16.22222222222222,
               "layer": 5,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "text": "1: 2 failures",
                 "fontSize": 7.786666666666666,
@@ -2353,14 +4204,14 @@
               }
             },
             {
-              "id": "oD8OP57caoon",
+              "id": "0XBHMN_3FP_Y",
               "type": "shape",
               "x": 959.5555555555555,
               "y": 200.45333333333332,
               "width": 64.88888888888889,
               "height": 0,
               "layer": 4,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -2370,14 +4221,14 @@
               }
             },
             {
-              "id": "THy3VXahN8iO",
+              "id": "qVp_3TxMRlxp",
               "type": "text",
               "x": 968.64,
               "y": 184.55555555555554,
               "width": 46.72,
               "height": 16.22222222222222,
               "layer": 5,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "text": "2: opened",
                 "fontSize": 7.786666666666666,
@@ -2387,14 +4238,14 @@
               }
             },
             {
-              "id": "x9WYSm_scKbE",
+              "id": "MiZoubcRNPwn",
               "type": "shape",
               "x": 1115.2888888888888,
               "y": 200.45333333333332,
               "width": 64.88888888888889,
               "height": 0,
               "layer": 4,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "shapeType": "arrow",
                 "fill": "transparent",
@@ -2404,14 +4255,14 @@
               }
             },
             {
-              "id": "y7y2Ucm9oHjR",
+              "id": "1tUixV3YqYBI",
               "type": "text",
               "x": 1121.7777777777778,
               "y": 184.55555555555554,
               "width": 51.91111111111111,
               "height": 16.22222222222222,
               "layer": 5,
-              "groupId": "LSvqPPHrE6vg",
+              "groupId": "6kUbcKPehw1F",
               "data": {
                 "text": "3: message",
                 "fontSize": 7.786666666666666,
@@ -2421,7 +4272,7 @@
               }
             },
             {
-              "id": "5_biL1BY9vya",
+              "id": "K5839vY1namk",
               "type": "text",
               "x": 700,
               "y": 246.84444444444443,
@@ -2437,7 +4288,7 @@
               }
             },
             {
-              "id": "jNRFMuJcZhQL",
+              "id": "LqqAjJ3SSzMU",
               "type": "text",
               "x": 1340,
               "y": 48,
@@ -2453,7 +4304,7 @@
               }
             },
             {
-              "id": "j9byUNlOiCd3",
+              "id": "B88GzEmRVw25",
               "type": "text",
               "x": 1340,
               "y": 224,
@@ -2469,7 +4320,7 @@
               }
             },
             {
-              "id": "omJI8npH5S2_",
+              "id": "WzPTCc9akQ2a",
               "type": "text",
               "x": 1340,
               "y": 375,
@@ -2487,19 +4338,19 @@
           ],
           "scrolls": [
             {
-              "id": "fZL4HEMhmURC",
+              "id": "dQIvsc3Rdpzw",
               "title": "Overview",
               "column": 0,
               "width": 600
             },
             {
-              "id": "cz2hlQStPrpF",
+              "id": "NYhmcTuojVS-",
               "title": "Check pipeline",
               "column": 1,
               "width": 600
             },
             {
-              "id": "8NWx7Ih9vO-_",
+              "id": "kvJgFXvNe4I8",
               "title": "Decisions",
               "column": 2,
               "width": 560
@@ -2713,11 +4564,11 @@
           ]
         },
         {
-          "id": "lX6YkOPgaKoj",
+          "id": "F0nei7B3ruN-",
           "title": "Standups",
           "nodes": [
             {
-              "id": "8PftkFlWz5nh",
+              "id": "ZQrVUqaP__DI",
               "type": "text",
               "x": 60,
               "y": 48,
@@ -2733,7 +4584,7 @@
               }
             },
             {
-              "id": "oAeWaGDn4BEp",
+              "id": "JGV2RBZe2GgA",
               "type": "text",
               "x": 60,
               "y": 238,
@@ -2749,7 +4600,7 @@
               }
             },
             {
-              "id": "X9baYtNTpvLv",
+              "id": "pYtEZOUkcFpR",
               "type": "text",
               "x": 580,
               "y": 48,
@@ -2765,7 +4616,7 @@
               }
             },
             {
-              "id": "-YL1QihyQbYM",
+              "id": "kL0bH_LMaTsC",
               "type": "text",
               "x": 580,
               "y": 262,
@@ -2781,7 +4632,7 @@
               }
             },
             {
-              "id": "ivFYPcKYCbpo",
+              "id": "-ZHYvTyP-bOT",
               "type": "text",
               "x": 1100,
               "y": 48,
@@ -2797,7 +4648,7 @@
               }
             },
             {
-              "id": "td8hFv2myxpy",
+              "id": "TDRO0Y56TGBe",
               "type": "text",
               "x": 1100,
               "y": 178,
@@ -2815,19 +4666,19 @@
           ],
           "scrolls": [
             {
-              "id": "rbtJTFy_c9k5",
+              "id": "y2XyNxYUr4n4",
               "title": "Monday 1 Dec",
               "column": 0,
               "width": 480
             },
             {
-              "id": "HZof7fo-JQa9",
+              "id": "LY93Lluyt_Zm",
               "title": "Wednesday 3 Dec",
               "column": 1,
               "width": 480
             },
             {
-              "id": "q_wgPpkEDM8T",
+              "id": "WIubRTkbpfK4",
               "title": "Friday 5 Dec",
               "column": 2,
               "width": 480
@@ -2836,7 +4687,7 @@
           "strokes": []
         },
         {
-          "id": "n3mllD6F_sRU",
+          "id": "gjOCh3JdoTKN",
           "title": "Onboarding sketch",
           "nodes": [
             {
@@ -3250,7 +5101,7 @@
           ],
           "scrolls": [
             {
-              "id": "fQZXpgOuhcRd",
+              "id": "nVjD8p3H-slx",
               "title": "",
               "column": 0
             }
@@ -3547,7 +5398,7 @@
       ]
     }
   ],
-  "editorVersion": "0.99.14",
+  "editorVersion": "0.103.1",
   "saveRevision": 0,
   "settings": {
     "backgroundMode": "scroll",
