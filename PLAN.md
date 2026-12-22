@@ -2107,6 +2107,11 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] REQ-FILE-026 extended, T203 checks the new pages, SVG frames, subtasks and empty board/plan nodes
 - Agent board data and its Lanes default are owned by the vertical lanes work (scripts/demo/board.mjs), not this change
 
+### Site — PowerFlow joins the Power tools family (no app release)
+**Goal:** Owner request 2026-12-22: PowerFlow is the ninth Power tool, on every site and README.
+- [x] site/family/: PowerFlow (hue #93329e, mark, card, band in the family diagram); hidden labels in the family bar no longer make phones scroll sideways [agent: claude-opus-5.6]
+- [x] REQ-SITE-007 and SRS_SITE purpose say nine tools; T200 counts nine [agent: claude-opus-5.6]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
