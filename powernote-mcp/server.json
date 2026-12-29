@@ -2,7 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.CynaCons/powerscroll",
   "title": "PowerScroll",
-  "description": "Read and edit a live local-first PowerScroll visual notebook.",
+  "description": "Read and edit a live PowerScroll notebook: notes, diagrams, plans and agent boards",
+  "websiteUrl": "https://cynacons.github.io/PowerScroll/",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/CynaCons/PowerScroll/main/mcpb/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/CynaCons/PowerScroll",
     "source": "github"
