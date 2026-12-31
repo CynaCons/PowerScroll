@@ -2127,6 +2127,12 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] REQ-AGENT-083..086, T273; powerscroll-mcp 0.75.0; the try-out panel stays out of the release (commit 14d363a on the thread's branch)
 - [x] Release v0.104.0 (2026-12-31) [agent: claude-opus-5-6]
 
+### v0.104.1 — Lines are drawn, not faded
+**Goal:** Owner feedback 2026-12-31, after trying both styles: "Actually I preferred the second setting" (Trace lines).
+- [x] Lines, arrows and ink run from start to end when an agent draws; shapes and text still fade in; same timing (REQ-AGENT-084, T273) [agent: claude-opus-5-6]
+- [x] powerscroll-mcp 0.75.1: the `draw` description says so [agent: claude-opus-5-6]
+- [x] Release v0.104.1 (2026-12-31) [agent: claude-opus-5-6]
+
 ### v0.105.0 — New default look for shapes
 **Goal:** Owner request 2026-12-31: "our default shapes are not very nice at all. Should rework the visuals a bit." He leaves the visual design to the agent. Three looks were tried in the running app (soft tints, solid colour, white cards); soft tints chosen.
 - [x] Soft tint, thin outline, rounded corners, dark words; one palette for hand, agent and diagram shapes (`src/diagram/tokens.ts`) [agent: claude-opus-5-6]

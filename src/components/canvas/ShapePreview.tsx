@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { Ellipse, Group, Line, Rect, Shape } from 'react-konva';
+import { Arrow, Ellipse, Group, Line, Rect } from 'react-konva';
 import type Konva from 'konva';
 import { useCanvasStore } from '../../stores/useCanvasStore';
 import { useToolStore } from '../../stores/useToolStore';
@@ -58,10 +58,10 @@ export function ShapePreview() {
         <Ellipse name="shape-preview" x={preview.x + preview.w / 2} y={preview.y + preview.h / 2} radiusX={Math.abs(preview.w) / 2} radiusY={Math.abs(preview.h) / 2} {...commonProps} />
       )}
       {hasPreview && (options.shapeType === 'triangle' || options.shapeType === 'diamond') && (
-        <Shape name="shape-preview" x={preview.x} y={preview.y} width={preview.w} height={preview.h} sceneFunc={roundedPolygon(polygonPoints(options.shapeType, preview.w, preview.h), radius)} lineJoin="round" {...commonProps} />
+        <Line name="shape-preview" x={preview.x} y={preview.y} points={polygonPoints(options.shapeType, preview.w, preview.h)} closed sceneFunc={roundedPolygon(radius)} lineJoin="round" {...commonProps} />
       )}
       {hasPreview && options.shapeType === 'arrow' && (
-        <Shape name="shape-preview-arrow" x={preview.x} y={preview.y} sceneFunc={arrowPath(preview.w, preview.h, options.strokeWidth, [6, 4], 0, 0)} stroke={stroke} listening={false} />
+        <Arrow name="shape-preview-arrow" points={[preview.x, preview.y, preview.x + preview.w, preview.y + preview.h]} sceneFunc={arrowPath()} stroke={stroke} strokeWidth={options.strokeWidth} dash={[6, 4]} listening={false} />
       )}
       {hasPreview && options.shapeType === 'line' && (
         <Line name="shape-preview" points={[preview.x, preview.y, preview.x + preview.w, preview.y + preview.h]} stroke={stroke} strokeWidth={options.strokeWidth} dash={[6, 4]} lineCap="round" listening={false} />

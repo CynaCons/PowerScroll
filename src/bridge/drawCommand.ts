@@ -92,20 +92,21 @@ function edgeFrom(node: CanvasNode, from: Point, dir: Point): Point {
     const t = (-b + Math.sqrt(Math.max(0, b * b - a * (px * px + py * py - 1)))) / a;
     return { x: from.x + dir.x * t, y: from.y + dir.y * t };
   }
-  const corners = kind === 'diamond' || kind === 'triangle' ? polygonPoints(kind, w, h) : [[0, 0], [w, 0], [w, h], [0, h]];
+  const corners = kind === 'diamond' || kind === 'triangle' ? polygonPoints(kind, w, h) : [0, 0, w, 0, w, h, 0, h];
   let far = 0;
-  corners.forEach(([ax, ay], i) => {
-    const [bx, by] = corners[(i + 1) % corners.length];
+  for (let i = 0; i < corners.length; i += 2) {
+    const [ax, ay] = [corners[i], corners[i + 1]];
+    const [bx, by] = [corners[(i + 2) % corners.length], corners[(i + 3) % corners.length]];
     const ex = bx - ax;
     const ey = by - ay;
     const cross = dir.x * ey - dir.y * ex;
-    if (cross === 0) return;
+    if (cross === 0) continue;
     const qx = x + ax - from.x;
     const qy = y + ay - from.y;
     const t = (qx * ey - qy * ex) / cross;
     const u = (qx * dir.y - qy * dir.x) / cross;
     if (u >= -1e-9 && u <= 1 + 1e-9) far = Math.max(far, t);
-  });
+  }
   return { x: from.x + dir.x * far, y: from.y + dir.y * far };
 }
 

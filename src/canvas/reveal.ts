@@ -1,12 +1,13 @@
 /**
- * Live drawing: what an agent draws appears shape by shape, each fading in.
+ * Live drawing: what an agent draws appears shape by shape. Shapes fade in;
+ * lines, arrows and ink are drawn from their start to their end.
  *
  * Only the LOOK is delayed. The agent's nodes and strokes are in the stores the
  * moment its command returns, so saving, undo, search and the next agent call
- * never see a half-made drawing; this module holds back their opacity and
+ * never see a half-made drawing; this module holds back their look and
  * releases it one step at a time. Nothing here is saved in the notebook.
  *
- * It writes opacity straight to Konva and the DOM rather than through React, so
+ * It writes straight to Konva and the DOM rather than through React, so
  * a frame of animation re-renders nothing (REQ-CANVAS-046 keeps blocks memoised).
  */
 import { useCallback, useLayoutEffect, useRef, type RefObject } from 'react';
@@ -18,7 +19,7 @@ import type { CanvasNode, ShapeNodeData } from '../types/data';
 /** Past this many waiting steps the pauses shrink, so a big drawing does not take minutes. */
 const MAX_BACKLOG = 40;
 
-/** How long one shape takes to fade in, and the pause before the next one starts. The feel the owner approved (REQ-AGENT-084). */
+/** How long one shape takes to appear, and the pause before the next one starts. The feel the owner chose (REQ-AGENT-084). */
 const FADE_MS = 450;
 const GAP_MS = 220;
 
@@ -98,12 +99,55 @@ function register(id: string, apply: Apply): () => void {
 
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
-/** Fade in a Konva group that holds one node or stroke, up to `opacity`. */
+/** The first `fraction` of a polyline's length. */
+function headOf(points: number[], fraction: number): number[] {
+  let total = 0;
+  for (let i = 2; i < points.length; i += 2) total += Math.hypot(points[i] - points[i - 2], points[i + 1] - points[i - 1]);
+  let left = total * fraction;
+  const out = [points[0], points[1]];
+  for (let i = 2; i < points.length; i += 2) {
+    const dx = points[i] - points[i - 2];
+    const dy = points[i + 1] - points[i - 1];
+    const length = Math.hypot(dx, dy);
+    if (length >= left) {
+      const k = length === 0 ? 0 : left / length;
+      out.push(points[i - 2] + dx * k, points[i - 1] + dy * k);
+      return out;
+    }
+    out.push(points[i], points[i + 1]);
+    left -= length;
+  }
+  return out;
+}
+
+/**
+ * Reveal a Konva group that holds one node or stroke, up to `opacity`: shapes
+ * fade in; lines, arrows and ink run from their start to their end.
+ */
 export function useRevealGroup(id: string, ref: RefObject<Konva.Group>, opacity = 1): void {
-  useLayoutEffect(
-    () => register(id, (progress) => { ref.current?.opacity(opacity * easeOut(progress)); }),
-    [id, ref, opacity],
-  );
+  useLayoutEffect(() => {
+    // What a traced line should end as, and what this module last gave it: if the
+    // two differ from what it holds, someone else moved the line meanwhile.
+    const traced = new Map<Konva.Line, { full: number[]; set: number[] }>();
+    return register(id, (progress) => {
+      const group = ref.current;
+      if (!group) return;
+      group.opacity(opacity * easeOut(progress));
+      for (const line of group.find<Konva.Line>((n: Konva.Node) => {
+        const kind = n.getClassName();
+        return kind === 'Arrow' || (kind === 'Line' && !(n as Konva.Line).closed());
+      })) {
+        const seen = traced.get(line);
+        const full = seen && line.points() === seen.set ? seen.full : line.points();
+        const set = progress >= 1 ? full : headOf(full, easeOut(progress));
+        line.points(set);
+        if (progress >= 1) traced.delete(line);
+        else traced.set(line, { full, set });
+      }
+      // The ink should be plain while it is being drawn, not a ghost of itself.
+      if (traced.size > 0) group.opacity(opacity * Math.min(1, progress * 5));
+    });
+  }, [id, ref, opacity]);
 }
 
 /** The same fade for a node's HTML overlay, which Konva's opacity does not reach. */

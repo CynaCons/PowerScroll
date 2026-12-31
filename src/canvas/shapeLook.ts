@@ -61,16 +61,17 @@ export function newShapeColours(options: ShapeOptions, box: Drag, nodes: readonl
   return { fill: covers ? 'transparent' : fill, stroke };
 }
 
-export function polygonPoints(kind: 'triangle' | 'diamond', w: number, h: number): Pt[] {
-  return kind === 'triangle'
-    ? [[w / 2, 0], [w, h], [0, h]]
-    : [[w / 2, 0], [w, h / 2], [w / 2, h], [0, h / 2]];
+/** Corners as a Konva Line takes them: x0, y0, x1, y1, ... */
+export function polygonPoints(kind: 'triangle' | 'diamond', w: number, h: number): number[] {
+  return kind === 'triangle' ? [w / 2, 0, w, h, 0, h] : [w / 2, 0, w, h / 2, w / 2, h, 0, h / 2];
 }
 
-/** A closed polygon whose corners are rounded by up to `radius`. */
-export function roundedPolygon(points: Pt[], radius: number) {
+/** Paints a closed Konva Line with its corners rounded by up to `radius`. */
+export function roundedPolygon(radius: number) {
   return (ctx: Konva.Context, shape: Konva.Shape) => {
-    const n = points.length;
+    const flat = (shape as Konva.Line).points();
+    const n = flat.length / 2;
+    const points = Array.from({ length: n }, (_, i): Pt => [flat[2 * i], flat[2 * i + 1]]);
     const side = Math.min(...points.map((p, i) => Math.hypot(points[(i + 1) % n][0] - p[0], points[(i + 1) % n][1] - p[1])));
     ctx.beginPath();
     points.forEach((corner, i) => {
@@ -88,9 +89,18 @@ export function roundedPolygon(points: Pt[], radius: number) {
   };
 }
 
-/** A shaft and a slim head with soft corners. Only the shaft is dashed. */
-export function arrowPath(w: number, h: number, strokeWidth: number, dash: number[] | undefined, startGap: number, endGap: number) {
+/**
+ * Paints a Konva Arrow as a shaft and a slim head with soft corners; only the
+ * shaft is dashed. It reads the arrow's points as they are now, because live
+ * drawing shortens them while the arrow appears (canvas/reveal.ts).
+ */
+export function arrowPath(startGap = 0, endGap = 0) {
   return (ctx: Konva.Context, shape: Konva.Shape) => {
+    const [x0, y0, x1, y1] = (shape as Konva.Arrow).points();
+    const w = x1 - x0;
+    const h = y1 - y0;
+    const strokeWidth = shape.strokeWidth();
+    const dash = shape.dash() ?? [];
     const length = Math.hypot(w, h);
     if (length === 0) return;
     const ux = w / length;
@@ -103,15 +113,15 @@ export function arrowPath(w: number, h: number, strokeWidth: number, dash: numbe
     const head = Math.min(6 + strokeWidth * 2.4, (tip - from) * 0.6);
     const wing = head * 0.42;
     const soft = Math.min(strokeWidth, head / 4);
-    const at = (along: number, across: number): Pt => [ux * along - uy * across, uy * along + ux * across];
+    const at = (along: number, across: number): Pt => [x0 + ux * along - uy * across, y0 + uy * along + ux * across];
     const c = ctx._context;
     c.save();
     c.strokeStyle = colour;
     c.fillStyle = colour;
     c.lineJoin = 'round';
-    c.lineCap = dash ? 'butt' : 'round';
+    c.lineCap = dash.length ? 'butt' : 'round';
     c.lineWidth = strokeWidth;
-    c.setLineDash(dash ?? []);
+    c.setLineDash(dash);
     c.beginPath();
     c.moveTo(...at(from, 0));
     c.lineTo(...at(tip - head * 0.8, 0));
