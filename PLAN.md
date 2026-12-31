@@ -2140,6 +2140,11 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Zoom control on phones is one small percentage chip, in the corner until a toolbar shows (REQ-TOOL-014, T276) [agent: claude-opus-5-6]
 - [x] Release v0.105.0 (2026-12-31) [agent: claude-opus-5-6]
 
+### v0.105.1 — Settings stays in view on short screens
+**Goal:** Follow-up to v0.105.0: with a phone held sideways, the left bar was taller than the screen and its last tools and Settings were cut off.
+- [x] The tools scroll inside the left bar; notes, library, search and Settings stay in place (REQ-TOOL-015, T277) [agent: claude-opus-5-6]
+- [x] Release v0.105.1 (2026-12-31) [agent: claude-opus-5-6]
+
 ### v0.106.0 — New default look for shapes
 **Goal:** Owner request 2026-12-31: "our default shapes are not very nice at all. Should rework the visuals a bit." He leaves the visual design to the agent. Three looks were tried in the running app (soft tints, solid colour, white cards); soft tints chosen.
 - [x] Soft tint, thin outline, rounded corners, dark words; one palette for hand, agent and diagram shapes (`src/diagram/tokens.ts`) [agent: claude-opus-5-6]
