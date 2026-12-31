@@ -15,6 +15,7 @@ import ReactDOM from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { Group } from 'react-konva';
 import type Konva from 'konva';
+import { useRevealElement } from '../../canvas/reveal';
 
 const layers = new WeakMap<Konva.Stage, HTMLDivElement>();
 
@@ -43,14 +44,17 @@ function htmlLayer(stage: Konva.Stage): HTMLDivElement {
 
 interface CanvasHtmlProps {
   children: ReactNode;
+  /** Node whose fade-in this HTML follows (canvas/reveal.ts). */
+  revealId?: string;
   divProps?: HTMLAttributes<HTMLDivElement> & { className?: string };
 }
 
-export function CanvasHtml({ children, divProps }: CanvasHtmlProps) {
+export function CanvasHtml({ children, divProps, revealId }: CanvasHtmlProps) {
   const groupRef = useRef<Konva.Group>(null);
   const [div] = useState(() => document.createElement('div'));
   const root = useMemo(() => ReactDOM.createRoot(div), [div]);
   const last = useRef('');
+  useRevealElement(revealId, div);
 
   useLayoutEffect(() => {
     const group = groupRef.current;

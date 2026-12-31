@@ -2112,6 +2112,14 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] site/family/: PowerFlow (hue #93329e, mark, card, band in the family diagram); hidden labels in the family bar no longer make phones scroll sideways [agent: claude-opus-5.6]
 - [x] REQ-SITE-007 and SRS_SITE purpose say nine tools; T200 counts nine [agent: claude-opus-5.6]
 
+### Prototype — Agents draw live (no release)
+**Goal:** Owner request 2026-12-31: agents draw live into diagrams and the canvas; what they draw fades in, and shapes queue and appear one by one. "This is a new prototype, i think we should first try it on a private canvas and see how it feels."
+- [x] Reveal queue: drawings are saved at once, only their look is held back and faded in step by step (`src/canvas/reveal.ts`) [agent: claude-opus-5-6]
+- [x] `draw` bridge command and MCP tool: shapes, arrows, text and ink, on the canvas or into a diagram, continued across calls (`src/bridge/drawCommand.ts`) [agent: claude-opus-5-6]
+- [x] `create_diagram` reveals a box with its words, then each arrow once both ends are there [agent: claude-opus-5-6]
+- [x] Private canvas with try-out controls, only in builds with `VITE_LIVE_DRAW=1` (`src/prototype/`); T273 [agent: claude-opus-5-6]
+- [ ] Owner tries it and picks timing and style; then SRS rows, settings, docs and release
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 

@@ -11,6 +11,7 @@ import { useDiagramStore } from '../../stores/useDiagramStore';
 import { isNodeInteractive } from '../../utils/toolConfig';
 import { multiDragStart, multiDragMove, multiDragEnd, multiDragBounds } from '../../utils/multiDrag';
 import { FRAME_PAD, FRAME_TITLE_H } from '../../diagram/canvasOps';
+import { useRevealRef } from '../../canvas/reveal';
 import { sniffFormat } from '../../diagram';
 import { FORMAT_LABEL } from '../../diagram/formatLabels';
 import { calculateObjectSnap, type SnapGuide } from './SnapGuides';
@@ -91,6 +92,7 @@ function SnapshotImage({
 export function DiagramNode({ node, isSelected, onSelect, stageScale, onSnapChange }: DiagramNodeProps) {
   const data = node.data as DiagramNodeData;
   const groupRef = useRef<Konva.Group>(null);
+  const revealButton = useRevealRef(node.id);
 
   const activeTool = useToolStore((s) => s.activeTool);
   const isInteractive = isNodeInteractive(activeTool);
@@ -197,6 +199,7 @@ export function DiagramNode({ node, isSelected, onSelect, stageScale, onSnapChan
             groupProps={{ x: node.width - (formatLabel.length * 7 + 30), y: 7 }}
           >
             <button
+              ref={revealButton}
               type="button"
               className="diagram-node__src"
               data-testid={`diagram-source-btn-${node.id}`}

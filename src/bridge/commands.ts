@@ -50,6 +50,8 @@ import {
 } from '../diagram/canvasOps';
 import { renderDrawioSnapshot } from '../diagram/drawioRender';
 import { sniffFormat, normalizeDrawioSource } from '../diagram';
+import { diagramSteps, queueReveal } from '../canvas/reveal';
+import { drawItems } from './drawCommand';
 import { A4_WIDTH, columnWidth } from '../utils/pageLayout';
 import { contentBelongsToScroll, pageUsesColumnFlow, scrollById, strokeBelongsToScrollBand } from '../utils/scrolls';
 import {
@@ -72,6 +74,7 @@ import type {
   CheckUpdateResult,
   CreatePageResult,
   CreateScrollResult,
+  DrawResult,
   CreateSectionResult,
   DeleteDiagramResult,
   DeleteResult,
@@ -2582,6 +2585,11 @@ async function createDiagram(params: Record<string, unknown>): Promise<CreateDia
   }
   flush();
 
+  if (ownerIsWatching()) {
+    const { nodes: drawn } = useCanvasStore.getState();
+    queueReveal(diagramSteps(drawn.filter((n) => n.id === placed.frameId || n.groupId === placed.frameId)));
+  }
+
   const warnings = placed.warning ? [placed.warning] : [];
   if (snapshotFailure) {
     warnings.push(
@@ -2606,6 +2614,27 @@ async function createDiagram(params: Record<string, unknown>): Promise<CreateDia
   };
 }
 
+/** True when the page being written is the one on screen, so there is someone to draw for. */
+function ownerIsWatching(): boolean {
+  return borrow === null;
+}
+
+function drawCmd(params: Record<string, unknown>): DrawResult {
+  flush();
+  const drawingId = optionalString(params, 'drawingId');
+  const { section, page } = resolvePage(optionalString(params, 'pageId'));
+  const column = resolveColumn(params, page);
+  navigateToPage(section.id, page.id);
+
+  const { result, steps } = drawItems(params.items, drawingId, {
+    x: columnX(column, page.scrolls),
+    y: nextBlockY(useCanvasStore.getState().nodes, column, page.scrolls),
+  });
+  if (ownerIsWatching()) queueReveal(steps);
+  flush();
+  return { sectionId: section.id, pageId: page.id, ...result };
+}
+
 const HANDLERS: Record<BridgeCommandName, Handler> = {
   list_pages: listPages,
   read_page: readPage,
@@ -2618,6 +2647,7 @@ const HANDLERS: Record<BridgeCommandName, Handler> = {
   insert_image: insertImage,
   move_block: moveBlock,
   create_diagram: createDiagram,
+  draw: drawCmd,
   fit_diagram: fitDiagramCmd,
   get_block: getBlockCmd,
   update_block: updateBlock,

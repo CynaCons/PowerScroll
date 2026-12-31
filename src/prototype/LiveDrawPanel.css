@@ -1,0 +1,18 @@
+.live-draw { position: absolute; top: 12px; right: 12px; z-index: 40; width: 272px; max-height: calc(100% - 24px); overflow-y: auto; box-sizing: border-box; padding: 12px; background: #fff; color: #14181a; border: 1px solid #c3cbc9; border-radius: 10px; box-shadow: 0 6px 22px rgba(20, 24, 26, 0.12); font: 13px/1.4 Inter, system-ui, sans-serif; }
+.live-draw header { display: flex; align-items: center; justify-content: space-between; }
+.live-draw h2 { margin: 0; font-size: 14px; font-weight: 600; }
+.live-draw h3 { margin: 14px 0 6px; font-size: 12px; font-weight: 600; color: #5c6467; }
+.live-draw button { min-height: 34px; padding: 0 10px; border: 1px solid #c3cbc9; border-radius: 7px; background: #fff; color: inherit; font: inherit; cursor: pointer; }
+.live-draw button:hover:not(:disabled) { background: #eef1f0; }
+.live-draw button:disabled { opacity: 0.45; cursor: default; }
+.live-draw button:focus-visible, .live-draw textarea:focus-visible, .live-draw input:focus-visible { outline: 2px solid #2563eb; outline-offset: 1px; }
+.live-draw button.on, .live-draw button.go { background: #14181a; border-color: #14181a; color: #fff; }
+.live-draw button.on:hover:not(:disabled), .live-draw button.go:hover:not(:disabled) { background: #2b3235; }
+.live-draw__stack { display: grid; gap: 6px; }
+.live-draw__stack > button { text-align: left; }
+.live-draw__row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.live-draw label { display: grid; grid-template-columns: 1fr auto; margin-top: 8px; }
+.live-draw input[type='range'] { grid-column: 1 / -1; width: 100%; margin: 4px 0 0; accent-color: #14181a; }
+.live-draw textarea { width: 100%; box-sizing: border-box; min-height: 62px; padding: 8px; border: 1px solid #c3cbc9; border-radius: 7px; background: #fff; color: inherit; font: inherit; font-size: 16px; resize: vertical; }
+.live-draw p { margin: 8px 0 0; color: #5c6467; }
+@media (max-width: 768px) { .live-draw { left: 12px; width: auto; max-height: 46%; } }

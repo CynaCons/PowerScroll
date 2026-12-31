@@ -1,6 +1,8 @@
-import { useMemo } from 'react';
-import { Line, Circle, Rect } from 'react-konva';
+import { useMemo, useRef } from 'react';
+import { Group, Line, Circle, Rect } from 'react-konva';
 import type { Stroke } from '../../types/data';
+import type Konva from 'konva';
+import { useRevealGroup } from '../../canvas/reveal';
 import { buildInkOutline } from '../../utils/inkOutline';
 
 interface DrawingLayerProps {
@@ -69,15 +71,19 @@ function StrokeLine({
 }
 
 function CommittedStroke({ stroke, opacity = 1 }: { stroke: Stroke; opacity?: number }) {
+  const reveal = useRef<Konva.Group>(null);
+  useRevealGroup(stroke.id, reveal);
   return (
-    <StrokeLine
-      points={stroke.points}
-      pressures={stroke.pressures}
-      color={stroke.color}
-      strokeWidth={stroke.strokeWidth}
-      opacity={opacity}
-      legacyBaked={stroke.baked === true}
-    />
+    <Group ref={reveal} listening={false}>
+      <StrokeLine
+        points={stroke.points}
+        pressures={stroke.pressures}
+        color={stroke.color}
+        strokeWidth={stroke.strokeWidth}
+        opacity={opacity}
+        legacyBaked={stroke.baked === true}
+      />
+    </Group>
   );
 }
 

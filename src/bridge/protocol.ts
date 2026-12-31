@@ -32,6 +32,7 @@ export type BridgeCommandName =
   | 'insert_image'
   | 'move_block'
   | 'create_diagram'
+  | 'draw'
   | 'fit_diagram'
   | 'get_block'
   | 'update_block'
@@ -394,6 +395,16 @@ export interface GetBlocksResult {
   remaining: string[];
   /** Says what to do with `remaining`, when there is any. */
   notice?: string;
+}
+
+/** `draw`: pass `drawingId` back to go on with the same drawing. */
+export interface DrawResult {
+  sectionId: string;
+  pageId: string;
+  drawingId: string;
+  drawn: number;
+  /** One node or stroke id per item, in order. */
+  ids: string[];
 }
 
 export interface FitDiagramResult {

@@ -1,3 +1,4 @@
+import { LiveDrawPanel } from '../../prototype/LiveDrawPanel';
 import { useState, useEffect, useCallback } from 'react';
 import { NavRail } from './NavRail';
 import { TopBar } from './TopBar';
@@ -107,7 +108,8 @@ export function AppShell() {
         <div className="canvas-area__content">
           {activePage?.kind === 'board' ? <BoardView /> : activePage?.kind === 'plan' ? <PlanView /> : <><InfiniteCanvas backgroundMode={backgroundMode} bgColor={bgColor} />
           <BottomToolbar />
-          <ZoomBar /></>}
+          <ZoomBar />
+          {import.meta.env.VITE_LIVE_DRAW && <LiveDrawPanel />}</>}
           <SearchPanel />
         </div>
       </div>
