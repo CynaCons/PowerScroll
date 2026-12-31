@@ -4,17 +4,17 @@ This file records externally observed deployment state. Update it after every
 release or distribution change. It is a ledger, not a substitute for querying
 the live services before a new release.
 
-**Last verified:** 2026-12-18, after v0.103.1
+**Last verified:** 2026-12-31, after v0.103.2
 
 ## Current public state
 
 | Surface | Deployed state | Verification |
 |---|---|---|
-| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.103.1` at `d3ec686` | [Repository](https://github.com/CynaCons/PowerScroll) |
-| Application release | `v0.103.1`, published 2026-12-18 (release.yml dispatch, tag created by Actions), non-draft, latest; app reports `0.103.1` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.103.1) |
+| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.103.2` at `f8a53a1` | [Repository](https://github.com/CynaCons/PowerScroll) |
+| Application release | `v0.103.2`, published 2026-12-31 (release.yml dispatch, tag created by Actions), non-draft, latest; app reports `0.103.2` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.103.2) |
 | GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `47a0355` (run 50225998809 succeeded 2026-12-18, PR #85: richer demo notebook with Product brief, Incident review, SVG diagrams and a plan with subtasks, on top of PR #86's busy Lanes board); live HTML not fetched (cloud proxy) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
-| npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.74.0 (0.74.0 adds batch forms: `card_get` `cards`, `card_batch`, `get_block` `blockIds`; 0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
-| Official MCP Registry | `io.github.CynaCons/powerscroll@0.74.0`, active, latest, published 2026-12-31 (mcp-registry.yml run 52933103355). It points at `powerscroll.mcpb` on release `v0.103.1`, so it no longer waits for npm | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
+| npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.74.1 (0.74.1 refuses web pages; 0.74.0 adds batch forms: `card_get` `cards`, `card_batch`, `get_block` `blockIds`; 0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
+| Official MCP Registry | `io.github.CynaCons/powerscroll@0.74.1`, active, latest, published 2026-12-31 (by the v0.103.2 release run 52956909146). It points at `powerscroll.mcpb` on release `v0.103.2` | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
 
 The surfaces diverge on purpose at this snapshot: the app ships the board UI
 and its bridge commands, but agents only get the board tools once
@@ -24,15 +24,29 @@ them, and the release carries the 0.70.0 tarball as an asset.
 
 ## GitHub release assets
 
-The `v0.103.1` release contains (digests reported by the GitHub API; the HTML
+The `v0.103.2` release contains (digests reported by the GitHub API; the HTML
 digest equals the committed and locally tested `dist-template/index.html`):
 
 | Asset | Size | SHA-256 | Meaning |
 |---|---:|---|---|
-| `PowerScroll.html` | 3,237,508 bytes | `058b77e1dc15551c5bb544987eb261a9f03f60a6f49c50cb45f2c8d74e1078c8` | Primary self-contained notebook application |
-| `PowerNote.html` | 3,237,508 bytes | `058b77e1dc15551c5bb544987eb261a9f03f60a6f49c50cb45f2c8d74e1078c8` | Byte-identical compatibility alias for legacy updates |
-| `powerscroll-mcp.tgz` | 35,577 bytes | `2d97dd5ed18677d99070728fbbbc8578a4578a8b8c16c9d660f2b55415cf2481` | MCP package snapshot, version `0.74.0` (batch tools); not on npm yet (npm serves `0.67.1`) |
-| `powerscroll.mcpb` | 4,018,334 bytes | `df2cb72c81a766af3603e512112035e2f9fd1571583ec3b18508038fc7f8540c` | MCP bundle the MCP Registry entry points at, version `0.74.0`; added to the release 2026-12-31. Never replace it: the entry holds this hash |
+| `PowerScroll.html` | 3,237,508 bytes | `10fbd577f9b0e5fcbfdda393134e1347693971129dcbc51aed49a160b5df2678` | Primary self-contained notebook application |
+| `PowerNote.html` | 3,237,508 bytes | `10fbd577f9b0e5fcbfdda393134e1347693971129dcbc51aed49a160b5df2678` | Byte-identical compatibility alias for legacy updates |
+| `powerscroll-mcp.tgz` | 36,406 bytes | `bb27d39fdf95c899e8b809732b589190a72ae4bae76aa25b357f3b4159608eb6` | MCP package snapshot, version `0.74.1`; not on npm yet (npm serves `0.67.1`) |
+| `powerscroll.mcpb` | 4,054,847 bytes | `677d9a859f6a05c2a3ead951388d537b80bc572ac7689d1c0839e8f83c5ac31b` | MCP bundle the MCP Registry entry points at, version `0.74.1`. Never replace it: the entry holds this hash |
+
+## Verified for v0.103.2
+
+- Owner request 2026-12-31 ("Fix and release all four", from the readiness
+  assessment): the MCP server refuses web pages, and no browser page can join
+  as an agent (REQ-AGENT-082). cross-spawn 7.1.2 and ws 8.23.4 in the bundle;
+  npm audit reports 0. PR #95 merged at `f8a53a1`; release.yml dispatch run
+  52956909146. The app changes only its version number.
+- From the published bytes: HTML digest equals `dist-template/index.html` and
+  opens without page errors; the downloaded bundle answered a foreign origin
+  with 401, closed a `null` origin that said peer-hello (1008) and let an agent
+  process in.
+- Full campaign 1,105 passed, 2 failed: T120 "total garbage" (4/4 on re-run)
+  and T198 shape labels (5/6 on re-run; flaky since before v0.102.0). CI passed.
 
 ## Site update after v0.103.1 (no app release)
 
