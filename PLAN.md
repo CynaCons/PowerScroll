@@ -2112,6 +2112,12 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] site/family/: PowerFlow (hue #93329e, mark, card, band in the family diagram); hidden labels in the family bar no longer make phones scroll sideways [agent: claude-opus-5.6]
 - [x] REQ-SITE-007 and SRS_SITE purpose say nine tools; T200 counts nine [agent: claude-opus-5.6]
 
+### v0.103.2 — No web page joins as an agent
+**Goal:** Two blockers from the 2026-12-31 readiness assessment, which the owner asked to fix and release: a web page that reached the bridge port could act as an agent, and the MCP bundle carried two libraries with known vulnerabilities. No change to the app itself.
+- [x] The MCP server refuses other web pages, and no browser page can join as an agent (REQ-AGENT-082, powernote-mcp/test/origin.test.mjs) [agent: claude-opus-5-6]
+- [x] cross-spawn, ws and other MCP dependencies updated: npm audit reports 0 vulnerabilities [agent: claude-opus-5-6]
+- [x] powerscroll-mcp 0.74.1; release v0.103.2 (2026-12-31) so the bundle and MCP Registry entry move with it [agent: claude-opus-5-6]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
