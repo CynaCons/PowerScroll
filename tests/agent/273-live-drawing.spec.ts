@@ -54,6 +54,30 @@ test('shapes are in the notebook at once and appear one by one', async ({ page }
   await expect.poll(() => opacities(page, shapes)).toEqual([1, 1, 1]);
 });
 
+test('arrows and ink are drawn from start to end, and end complete', async ({ page }) => {
+  // How far each line runs, sampled every frame from before the call.
+  await page.evaluate(() => {
+    const seen: Record<string, number[]> = ((window as any).__seen = {});
+    const look = () => {
+      const stage = (window as any).Konva.stages[0];
+      for (const [kind, line] of [['arrow', stage.findOne('Arrow')], ['ink', stage.findOne('.stroke-group')]] as const) {
+        const p = line?.points();
+        if (p) (seen[kind] ??= []).push(p[p.length - 2] - p[0]);
+      }
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await runBridge(page, 'draw', { items: ITEMS });
+  const seen = () => page.evaluate(() => (window as any).__seen);
+  for (const [kind, length] of [['arrow', 140], ['ink', 100]] as const) {
+    await expect.poll(async () => (await seen())[kind]?.at(-1)).toBeCloseTo(length, 0);
+    const runs: number[] = (await seen())[kind];
+    expect(runs.some((run) => run > length * 0.05 && run < length * 0.95), kind).toBe(true);
+    expect(runs.every((run, i) => i === 0 || run >= runs[i - 1] - 0.01), kind).toBe(true);
+  }
+});
+
 test('one call is one undo, even while it is still appearing', async ({ page }) => {
   await runBridge(page, 'draw', { items: ITEMS });
   await page.evaluate(() => (window as any).__POWERNOTE_STORES__.history.getState().undo());

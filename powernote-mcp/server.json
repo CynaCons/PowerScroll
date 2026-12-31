@@ -17,12 +17,12 @@
     "url": "https://github.com/CynaCons/PowerScroll",
     "source": "github"
   },
-  "version": "0.75.0",
+  "version": "0.75.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "powerscroll-mcp",
-      "version": "0.75.0",
+      "version": "0.75.1",
       "transport": {
         "type": "stdio"
       }
