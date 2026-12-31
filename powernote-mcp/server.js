@@ -1135,7 +1135,7 @@ const TOOLS = [
     name: 'draw',
     description:
       'Draw live on the canvas while the person watches: shapes, arrows, text and freehand ink, ' +
-      'each fading in one after the other in the order you list them. Everything is in the ' +
+      'each appearing one after the other in the order you list them (lines run from start to end). Everything is in the ' +
       'notebook as soon as the call returns; only the appearance is queued, and calls queue ' +
       'behind each other. Coordinates are pixels from the drawing\'s own top-left corner; a new ' +
       'drawing lands below what is already in the scroll. Pass the returned drawingId to add to ' +
@@ -2384,7 +2384,7 @@ async function writeReadImageFile(result, params) {
 }
 
 const server = new Server(
-  { name: 'powerscroll-mcp', version: '0.75.0' },
+  { name: 'powerscroll-mcp', version: '0.75.1' },
   { capabilities: { tools: {} } },
 );
 

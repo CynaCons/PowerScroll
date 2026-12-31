@@ -65,7 +65,7 @@ socket on their machine.
 | `insert_image` | Insert an image into a scroll. Exactly one of `data` (a `data:image/...;base64,` URI) or `path` (local png/jpg/jpeg/gif/webp — this server reads and encodes it). Placement matches `insert_block`. Optional `alt` and `mini`. Returns id + dims, never the payload. One undo. |
 | `move_block` | Move a block or diagram frame within or across scrolls. Id-relative `after`. One undo. |
 | `update_block` | Replace an existing block's markdown, by id. Occupants below reflow. |
-| `draw` | Draw live: shapes, arrows, text and ink that fade in one by one while the person watches. See [Drawing live](#drawing-live). |
+| `draw` | Draw live: shapes, arrows, text and ink that appear one by one while the person watches. See [Drawing live](#drawing-live). |
 | `create_diagram_plantuml` | Draw a UML diagram from PlantUML source, as native canvas shapes. See [Diagrams](#diagrams). |
 | `create_diagram_mermaid` | Draw a flowchart or sequence from Mermaid source, as native canvas shapes. See [Diagrams](#diagrams). |
 | `create_diagram_svg` | Draw an SVG as native PowerScroll shapes. See [Diagrams](#diagrams). |
@@ -108,8 +108,8 @@ Every board tool requires `me`: your agent name (`^[a-z0-9][a-z0-9._-]{0,39}$`, 
 ### Drawing live
 
 `draw` takes a list of items and draws them in that order. The shapes are in the
-notebook as soon as the call returns; on screen they fade in one after the other,
-and later calls queue behind earlier ones.
+notebook as soon as the call returns; on screen they appear one after the other
+(boxes and text fade in, lines and ink are drawn from start to end), and later calls queue behind earlier ones.
 
 ```json
 { "items": [

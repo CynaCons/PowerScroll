@@ -2127,6 +2127,12 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] REQ-AGENT-083..086, T273; powerscroll-mcp 0.75.0; the try-out panel stays out of the release (commit 14d363a on the thread's branch)
 - [x] Release v0.104.0 (2026-12-31) [agent: claude-opus-5-6]
 
+### v0.104.1 — Lines are drawn, not faded
+**Goal:** Owner feedback 2026-12-31, after trying both styles: "Actually I preferred the second setting" (Trace lines).
+- [x] Lines, arrows and ink run from start to end when an agent draws; shapes and text still fade in; same timing (REQ-AGENT-084, T273) [agent: claude-opus-5-6]
+- [x] powerscroll-mcp 0.75.1: the `draw` description says so [agent: claude-opus-5-6]
+- [ ] Release v0.104.1
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
