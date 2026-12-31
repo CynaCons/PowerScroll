@@ -1,5 +1,5 @@
 /**
- * 277 — The default look of shapes, by hand and by an agent
+ * 278 — The default look of shapes, by hand and by an agent
  *
  * Covers: REQ-SHAPE-036, REQ-SHAPE-037, REQ-SHAPE-038, REQ-AGENT-087, REQ-DIAG-157
  */
