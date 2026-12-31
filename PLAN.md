@@ -2133,6 +2133,13 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] powerscroll-mcp 0.75.1: the `draw` description says so [agent: claude-opus-5-6]
 - [x] Release v0.104.1 (2026-12-31) [agent: claude-opus-5-6]
 
+### v0.105.0 — A small bottom toolbar on phones
+**Goal:** Owner request 2026-12-31: the bottom toolbar on mobile very small, following good mobile practice; the left bar stays ("I quite like the left side bar").
+- [x] Touch: the bar is drawn 36 px high (was 58) and its buttons keep 48 px targets; cut-off controls fade; bigger targets in the popovers (REQ-TOOL-012, T276) [agent: claude-opus-5-6]
+- [x] The bar sits above the on-screen keyboard while typing (REQ-TOOL-013, T276) [agent: claude-opus-5-6]
+- [x] Zoom control on phones is one small percentage chip, in the corner until a toolbar shows (REQ-TOOL-014, T276) [agent: claude-opus-5-6]
+- [ ] Release v0.105.0 [agent: claude-opus-5-6]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 

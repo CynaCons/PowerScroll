@@ -269,3 +269,38 @@
   font-size: 13px;
   font-weight: 600;
 }
+
+/* ── Touch devices (REQ-TOOL-012) ────────────── */
+@media (pointer: coarse) {
+  .color-popover__swatch,
+  .color-popover__native-picker {
+    width: 40px;
+    height: 40px;
+  }
+
+  .color-popover__hex-input {
+    width: 0;
+    height: 40px;
+    /* iOS zooms the page into any field below 16px. */
+    font-size: 16px;
+  }
+
+  .size-popover__range {
+    height: 40px;
+  }
+
+  .toolbar-popover--size {
+    width: 256px;
+  }
+
+  .size-popover__preset {
+    min-width: 40px;
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .toolbar-popover--headings .text-toolbar__btn {
+    min-width: 44px;
+    height: 40px;
+  }
+}

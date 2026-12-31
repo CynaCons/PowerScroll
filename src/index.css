@@ -17,8 +17,7 @@
      padding + 2×1px border = 46px, so this is a true constant, not a guess.
      Published here so ZoomBar.css can stack itself above the toolbar at
      narrow widths without the two files drifting out of sync. Redefined
-     under (pointer: coarse) below, where BottomToolbar.css grows buttons to
-     44px for touch targets. */
+     under (pointer: coarse) below, where the bar is drawn smaller. */
   --toolbar-row-height: 46px;
   --color-bg: #fafafa;
   --color-surface: #ffffff;
@@ -32,11 +31,11 @@
   --color-canvas-bg: #f0f0f0;
 }
 
-/* Mirrors BottomToolbar.css's own (pointer: coarse) rule that grows buttons
-   to 44px for touch targets: 44px + 2×6px padding + 2×1px border = 58px. */
+/* Mirrors BottomToolbar.css's own (pointer: coarse) rule: a 48px row of touch
+   targets around a bar drawn 36px high. */
 @media (pointer: coarse) {
   :root {
-    --toolbar-row-height: 58px;
+    --toolbar-row-height: 48px;
   }
 }
 

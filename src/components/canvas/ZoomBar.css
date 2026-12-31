@@ -151,3 +151,62 @@
   margin: 4px 2px;
   background: var(--color-border);
 }
+
+/* ── Phones (REQ-TOOL-014) ───────────────────────── */
+/* Two fingers already zoom, so only the percentage stays: it opens the menu
+   with Fit and the presets. It rises above the toolbar only while one is
+   showing. Drawn 26px high inside a 44px target. */
+@media (pointer: coarse) and (max-width: 768px) {
+  .zoom-bar {
+    right: 6px;
+    bottom: env(safe-area-inset-bottom, 0px);
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .bottom-toolbar ~ .zoom-bar {
+    bottom: calc(4px + var(--toolbar-row-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .zoom-bar__btn,
+  .zoom-bar__chevron,
+  .zoom-bar__item kbd {
+    display: none;
+  }
+
+  .zoom-bar__value,
+  .zoom-bar__value:hover {
+    position: relative;
+    isolation: isolate;
+    height: 44px;
+    min-width: 48px;
+    background: none;
+    font-size: 11px;
+    color: var(--color-text-muted);
+  }
+
+  .zoom-bar__value::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 9px 2px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .zoom-bar__menu {
+    bottom: 100%;
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+  }
+
+  .zoom-bar__item,
+  .zoom-bar__item--preset {
+    height: 40px;
+    font-size: 14px;
+  }
+}
