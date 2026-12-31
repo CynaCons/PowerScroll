@@ -7,7 +7,7 @@
  * got subtly wrong by a digit, and a constrained palette is most of what makes
  * every generated diagram look like it belongs to the same system.
  *
- * Since v0.105 (owner request 2026-12-31) the ink is in the words: shapes are a
+ * Since v0.106 (owner request 2026-12-31) the ink is in the words: shapes are a
  * soft tint with a thin outline a few steps darker, and links are slate.
  *
  * The one rule worth stating: a tint is for things that actually exist — parts,

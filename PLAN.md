@@ -2133,7 +2133,14 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] powerscroll-mcp 0.75.1: the `draw` description says so [agent: claude-opus-5-6]
 - [x] Release v0.104.1 (2026-12-31) [agent: claude-opus-5-6]
 
-### v0.105.0 — New default look for shapes
+### v0.105.0 — A small bottom toolbar on phones
+**Goal:** Owner request 2026-12-31: the bottom toolbar on mobile very small, following good mobile practice; the left bar stays ("I quite like the left side bar").
+- [x] Touch: the bar is drawn 36 px high (was 58) and its buttons keep 48 px targets; cut-off controls fade; bigger targets in the popovers (REQ-TOOL-012, T276) [agent: claude-opus-5-6]
+- [x] The bar sits above the on-screen keyboard while typing (REQ-TOOL-013, T276) [agent: claude-opus-5-6]
+- [x] Zoom control on phones is one small percentage chip, in the corner until a toolbar shows (REQ-TOOL-014, T276) [agent: claude-opus-5-6]
+- [x] Release v0.105.0 (2026-12-31) [agent: claude-opus-5-6]
+
+### v0.106.0 — New default look for shapes
 **Goal:** Owner request 2026-12-31: "our default shapes are not very nice at all. Should rework the visuals a bit." He leaves the visual design to the agent. Three looks were tried in the running app (soft tints, solid colour, white cards); soft tints chosen.
 - [x] Soft tint, thin outline, rounded corners, dark words; one palette for hand, agent and diagram shapes (`src/diagram/tokens.ts`) [agent: claude-opus-5-6]
 - [x] Rounded triangles and diamonds, slim arrowheads, a gap before the target (`src/canvas/shapeLook.ts`) [agent: claude-opus-5-6]
@@ -2141,7 +2148,7 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] Agent arrows meet triangles on their outline and run straight when shapes nearly line up [agent: claude-opus-5-6]
 - [x] Diagram faults found on the way: displaced sockets, off-centre words, decision words outside the diamond, guard on the arrow, slanted cross-lane arrows [agent: claude-opus-5-6]
 - [x] REQ-SHAPE-036..038, REQ-AGENT-087, REQ-DIAG-157, T276 [agent: claude-opus-5-6]
-- [x] Release v0.105.0 [agent: claude-opus-5-6]
+- [x] Release v0.106.0 (2026-12-31) [agent: claude-opus-5-6]
 
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.

@@ -167,7 +167,8 @@ control goes"; PowerScroll's selection toolbars in `src/components/toolbar/`.
 
 Where the apps differ:
 - PowerScroll: tools live in a left nav rail (48 px) and a bottom toolbar that
-  changes with the selection; same rule, different placement.
+  changes with the selection; same rule, different placement. On touch the bottom
+  toolbar is drawn 36 px high with 48 px targets and stays above the keyboard.
 - PowerBoard, PowerPlan: no contextual toolbar (cards and tasks edit in place).
 
 ## 6. Side panels fold, and remember it
