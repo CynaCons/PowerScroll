@@ -2112,13 +2112,19 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] site/family/: PowerFlow (hue #93329e, mark, card, band in the family diagram); hidden labels in the family bar no longer make phones scroll sideways [agent: claude-opus-5.6]
 - [x] REQ-SITE-007 and SRS_SITE purpose say nine tools; T200 counts nine [agent: claude-opus-5.6]
 
+### v0.103.2 — No web page joins as an agent
+**Goal:** Two blockers from the 2026-12-31 readiness assessment, which the owner asked to fix and release: a web page that reached the bridge port could act as an agent, and the MCP bundle carried two libraries with known vulnerabilities. No change to the app itself.
+- [x] The MCP server refuses other web pages, and no browser page can join as an agent (REQ-AGENT-082, powernote-mcp/test/origin.test.mjs) [agent: claude-opus-5-6]
+- [x] cross-spawn, ws and other MCP dependencies updated: npm audit reports 0 vulnerabilities [agent: claude-opus-5-6]
+- [x] powerscroll-mcp 0.74.1; release v0.103.2 (2026-12-31) so the bundle and MCP Registry entry move with it [agent: claude-opus-5-6]
+
 ### v0.104.0 — Agents draw live
 **Goal:** Owner request 2026-12-31: agents draw live into diagrams and the canvas; what they draw fades in, and shapes queue and appear one by one. Tried first on a private canvas; owner: "The new look and feel off the diagram tool is very good. This is what we want."
 - [x] Reveal queue: drawings are saved at once, only their look is held back and faded in step by step (`src/canvas/reveal.ts`) [agent: claude-opus-5-6]
 - [x] `draw` bridge command and MCP tool: shapes, arrows, text and ink, on the canvas or into a diagram, continued across calls (`src/bridge/drawCommand.ts`) [agent: claude-opus-5-6]
 - [x] `create_diagram_*` reveals a box with its words, then each arrow once both ends are there [agent: claude-opus-5-6]
 - [x] A drawing behaves as one thing: listed by `read_page`, moved with the blocks above it, movable and deletable by id [agent: claude-opus-5-6]
-- [x] REQ-AGENT-082..085, T273; powerscroll-mcp 0.75.0; the try-out panel stays out of the release (commit 14d363a on the thread's branch)
+- [x] REQ-AGENT-083..086, T273; powerscroll-mcp 0.75.0; the try-out panel stays out of the release (commit 14d363a on the thread's branch)
 - [ ] Release v0.104.0
 
 ## Future (Backlog)

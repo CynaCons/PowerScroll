@@ -18,7 +18,7 @@ import type { CanvasNode, ShapeNodeData } from '../types/data';
 /** Past this many waiting steps the pauses shrink, so a big drawing does not take minutes. */
 const MAX_BACKLOG = 40;
 
-/** How long one shape takes to fade in, and the pause before the next one starts. The feel the owner approved (REQ-AGENT-083). */
+/** How long one shape takes to fade in, and the pause before the next one starts. The feel the owner approved (REQ-AGENT-084). */
 const FADE_MS = 450;
 const GAP_MS = 220;
 

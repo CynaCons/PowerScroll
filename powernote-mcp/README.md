@@ -352,6 +352,7 @@ not a guarantee.
 | `POWERNOTE_BRIDGE_TIMEOUT_MS` | `10000` | How long to wait for the app to answer. |
 | `POWERNOTE_BRIDGE_SLOW_TIMEOUT_MS` | `120000` | Budget for the network-bound tools (`check_update`, `run_update`, `save_notebook`). |
 | `POWERNOTE_AGENT_NAME` | none (process listed as `unnamed-<id>`) | Your agent name: other agents see it in `LOCKED` errors and `bridge_status`, and it stands in for `me` on board tools. Never generated. |
+| `POWERNOTE_ALLOWED_ORIGINS` | none | Extra web origins the app may be served from, comma separated (`https://notes.example.com`). |
 | `POWERNOTE_LOCK_IDLE_MS` | `10000` | Idle grace before another agent may take the notebook. |
 | `POWERNOTE_LOCK_MAX_HOLD_MS` | `120000` | After this a holder yields, if anyone is waiting. |
 
@@ -359,10 +360,17 @@ If the port is taken the server says so on stderr rather than dying silently.
 
 ## Security
 
-The bridge has no authentication. Anything that can reach the port can edit the
-open notebook, so only enable it on a machine you control. It binds `127.0.0.1`
-and never `0.0.0.0`. A handshake token is the obvious next step if this ever
-runs somewhere shared.
+The bridge binds `127.0.0.1`, never `0.0.0.0`, and has no password: any program
+running on your machine can edit the open notebook, so only enable it on a machine
+you control.
+
+Websites are kept out by where the connection comes from. Only the app opened
+from disk, the hosted app and pages served from your own machine may connect, and
+no web page can connect as an agent and send commands. One gap is left: a browser
+reports a file from disk and a sandboxed frame on a website the same way, so such
+a frame could still pose as the open notebook. It would see what agents write until
+you reconnect the real one. Chrome also asks before a public website may reach
+your machine at all.
 
 ## One notebook at a time
 

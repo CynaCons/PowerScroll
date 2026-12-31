@@ -1,7 +1,7 @@
 /**
  * 273 — Live drawing: agents draw shape by shape
  *
- * Covers: REQ-AGENT-082, REQ-AGENT-083, REQ-AGENT-084, REQ-AGENT-085
+ * Covers: REQ-AGENT-083, REQ-AGENT-084, REQ-AGENT-085, REQ-AGENT-086
  */
 import { test, expect, type Page } from '@playwright/test';
 import { runBridge, runBridgeExpectingError, stubBridgeUrl, waitForCanvasReady } from '../helpers';

@@ -122,7 +122,7 @@ export function createBlockNode(
 }
 
 /**
- * A free drawing (`draw`, REQ-AGENT-085) has no frame. Its first shape stands in
+ * A free drawing (`draw`, REQ-AGENT-086) has no frame. Its first shape stands in
  * for one: that shape's id is the group id, exactly as a diagram frame's is, so
  * the rest of the drawing rides with it and its words are not page content.
  */
