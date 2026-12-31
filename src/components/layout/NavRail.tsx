@@ -1,6 +1,8 @@
+import { useRef } from 'react';
 import { Scroll, Library, Search, MousePointer2, Hand, Type, Pen, ImageIcon, Shapes, Settings, GanttChartSquare, Workflow } from 'lucide-react';
 import { useToolStore } from '../../stores/useToolStore';
 import { useSearchStore } from '../../stores/useSearchStore';
+import { useCutEdges } from '../../utils/useCutEdges';
 import './NavRail.css';
 
 interface NavRailProps {
@@ -19,6 +21,8 @@ export function NavRail({
 }: NavRailProps) {
   const activeTool = useToolStore((s) => s.activeTool);
   const setTool = useToolStore((s) => s.setTool);
+  const toolsRef = useRef<HTMLDivElement>(null);
+  const moreTools = useCutEdges(toolsRef, 'y');
   const searchOpen = useSearchStore((s) => s.open);
 
   return (
@@ -58,7 +62,7 @@ export function NavRail({
         </button>
       </div>
 
-      <div className="nav-rail__tools">
+      <div ref={toolsRef} className="nav-rail__tools" data-testid="nav-tools" data-more={moreTools}>
         <button
           className={`nav-rail__btn ${activeTool === 'select' ? 'nav-rail__btn--active' : ''}`}
           title="Select (V)"

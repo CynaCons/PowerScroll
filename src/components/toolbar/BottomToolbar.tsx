@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCutEdges } from '../../utils/useCutEdges';
 import { useToolStore } from '../../stores/useToolStore';
 import { useCanvasStore } from '../../stores/useCanvasStore';
 import { TextToolbar } from './TextToolbar';
@@ -39,27 +40,8 @@ function useKeyboardInset(): number {
 /** The scrolling strip that carries the bars; `data-more` says on which side controls are cut off. */
 function ToolbarStrip({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [more, setMore] = useState<'none' | 'start' | 'end' | 'both'>('none');
+  const more = useCutEdges(ref, 'x', children);
   const keyboardInset = useKeyboardInset();
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const update = () => {
-      const start = el.scrollLeft > 2;
-      const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
-      setMore(start && end ? 'both' : start ? 'start' : end ? 'end' : 'none');
-    };
-    update();
-    el.addEventListener('scroll', update, { passive: true });
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    for (const child of el.children) observer.observe(child);
-    return () => {
-      el.removeEventListener('scroll', update);
-      observer.disconnect();
-    };
-  }, [children]);
 
   return (
     <div

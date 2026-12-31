@@ -26,6 +26,32 @@
   gap: 4px;
   padding-top: 8px;
   flex: 1;
+  width: 100%;
+  /* On a screen shorter than the rail (a phone held sideways) the tools scroll
+     and the notes buttons and Settings keep their place (REQ-TOOL-015). */
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.nav-rail__tools::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-rail__tools[data-more='end'] {
+  mask-image: linear-gradient(to top, transparent, #000 28px);
+}
+.nav-rail__tools[data-more='start'] {
+  mask-image: linear-gradient(to bottom, transparent, #000 28px);
+}
+.nav-rail__tools[data-more='both'] {
+  mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
+.nav-rail__top,
+.nav-rail__bottom,
+.nav-rail__btn {
+  flex-shrink: 0;
 }
 
 .nav-rail__bottom {
