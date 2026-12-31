@@ -14,7 +14,7 @@ the live services before a new release.
 | Application release | `v0.103.1`, published 2026-12-18 (release.yml dispatch, tag created by Actions), non-draft, latest; app reports `0.103.1` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.103.1) |
 | GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `47a0355` (run 50225998809 succeeded 2026-12-18, PR #85: richer demo notebook with Product brief, Incident review, SVG diagrams and a plan with subtasks, on top of PR #86's busy Lanes board); live HTML not fetched (cloud proxy) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
 | npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.74.0 (0.74.0 adds batch forms: `card_get` `cards`, `card_batch`, `get_block` `blockIds`; 0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
-| Official MCP Registry | `io.github.CynaCons/powerscroll@0.67.1`, active (re-checked 2026-10-28). 0.71.0 waits for npm (Registry validation queries npm) | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
+| Official MCP Registry | `io.github.CynaCons/powerscroll@0.74.0`, active, latest, published 2026-12-31 (mcp-registry.yml run 52933103355). It points at `powerscroll.mcpb` on release `v0.103.1`, so it no longer waits for npm | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
 
 The surfaces diverge on purpose at this snapshot: the app ships the board UI
 and its bridge commands, but agents only get the board tools once
@@ -32,6 +32,7 @@ digest equals the committed and locally tested `dist-template/index.html`):
 | `PowerScroll.html` | 3,237,508 bytes | `058b77e1dc15551c5bb544987eb261a9f03f60a6f49c50cb45f2c8d74e1078c8` | Primary self-contained notebook application |
 | `PowerNote.html` | 3,237,508 bytes | `058b77e1dc15551c5bb544987eb261a9f03f60a6f49c50cb45f2c8d74e1078c8` | Byte-identical compatibility alias for legacy updates |
 | `powerscroll-mcp.tgz` | 35,577 bytes | `2d97dd5ed18677d99070728fbbbc8578a4578a8b8c16c9d660f2b55415cf2481` | MCP package snapshot, version `0.74.0` (batch tools); not on npm yet (npm serves `0.67.1`) |
+| `powerscroll.mcpb` | 4,018,334 bytes | `df2cb72c81a766af3603e512112035e2f9fd1571583ec3b18508038fc7f8540c` | MCP bundle the MCP Registry entry points at, version `0.74.0`; added to the release 2026-12-31. Never replace it: the entry holds this hash |
 
 ## Site update after v0.103.1 (no app release)
 
@@ -823,7 +824,7 @@ npx -y powerscroll-mcp
 ```
 
 The npm package hosts the executable. The official MCP Registry hosts discovery
-metadata that points to that exact npm version. A GitHub release attachment is
+metadata that points to the `powerscroll.mcpb` bundle on the GitHub release. A GitHub release attachment is
 also retained as a transparent fallback, but it can trail an MCP-only patch and
 must not be described as the npm latest version without verification.
 
