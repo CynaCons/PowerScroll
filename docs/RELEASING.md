@@ -171,3 +171,15 @@ dispatch. It must:
 - verify both public APIs and write a useful workflow summary;
 - avoid long-lived repository secrets and avoid rerunning the full Playwright
   campaign inside the publishing job.
+
+## MCP Registry
+
+`.github/workflows/mcp-registry.yml` runs after every release. It packs the MCP server as `powerscroll.mcpb`
+(`mcpb/`), starts it from the bundle to check that it answers, attaches it to the GitHub Release and
+lists that version on the [MCP Registry](https://registry.modelcontextprotocol.io) as
+`io.github.CynaCons/powerscroll`. No npm or PyPI account is involved. `powernote-mcp/server.json` holds the name, title and
+description; the workflow fills in the version, the bundle's URL and its SHA-256.
+
+For a release that exists already, run the workflow by hand with its tag. `publish=false` only builds
+and tests. A registry version can't be changed once published: fix a mistake with a new version.
+`mcpb/bundle.mjs` is the same file in every Power tools repository.

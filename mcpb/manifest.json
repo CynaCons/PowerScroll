@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "powerscroll",
+  "display_name": "PowerScroll",
+  "version": "0.0.0",
+  "description": "Read and edit a live PowerScroll notebook: notes, diagrams, plans and agent boards",
+  "long_description": "PowerScroll is an offline-first visual notebook in a single HTML file. This server connects your agent to the notebook open in your browser. Download PowerScroll.html from https://github.com/CynaCons/PowerScroll/releases/latest, open it and turn on the agent bridge in Settings.",
+  "author": {
+    "name": "CynaCons",
+    "url": "https://github.com/CynaCons"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CynaCons/PowerScroll"
+  },
+  "homepage": "https://cynacons.github.io/PowerScroll/",
+  "documentation": "https://github.com/CynaCons/PowerScroll#readme",
+  "support": "https://github.com/CynaCons/PowerScroll/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server.js"
+      ]
+    }
+  },
+  "tools_generated": true,
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20"
+    }
+  }
+}
