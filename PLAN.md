@@ -2131,7 +2131,7 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 **Goal:** Owner feedback 2026-12-31, after trying both styles: "Actually I preferred the second setting" (Trace lines).
 - [x] Lines, arrows and ink run from start to end when an agent draws; shapes and text still fade in; same timing (REQ-AGENT-084, T273) [agent: claude-opus-5-6]
 - [x] powerscroll-mcp 0.75.1: the `draw` description says so [agent: claude-opus-5-6]
-- [ ] Release v0.104.1
+- [x] Release v0.104.1 (2026-12-31) [agent: claude-opus-5-6]
 
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
