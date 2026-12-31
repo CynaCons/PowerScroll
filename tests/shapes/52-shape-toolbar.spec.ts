@@ -67,9 +67,9 @@ test.describe('52 - Shape Toolbar (REQ-SHAPE-004..007, 012)', () => {
     });
 
     expect(shapeOptions.shapeType).toBe('rect');
-    expect(shapeOptions.fill).toBe('transparent');
-    expect(shapeOptions.stroke).toBe('#1a1a1a');
-    expect(shapeOptions.strokeWidth).toBe(2);
+    expect(shapeOptions.fill).toBe('#EFF3F7');
+    expect(shapeOptions.stroke).toBe('#8696A5');
+    expect(shapeOptions.strokeWidth).toBe(1.5);
     expect(shapeOptions.strokeDash).toEqual([]);
   });
 

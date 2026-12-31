@@ -11,19 +11,12 @@ import { useDrawStore } from '../stores/useDrawStore';
 import { fixedPointFor, type Point } from '../utils/arrowBinding';
 import { generateId } from '../utils/ids';
 import { FRAME_PAD, FRAME_TITLE_H } from '../diagram/canvasOps';
-import { INK, MUTED, TINT } from '../diagram/tokens';
+import { INK, LINE_PALETTE, MUTED, PALETTE, STROKE_ENTITY } from '../diagram/tokens';
+import { cornerRadiusFor, labelInk, polygonPoints } from '../canvas/shapeLook';
 import { MARKDOWN_PADDING } from '../utils/renderMarkdown';
 import { blockHeight, leadsDrawing, occupied } from './blocks';
 import { BridgeCommandError, type DrawResult } from './protocol';
 
-const PALETTE: Record<string, { fill: string; stroke: string }> = {
-  ink: { fill: TINT, stroke: INK },
-  blue: { fill: '#E3EEFB', stroke: '#1F5FA8' },
-  green: { fill: '#E2F3E8', stroke: '#22704A' },
-  amber: { fill: '#FCF0D6', stroke: '#8A5A0B' },
-  red: { fill: '#FBE6E3', stroke: '#A8352A' },
-  violet: { fill: '#ECE8FA', stroke: '#5B45A8' },
-};
 const SOLID = ['rect', 'circle', 'diamond', 'triangle'];
 const KINDS = [...SOLID, 'arrow', 'line', 'text', 'ink'];
 const MAX_ITEMS = 200;
@@ -59,10 +52,15 @@ function num(item: Item, key: string, index: number, fallback?: number): number 
 
 const str = (item: Item, key: string) => (typeof item[key] === 'string' ? (item[key] as string) : undefined);
 
-function colours(item: Item, index: number): { fill: string; stroke: string } {
+interface Colours { fill: string; stroke: string; line: string; words: string }
+
+/** A named colour in the shade each kind of mark needs; a hex is used exactly as given. */
+function colours(item: Item, index: number): Colours {
   const name = str(item, 'color') ?? 'ink';
-  if (/^#[0-9a-f]{6}$/i.test(name)) return { fill: 'transparent', stroke: name };
-  return PALETTE[name] ?? bad(index, `unknown color "${name}". Use ${Object.keys(PALETTE).join(', ')} or #rrggbb.`);
+  if (/^#[0-9a-f]{6}$/i.test(name)) return { fill: 'transparent', stroke: name, line: name, words: name };
+  if (!Object.keys(PALETTE).includes(name)) bad(index, `unknown color "${name}". Use ${Object.keys(PALETTE).join(', ')} or #rrggbb.`);
+  const pair = PALETTE[name as keyof typeof PALETTE];
+  return { ...pair, line: LINE_PALETTE[name as keyof typeof PALETTE], words: name === 'ink' ? INK : labelInk('transparent', pair.stroke) };
 }
 
 let ruler: CanvasRenderingContext2D | null = null;
@@ -79,22 +77,40 @@ function textNode(x: number, y: number, text: string, size: number, bold: boolea
   return { id: generateId(), type: 'text', x, y, width: w, height: blockHeight(text, w, data), layer: 5, data };
 }
 
-/** Where a line from this shape's centre towards `to` leaves its outline. */
-function edgeTowards(node: CanvasNode, to: Point): Point {
-  const hw = node.width / 2;
-  const hh = node.height / 2;
-  const c = { x: node.x + hw, y: node.y + hh };
-  const dx = to.x - c.x;
-  const dy = to.y - c.y;
-  if (dx === 0 && dy === 0) return c;
+/** Where the ray from `from` (inside the shape) along `dir` leaves the shape's outline. */
+function edgeFrom(node: CanvasNode, from: Point, dir: Point): Point {
+  if (dir.x === 0 && dir.y === 0) return from;
+  const { x, y, width: w, height: h } = node;
   const kind = node.type === 'shape' ? (node.data as ShapeNodeData).shapeType : 'rect';
-  const t = kind === 'circle'
-    ? 1 / Math.hypot(dx / hw, dy / hh)
-    : kind === 'diamond'
-      ? 1 / (Math.abs(dx) / hw + Math.abs(dy) / hh)
-      : 1 / Math.max(Math.abs(dx) / hw, Math.abs(dy) / hh);
-  return { x: c.x + dx * t, y: c.y + dy * t };
+  if (kind === 'circle') {
+    const px = (from.x - x - w / 2) / (w / 2);
+    const py = (from.y - y - h / 2) / (h / 2);
+    const dx = dir.x / (w / 2);
+    const dy = dir.y / (h / 2);
+    const a = dx * dx + dy * dy;
+    const b = px * dx + py * dy;
+    const t = (-b + Math.sqrt(Math.max(0, b * b - a * (px * px + py * py - 1)))) / a;
+    return { x: from.x + dir.x * t, y: from.y + dir.y * t };
+  }
+  const corners = kind === 'diamond' || kind === 'triangle' ? polygonPoints(kind, w, h) : [[0, 0], [w, 0], [w, h], [0, h]];
+  let far = 0;
+  corners.forEach(([ax, ay], i) => {
+    const [bx, by] = corners[(i + 1) % corners.length];
+    const ex = bx - ax;
+    const ey = by - ay;
+    const cross = dir.x * ey - dir.y * ex;
+    if (cross === 0) return;
+    const qx = x + ax - from.x;
+    const qy = y + ay - from.y;
+    const t = (qx * ey - qy * ex) / cross;
+    const u = (qx * dir.y - qy * dir.x) / cross;
+    if (u >= -1e-9 && u <= 1 + 1e-9) far = Math.max(far, t);
+  });
+  return { x: from.x + dir.x * far, y: from.y + dir.y * far };
 }
+
+/** Centres this close to level (or plumb) get a straight arrow instead of a slightly tilted one. */
+const NEARLY_STRAIGHT = 12;
 
 export interface DrawOutcome {
   result: Omit<DrawResult, 'sectionId' | 'pageId'>;
@@ -139,7 +155,7 @@ export function drawItems(rawItems: unknown, drawingId: string | undefined, free
     const item = raw as Item;
     const kind = str(item, 'kind') ?? '';
     if (!KINDS.includes(kind)) bad(index, `"kind" must be one of ${KINDS.join(', ')}`);
-    const { fill, stroke } = colours(item, index);
+    const { fill, stroke, line, words } = colours(item, index);
     const label = str(item, 'label');
     const step: string[] = [];
 
@@ -151,8 +167,8 @@ export function drawItems(rawItems: unknown, drawingId: string | undefined, free
         id: generateId(), type: 'shape', layer: 3, width, height,
         x: origin.x + num(item, 'x', index), y: origin.y + num(item, 'y', index),
         data: {
-          shapeType: kind as ShapeType, fill, stroke, strokeWidth: 1.6,
-          strokeDash: item.dashed ? [5, 4] : [], cornerRadius: kind === 'rect' ? 6 : 0,
+          shapeType: kind as ShapeType, fill, stroke, strokeWidth: STROKE_ENTITY,
+          strokeDash: item.dashed ? [5, 4] : [], cornerRadius: cornerRadiusFor(kind as ShapeType),
           ...(label ? { label: { text: label, fontSize: num(item, 'size', index, 14) } } : {}),
         },
       }));
@@ -160,7 +176,7 @@ export function drawItems(rawItems: unknown, drawingId: string | undefined, free
       const text = str(item, 'text') ?? label ?? bad(index, '"text" is missing');
       step.push(add(textNode(
         origin.x + num(item, 'x', index), origin.y + num(item, 'y', index),
-        text, num(item, 'size', index, 14), item.bold === true, stroke,
+        text, num(item, 'size', index, 14), item.bold === true, words,
         item.w === undefined ? undefined : num(item, 'w', index),
       )));
     } else if (kind === 'ink') {
@@ -170,7 +186,7 @@ export function drawItems(rawItems: unknown, drawingId: string | undefined, free
       }
       const id = generateId();
       strokes.push({
-        id, groupId, color: stroke, strokeWidth: num(item, 'width', index, 3),
+        id, groupId, color: line, strokeWidth: num(item, 'width', index, 3),
         points: (points as number[][]).flatMap(([x, y]) => [origin.x + x, origin.y + y]),
       });
       step.push(id);
@@ -179,15 +195,26 @@ export function drawItems(rawItems: unknown, drawingId: string | undefined, free
       const to = str(item, 'to');
       const start = from ? find(from, index) : null;
       const end = to ? find(to, index) : null;
-      const middle = (n: CanvasNode) => ({ x: n.x + n.width / 2, y: n.y + n.height / 2 });
+      const middle = (n: CanvasNode) => ({
+        x: n.x + n.width / 2,
+        // A triangle's middle is where its weight and its label sit, not half its height.
+        y: n.y + n.height * ((n.data as ShapeNodeData).shapeType === 'triangle' ? 2 / 3 : 1 / 2),
+      });
       const a0 = start ? middle(start) : { x: origin.x + num(item, 'x', index), y: origin.y + num(item, 'y', index) };
       const b0 = end ? middle(end) : { x: origin.x + num(item, 'x2', index), y: origin.y + num(item, 'y2', index) };
-      const a = start ? edgeTowards(start, b0) : a0;
-      const b = end ? edgeTowards(end, a0) : b0;
+      if (start && end) {
+        for (const axis of ['x', 'y'] as const) {
+          const off = Math.abs(a0[axis] - b0[axis]);
+          const span = Math.min(...[start, end].map((n) => (axis === 'x' ? n.width : n.height)));
+          if (off > 0 && off <= Math.min(NEARLY_STRAIGHT, span / 4)) a0[axis] = b0[axis] = (a0[axis] + b0[axis]) / 2;
+        }
+      }
+      const a = start ? edgeFrom(start, a0, { x: b0.x - a0.x, y: b0.y - a0.y }) : a0;
+      const b = end ? edgeFrom(end, b0, { x: a0.x - b0.x, y: a0.y - b0.y }) : b0;
       step.push(add({
         id: generateId(), type: 'shape', layer: 4, x: a.x, y: a.y, width: b.x - a.x, height: b.y - a.y,
         data: {
-          shapeType: kind as ShapeType, fill: 'transparent', stroke, strokeWidth: 1.6, strokeDash: item.dashed ? [5, 4] : [],
+          shapeType: kind as ShapeType, fill: 'transparent', stroke: line, strokeWidth: STROKE_ENTITY, strokeDash: item.dashed ? [5, 4] : [],
           startBinding: start ? { elementId: start.id, fixedPoint: fixedPointFor(start, a) } : null,
           endBinding: end ? { elementId: end.id, fixedPoint: fixedPointFor(end, b) } : null,
         },

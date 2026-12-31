@@ -97,7 +97,7 @@ test.describe('205 - Shape preview while dragging (REQ-SHAPE-035)', () => {
 
     // This point is inside the selected text block's blue background. The
     // preview stroke must therefore be in the final composited image.
-    expectPreviewStroke(await screenshotPixel(page, Math.round(box.x + 144), Math.round(box.y + 160)));
+    expectPreviewStroke(await screenshotPixel(page, Math.round(box.x + 155), Math.round(box.y + 160)));
   });
 
   test('ellipse and arrow previews are visible mid-drag, with an arrowhead', async ({ page }) => {
@@ -123,9 +123,9 @@ test.describe('205 - Shape preview while dragging (REQ-SHAPE-035)', () => {
       stores.tool.getState().setShapeOptions({ shapeType: 'arrow' });
     });
 
-    box = await startDrag(canvas, { x: 150, y: 240 }, { x: 330, y: 240 });
+    box = await startDrag(canvas, { x: 150, y: 340 }, { x: 330, y: 340 });
     // This is above the shaft, inside the head at the arrow endpoint. A Line
     // preview would leave it untouched.
-    expectPreviewStroke(await screenshotPixel(page, Math.round(box.x + 322), Math.round(box.y + 244)));
+    expectPreviewStroke(await screenshotPixel(page, Math.round(box.x + 319), Math.round(box.y + 343)));
   });
 });

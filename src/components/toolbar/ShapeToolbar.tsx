@@ -1,6 +1,7 @@
 import { Ban } from 'lucide-react';
 import type { ShapeOptions, ShapeType } from '../../types/data';
 import { useToolStore } from '../../stores/useToolStore';
+import { PALETTE } from '../../diagram/tokens';
 import { ColorPopover } from './ColorPopover';
 import { SizePopover } from './SizePopover';
 import { OpacitySlider } from './OpacitySlider';
@@ -56,7 +57,7 @@ export function ShapeToolbar({ options, onChange, hasSelectedShape: _hasSelected
       {/* Fill toggle + color */}
       <button
         className={`text-toolbar__btn ${!hasFill ? 'text-toolbar__btn--active' : ''}`}
-        onClick={() => onChange({ fill: hasFill ? 'transparent' : '#dbeafe' })}
+        onClick={() => onChange({ fill: hasFill ? 'transparent' : PALETTE.blue.fill })}
         title={hasFill ? 'Remove fill' : 'Add fill'}
         data-testid="shape-fill-toggle"
       >

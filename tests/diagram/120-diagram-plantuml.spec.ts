@@ -98,7 +98,7 @@ test.describe('120 - PlantUML diagrams (REQ-DIAG-013, REQ-DIAG-057)', () => {
     // The container is the widest rect and must not carry the tint.
     const widest = rects.reduce((a: any, b: any) => (b.width > a.width ? b : a));
     expect(widest.data.fill).toBe('#FFFFFF');
-    expect(rects.some((r: any) => r.data.fill === '#EEF1F0')).toBe(true);
+    expect(rects.some((r: any) => r.data.fill === '#EFF3F7')).toBe(true);
     // UML node boxes are rounded, which needs the cornerRadius field.
     expect(rects.some((r: any) => (r.data.cornerRadius ?? 0) > 0)).toBe(true);
   });

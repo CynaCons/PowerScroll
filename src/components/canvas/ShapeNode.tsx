@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Group, Rect, Ellipse, Line, Arrow, Circle, Arc, Text } from 'react-konva';
+import { Group, Rect, Ellipse, Line, Shape, Circle, Arc, Text } from 'react-konva';
 import type Konva from 'konva';
 import type { CanvasNode, ShapeNodeData } from '../../types/data';
 import { useCanvasStore } from '../../stores/useCanvasStore';
 import { useToolStore } from '../../stores/useToolStore';
 import { useGroupStore } from '../../stores/useGroupStore';
+import { ARROW_GAP, arrowPath, labelInk, polygonPoints, roundedPolygon } from '../../canvas/shapeLook';
 import { useDrawStore } from '../../stores/useDrawStore';
 import { isNodeInteractive } from '../../utils/toolConfig';
 import { generateId } from '../../utils/ids';
@@ -270,9 +271,11 @@ export function ShapeNode({ node, isSelected, onSelect, stageScale, onSnapChange
       )}
 
       {data.shapeType === 'triangle' && (
-        <Line
-          points={[w / 2, 0, w, h, 0, h]}
-          closed
+        <Shape
+          sceneFunc={roundedPolygon(polygonPoints('triangle', w, h), data.cornerRadius ?? 0)}
+          width={w}
+          height={h}
+          lineJoin="round"
           fill={fill}
           stroke={stroke}
           strokeWidth={strokeWidth}
@@ -282,9 +285,11 @@ export function ShapeNode({ node, isSelected, onSelect, stageScale, onSnapChange
       )}
 
       {data.shapeType === 'diamond' && (
-        <Line
-          points={[w / 2, 0, w, h / 2, w / 2, h, 0, h / 2]}
-          closed
+        <Shape
+          sceneFunc={roundedPolygon(polygonPoints('diamond', w, h), data.cornerRadius ?? 0)}
+          width={w}
+          height={h}
+          lineJoin="round"
           fill={fill}
           stroke={stroke}
           strokeWidth={strokeWidth}
@@ -294,14 +299,10 @@ export function ShapeNode({ node, isSelected, onSelect, stageScale, onSnapChange
       )}
 
       {data.shapeType === 'arrow' && (
-        <Arrow
-          points={[0, 0, w, h]}
+        <Shape
+          name="shape-arrow"
+          sceneFunc={arrowPath(w, h, strokeWidth, dash, data.startBinding ? ARROW_GAP : 0, data.endBinding ? ARROW_GAP : 0)}
           stroke={stroke}
-          strokeWidth={strokeWidth}
-          dash={dash}
-          fill={stroke}
-          pointerLength={Math.max(8, strokeWidth * 3)}
-          pointerWidth={Math.max(6, strokeWidth * 2.5)}
           listening={false}
         />
       )}
@@ -329,7 +330,8 @@ export function ShapeNode({ node, isSelected, onSelect, stageScale, onSnapChange
           text={data.label.text}
           fontSize={shapeLabelFontSize(data)}
           fontFamily={defaultTextOptions.fontFamily}
-          fill={stroke}
+          fontStyle="500"
+          fill={labelInk(data.fill, stroke)}
           align="center"
           verticalAlign="middle"
           wrap="word"

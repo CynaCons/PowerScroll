@@ -1,3 +1,4 @@
+import { PALETTE, STROKE_ENTITY } from '../diagram/tokens';
 import type {
   WorkspaceData,
   WorkspaceSettings,
@@ -76,9 +77,8 @@ export const defaultTextOptions: TextOptions = {
 
 export const defaultShapeOptions: ShapeOptions = {
   shapeType: 'rect',
-  fill: 'transparent',
-  stroke: '#1a1a1a',
-  strokeWidth: 2,
+  ...PALETTE.ink,
+  strokeWidth: STROKE_ENTITY,
   strokeDash: [],
   opacity: 1,
 };

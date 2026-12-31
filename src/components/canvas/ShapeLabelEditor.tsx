@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Html } from 'react-konva-utils';
 import Konva from 'konva';
 import type { CanvasNode, ShapeNodeData } from '../../types/data';
+import { labelInk } from '../../canvas/shapeLook';
 import { defaultTextOptions } from '../../utils/defaults';
 
 export interface ShapeLabelBox {
@@ -37,6 +38,7 @@ export function measureShapeLabelHeight(text: string, width: number, data: Shape
     width: Math.max(1, width),
     fontSize: shapeLabelFontSize(data),
     fontFamily: defaultTextOptions.fontFamily,
+    fontStyle: '500',
     wrap: 'word',
     lineHeight: 1.2,
   }).height();
@@ -106,11 +108,11 @@ export function ShapeLabelEditor({ node, onFinish, onCancel }: ShapeLabelEditorP
           overflow: 'auto',
           boxSizing: 'border-box',
           background: 'transparent',
-          color: data.stroke,
+          color: labelInk(data.fill, data.stroke),
           fontSize: shapeLabelFontSize(data),
           fontFamily: defaultTextOptions.fontFamily,
           fontStyle: 'normal',
-          fontWeight: 'normal',
+          fontWeight: 500,
           lineHeight: '1.2',
           textAlign: 'center',
           whiteSpace: 'pre-wrap',

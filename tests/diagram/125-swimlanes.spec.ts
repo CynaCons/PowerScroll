@@ -123,8 +123,8 @@ stop`);
     expect(labels).toContain('Cloud');
     expect(labels).toContain('sample burst');
 
-    // A decision is a square turned 45 degrees, which needs the rotation field.
-    const diamonds = members.filter((n: any) => n.type === 'shape' && n.data.rotation === 45);
+    // A decision is a diamond wide enough for its words (REQ-DIAG-156).
+    const diamonds = members.filter((n: any) => n.type === 'shape' && n.data.shapeType === 'diamond');
     expect(diamonds.length).toBeGreaterThan(0);
   });
 

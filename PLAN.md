@@ -2127,6 +2127,16 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] REQ-AGENT-083..086, T273; powerscroll-mcp 0.75.0; the try-out panel stays out of the release (commit 14d363a on the thread's branch)
 - [x] Release v0.104.0 (2026-12-31) [agent: claude-opus-5-6]
 
+### v0.105.0 — New default look for shapes
+**Goal:** Owner request 2026-12-31: "our default shapes are not very nice at all. Should rework the visuals a bit." He leaves the visual design to the agent. Three looks were tried in the running app (soft tints, solid colour, white cards); soft tints chosen.
+- [x] Soft tint, thin outline, rounded corners, dark words; one palette for hand, agent and diagram shapes (`src/diagram/tokens.ts`) [agent: claude-opus-5-6]
+- [x] Rounded triangles and diamonds, slim arrowheads, a gap before the target (`src/canvas/shapeLook.ts`) [agent: claude-opus-5-6]
+- [x] No fill when a default shape is drawn over an image or around other shapes [agent: claude-opus-5-6]
+- [x] Agent arrows meet triangles on their outline and run straight when shapes nearly line up [agent: claude-opus-5-6]
+- [x] Diagram faults found on the way: displaced sockets, off-centre words, decision words outside the diamond, guard on the arrow, slanted cross-lane arrows [agent: claude-opus-5-6]
+- [x] REQ-SHAPE-036..038, REQ-AGENT-087, REQ-DIAG-157, T276 [agent: claude-opus-5-6]
+- [x] Release v0.105.0 [agent: claude-opus-5-6]
+
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
 
