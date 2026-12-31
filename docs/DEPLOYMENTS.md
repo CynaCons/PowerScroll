@@ -4,17 +4,17 @@ This file records externally observed deployment state. Update it after every
 release or distribution change. It is a ledger, not a substitute for querying
 the live services before a new release.
 
-**Last verified:** 2026-12-31, after v0.103.2
+**Last verified:** 2026-12-31, after v0.104.0
 
 ## Current public state
 
 | Surface | Deployed state | Verification |
 |---|---|---|
-| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.103.2` at `f8a53a1` | [Repository](https://github.com/CynaCons/PowerScroll) |
-| Application release | `v0.103.2`, published 2026-12-31 (release.yml dispatch, tag created by Actions), non-draft, latest; app reports `0.103.2` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.103.2) |
-| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `47a0355` (run 50225998809 succeeded 2026-12-18, PR #85: richer demo notebook with Product brief, Incident review, SVG diagrams and a plan with subtasks, on top of PR #86's busy Lanes board); live HTML not fetched (cloud proxy) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
-| npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.74.1 (0.74.1 refuses web pages; 0.74.0 adds batch forms: `card_get` `cards`, `card_batch`, `get_block` `blockIds`; 0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
-| Official MCP Registry | `io.github.CynaCons/powerscroll@0.74.1`, active, latest, published 2026-12-31 (by the v0.103.2 release run 52956909146). It points at `powerscroll.mcpb` on release `v0.103.2` | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
+| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.104.0` at `7de0add` | [Repository](https://github.com/CynaCons/PowerScroll) |
+| Application release | `v0.104.0`, published 2026-12-31 (release.yml dispatch, tag created by Actions), non-draft, latest; app reports `0.104.0` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.104.0) |
+| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `7de0add` (run 52957513043 succeeded 2026-12-31, v0.104.0; the demo is still PR #85's richer demo notebook with Product brief, Incident review, SVG diagrams and a plan with subtasks, on top of PR #86's busy Lanes board); live HTML not fetched (cloud proxy) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
+| npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.75.0 (0.75.0 adds `draw`; 0.74.1 refuses web pages; 0.74.0 adds batch forms: `card_get` `cards`, `card_batch`, `get_block` `blockIds`; 0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
+| Official MCP Registry | `io.github.CynaCons/powerscroll@0.75.0`, active, latest, published 2026-12-31 (by the v0.104.0 release run 52957532326). It points at `powerscroll.mcpb` on release `v0.104.0` | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
 
 The surfaces diverge on purpose at this snapshot: the app ships the board UI
 and its bridge commands, but agents only get the board tools once
@@ -24,15 +24,29 @@ them, and the release carries the 0.70.0 tarball as an asset.
 
 ## GitHub release assets
 
-The `v0.103.2` release contains (digests reported by the GitHub API; the HTML
+The `v0.104.0` release contains (digests reported by the GitHub API; the HTML
 digest equals the committed and locally tested `dist-template/index.html`):
 
 | Asset | Size | SHA-256 | Meaning |
 |---|---:|---|---|
-| `PowerScroll.html` | 3,237,508 bytes | `10fbd577f9b0e5fcbfdda393134e1347693971129dcbc51aed49a160b5df2678` | Primary self-contained notebook application |
-| `PowerNote.html` | 3,237,508 bytes | `10fbd577f9b0e5fcbfdda393134e1347693971129dcbc51aed49a160b5df2678` | Byte-identical compatibility alias for legacy updates |
-| `powerscroll-mcp.tgz` | 36,406 bytes | `bb27d39fdf95c899e8b809732b589190a72ae4bae76aa25b357f3b4159608eb6` | MCP package snapshot, version `0.74.1`; not on npm yet (npm serves `0.67.1`) |
-| `powerscroll.mcpb` | 4,054,847 bytes | `677d9a859f6a05c2a3ead951388d537b80bc572ac7689d1c0839e8f83c5ac31b` | MCP bundle the MCP Registry entry points at, version `0.74.1`. Never replace it: the entry holds this hash |
+| `PowerScroll.html` | 3,246,621 bytes | `8dace376662a2e033b103c59f2c3e56e1ffcf0b2c1ba15ccae259d635967b2a3` | Primary self-contained notebook application |
+| `PowerNote.html` | 3,246,621 bytes | `8dace376662a2e033b103c59f2c3e56e1ffcf0b2c1ba15ccae259d635967b2a3` | Byte-identical compatibility alias for legacy updates |
+| `powerscroll-mcp.tgz` | 38,038 bytes | `9c8155b93eabbe89b896f948b7a1a3f91482e77f87cb31d2c9deec795af94692` | MCP package snapshot, version `0.75.0`; not on npm yet (npm serves `0.67.1`) |
+| `powerscroll.mcpb` | 4,056,552 bytes | `cf47a4388d40897639c9e02cee08ba704d447088067d4fbdd7b6a5b02f63efe7` | MCP bundle the MCP Registry entry points at, version `0.75.0`. Never replace it: the entry holds this hash |
+
+## Verified for v0.104.0
+
+- Owner request 2026-12-31: agents draw live into diagrams and the canvas,
+  shape by shape; approved on a private canvas first. New `draw` command and
+  tool, and `create_diagram_*` builds up in order (REQ-AGENT-083..086, T273).
+  PR #96 merged at `7de0add`; release.yml dispatch run 52957532326, whose MCP
+  Registry job published 0.75.0.
+- Release HTML digest equals the committed `dist-template/index.html`; the
+  Registry entry holds the digest of the released `powerscroll.mcpb`.
+- Full campaign 1,113/1,113 before merging v0.103.2 into the branch; the built
+  template was unchanged by that merge. After it: agent tests 135/135, MCP
+  tests 20/20, bridge test, typecheck and lint passed. CI passed.
+- Showcase: https://claude.ai/artifact/1dCC83hxUoaGKiv1NAmFgC
 
 ## Verified for v0.103.2
 

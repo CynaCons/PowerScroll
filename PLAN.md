@@ -2125,7 +2125,7 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] `create_diagram_*` reveals a box with its words, then each arrow once both ends are there [agent: claude-opus-5-6]
 - [x] A drawing behaves as one thing: listed by `read_page`, moved with the blocks above it, movable and deletable by id [agent: claude-opus-5-6]
 - [x] REQ-AGENT-083..086, T273; powerscroll-mcp 0.75.0; the try-out panel stays out of the release (commit 14d363a on the thread's branch)
-- [ ] Release v0.104.0
+- [x] Release v0.104.0 (2026-12-31) [agent: claude-opus-5-6]
 
 ## Future (Backlog)
 > Not yet planned — will be prioritized when earlier iterations are complete. Paid tier moved to `docs/VISION.md`.
