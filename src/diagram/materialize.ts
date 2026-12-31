@@ -21,8 +21,10 @@ import {
   FONT_NAME,
   FONT_STEREO,
   INK,
+  LINK,
   MUTED,
   FAINT,
+  PALETTE,
   PAPER,
   RADIUS_CONTAINER,
   RADIUS_ENTITY,
@@ -31,7 +33,6 @@ import {
   STROKE_CONTAINER,
   STROKE_ENTITY,
   STROKE_LINK,
-  TINT,
 } from './tokens';
 import { isPort } from './types';
 import type { Box, DiagramEntity, DiagramPort, DiagramSpec, LayoutResult, MeasureText } from './types';
@@ -67,8 +68,8 @@ function shape(e: Emitter, box: Box, layer: number, data: ShapeNodeData): void {
 }
 
 /**
- * Centres a text run on (cx, cy). The node is sized to its measured width so the
- * markdown box does not stretch past the text and break the centring.
+ * Centres a text run on (cx, cy). The words start at the box's left padding, so
+ * the box is placed from there and its spare width hangs off the right.
  */
 function label(
   e: Emitter,
@@ -95,7 +96,7 @@ function label(
   e.nodes.push({
     id: generateId(),
     type: 'text',
-    x: cx - width / 2 + e.offsetX,
+    x: cx - measured / 2 - MARKDOWN_PADDING + e.offsetX,
     y: cy - height / 2 + e.offsetY,
     width,
     height,
@@ -124,7 +125,7 @@ function line(
     data: {
       shapeType: arrow ? 'arrow' : 'line',
       fill: 'transparent',
-      stroke: INK,
+      stroke: LINK,
       strokeWidth: STROKE_LINK,
       strokeDash: dashed ? [5, 4] : [],
     },
@@ -141,8 +142,8 @@ function emitEntity(e: Emitter, entity: DiagramEntity, boxes: Map<string, Box>):
     shape(e, box, isContainer ? LAYER_CONTAINER : LAYER_ENTITY, {
       shapeType: 'rect',
       // Containers recede to paper so their children keep the tint and stay the figure.
-      fill: isContainer || entity.shape === 'interface' ? PAPER : TINT,
-      stroke: isContainer ? RULE : INK,
+      fill: isContainer || entity.shape === 'interface' ? PAPER : PALETTE.ink.fill,
+      stroke: isContainer ? RULE : PALETTE.ink.stroke,
       strokeWidth: isContainer ? STROKE_CONTAINER : STROKE_ENTITY,
       strokeDash: [],
       cornerRadius: isContainer ? RADIUS_CONTAINER : RADIUS_ENTITY,
@@ -167,7 +168,7 @@ function emitEntity(e: Emitter, entity: DiagramEntity, boxes: Map<string, Box>):
     label(e, box.x + box.width / 2, box.y + box.height / 2, entity.label, FONT_LABEL, false, MUTED);
   } else {
     const cx = box.x + box.width / 2;
-    label(e, cx, box.y + 20, stereotype, FONT_STEREO, false, FAINT);
+    label(e, cx, box.y + 20, stereotype, FONT_STEREO, false, MUTED);
     label(e, cx, box.y + 40, displayLabel(entity), FONT_NAME, true, INK);
     if (entity.multiplicity) {
       const text = `[${entity.multiplicity}]`;
@@ -186,7 +187,7 @@ function emitPort(e: Emitter, port: DiagramPort, boxes: Map<string, Box>): void 
   shape(e, box, LAYER_LINK, {
     shapeType: 'rect',
     fill: PAPER,
-    stroke: INK,
+    stroke: LINK,
     strokeWidth: STROKE_ENTITY,
     strokeDash: [],
     cornerRadius: 0,
@@ -230,11 +231,14 @@ export function materializeDiagram(
       line(e, rel.from, { x: rel.joint.x - ux * SOCKET_RADIUS, y: rel.joint.y - uy * SOCKET_RADIUS }, false, false);
       line(e, rel.to, { x: rel.joint.x + ux * BALL_RADIUS, y: rel.joint.y + uy * BALL_RADIUS }, false, false);
 
+      // The canvas turns a shape about its top-left corner, so place that corner
+      // where the turned box ends up centred on the joint.
+      const turn = ((rel.angle + 90) * Math.PI) / 180;
       shape(
         e,
         {
-          x: rel.joint.x - SOCKET_RADIUS,
-          y: rel.joint.y - SOCKET_RADIUS,
+          x: rel.joint.x - SOCKET_RADIUS * (Math.cos(turn) - Math.sin(turn)),
+          y: rel.joint.y - SOCKET_RADIUS * (Math.sin(turn) + Math.cos(turn)),
           width: SOCKET_RADIUS * 2,
           height: SOCKET_RADIUS * 2,
         },
@@ -242,7 +246,7 @@ export function materializeDiagram(
         {
           shapeType: 'arc',
           fill: 'transparent',
-          stroke: INK,
+          stroke: LINK,
           strokeWidth: STROKE_ENTITY,
           strokeDash: [],
           // The cup's material is the half facing away from the ball.
@@ -261,7 +265,7 @@ export function materializeDiagram(
         {
           shapeType: 'circle',
           fill: PAPER,
-          stroke: INK,
+          stroke: LINK,
           strokeWidth: STROKE_ENTITY,
           strokeDash: [],
         },

@@ -23,14 +23,18 @@ import {
   FONT_LABEL,
   FONT_NAME,
   INK,
+  LINK,
   MUTED,
+  PALETTE,
   PAPER,
   RADIUS_ENTITY,
+  RADIUS_POINTED,
   RULE,
   STROKE_ENTITY,
   STROKE_LINK,
   TINT,
 } from './tokens';
+import { labelInk } from '../canvas/shapeLook';
 import type { Box, Diagnostic, MeasureText } from './types';
 
 export type StepKind = 'start' | 'stop' | 'action' | 'decision';
@@ -169,7 +173,8 @@ export function layoutActivity(spec: ActivitySpec, measureText: MeasureText): {
       w = 22;
       h = 22;
     } else if (step.kind === 'decision') {
-      w = Math.max(120, measureText(step.text, FONT_LABEL, 400) + 60);
+      // A diamond is only as wide as this at the height of its words.
+      w = Math.min(LANE_WIDTH - 24, Math.max(120, measureText(step.text, FONT_LABEL, 400) * 1.35 + 32));
       h = DECISION_H;
     } else {
       w = Math.min(LANE_WIDTH - 48, Math.max(140, measureText(step.text, FONT_NAME, 700) + 48));
@@ -220,7 +225,7 @@ export function materializeActivity(
       fontStyle: bold ? 'bold' : 'normal', fill,
     };
     nodes.push({
-      id: generateId(), type: 'text', x: cx - width / 2 + dx, y: cy - height / 2 + dy,
+      id: generateId(), type: 'text', x: cx - measured / 2 - MARKDOWN_PADDING + dx, y: cy - height / 2 + dy,
       width, height, layer: 5, groupId, data,
     });
   };
@@ -244,13 +249,27 @@ export function materializeActivity(
     const b = placed[i + 1];
     const from = { x: a.box.x + a.box.width / 2, y: a.box.y + a.box.height };
     const to = { x: b.box.x + b.box.width / 2, y: b.box.y };
+    if (a.lane !== b.lane && a.kind !== 'start') {
+      // Into another lane: out of the side, level, then straight down.
+      const level = a.box.y + a.box.height / 2;
+      const side = to.x > from.x ? a.box.x + a.box.width : a.box.x;
+      nodes.push({
+        id: generateId(), type: 'shape', x: side + dx, y: level + dy,
+        width: to.x - side, height: 0, layer: 3, groupId,
+        data: { shapeType: 'line', fill: 'transparent', stroke: LINK, strokeWidth: STROKE_LINK, strokeDash: [] },
+      });
+      from.x = to.x;
+      from.y = level;
+    }
     nodes.push({
       id: generateId(), type: 'shape', x: from.x + dx, y: from.y + dy,
       width: to.x - from.x, height: to.y - from.y, layer: 3, groupId,
-      data: { shapeType: 'arrow', fill: 'transparent', stroke: INK, strokeWidth: STROKE_LINK, strokeDash: [] },
+      data: { shapeType: 'arrow', fill: 'transparent', stroke: LINK, strokeWidth: STROKE_LINK, strokeDash: [] },
     });
     if (b.incomingLabel) {
-      label((from.x + to.x) / 2, (from.y + to.y) / 2 - 2, `[${b.incomingLabel}]`, FONT_LABEL, false, MUTED);
+      const guard = `[${b.incomingLabel}]`;
+      const beside = measureText(guard, FONT_LABEL, 400) / 2 + 10;
+      label((from.x + to.x) / 2 + beside, (from.y + to.y) / 2, guard, FONT_LABEL, false, MUTED);
     }
   }
 
@@ -267,17 +286,14 @@ export function materializeActivity(
         shapeType: 'circle', fill: INK, stroke: INK, strokeWidth: 1, strokeDash: [],
       });
     } else if (step.kind === 'decision') {
-      // A decision is a diamond: a square turned 45 degrees, which is what the
-      // rotation field is for.
-      const side = Math.min(box.width, box.height) * 0.72;
-      shape({ x: cx, y: box.y + 2, width: side, height: side }, 4, {
-        shapeType: 'rect', fill: TINT, stroke: INK, strokeWidth: STROKE_ENTITY,
-        strokeDash: [], cornerRadius: 2, rotation: 45,
+      shape(box, 4, {
+        shapeType: 'diamond', ...PALETTE.amber, strokeWidth: STROKE_ENTITY,
+        strokeDash: [], cornerRadius: RADIUS_POINTED,
       });
-      label(cx, cy, step.text, FONT_LABEL, false, INK);
+      label(cx, cy, step.text, FONT_LABEL, false, labelInk(PALETTE.amber.fill, PALETTE.amber.stroke));
     } else {
       shape(box, 4, {
-        shapeType: 'rect', fill: TINT, stroke: INK, strokeWidth: STROKE_ENTITY,
+        shapeType: 'rect', ...PALETTE.ink, strokeWidth: STROKE_ENTITY,
         strokeDash: [], cornerRadius: RADIUS_ENTITY,
       });
       label(cx, cy, step.text, FONT_NAME, true, INK);

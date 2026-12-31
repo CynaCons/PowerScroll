@@ -5,6 +5,7 @@ import type { CanvasNode, ShapeNodeData } from '../../types/data';
 import { useCanvasStore } from '../../stores/useCanvasStore';
 import { useToolStore } from '../../stores/useToolStore';
 import { useGroupStore } from '../../stores/useGroupStore';
+import { ARROW_GAP, arrowPath, labelInk, polygonPoints, roundedPolygon } from '../../canvas/shapeLook';
 import { useDrawStore } from '../../stores/useDrawStore';
 import { isNodeInteractive } from '../../utils/toolConfig';
 import { generateId } from '../../utils/ids';
@@ -271,8 +272,10 @@ export function ShapeNode({ node, isSelected, onSelect, stageScale, onSnapChange
 
       {data.shapeType === 'triangle' && (
         <Line
-          points={[w / 2, 0, w, h, 0, h]}
+          points={polygonPoints('triangle', w, h)}
           closed
+          sceneFunc={roundedPolygon(data.cornerRadius ?? 0)}
+          lineJoin="round"
           fill={fill}
           stroke={stroke}
           strokeWidth={strokeWidth}
@@ -283,8 +286,10 @@ export function ShapeNode({ node, isSelected, onSelect, stageScale, onSnapChange
 
       {data.shapeType === 'diamond' && (
         <Line
-          points={[w / 2, 0, w, h / 2, w / 2, h, 0, h / 2]}
+          points={polygonPoints('diamond', w, h)}
           closed
+          sceneFunc={roundedPolygon(data.cornerRadius ?? 0)}
+          lineJoin="round"
           fill={fill}
           stroke={stroke}
           strokeWidth={strokeWidth}
@@ -296,12 +301,10 @@ export function ShapeNode({ node, isSelected, onSelect, stageScale, onSnapChange
       {data.shapeType === 'arrow' && (
         <Arrow
           points={[0, 0, w, h]}
+          sceneFunc={arrowPath(data.startBinding ? ARROW_GAP : 0, data.endBinding ? ARROW_GAP : 0)}
           stroke={stroke}
           strokeWidth={strokeWidth}
           dash={dash}
-          fill={stroke}
-          pointerLength={Math.max(8, strokeWidth * 3)}
-          pointerWidth={Math.max(6, strokeWidth * 2.5)}
           listening={false}
         />
       )}
@@ -329,7 +332,8 @@ export function ShapeNode({ node, isSelected, onSelect, stageScale, onSnapChange
           text={data.label.text}
           fontSize={shapeLabelFontSize(data)}
           fontFamily={defaultTextOptions.fontFamily}
-          fill={stroke}
+          fontStyle="500"
+          fill={labelInk(data.fill, stroke)}
           align="center"
           verticalAlign="middle"
           wrap="word"

@@ -3,6 +3,7 @@ import type Konva from 'konva';
 import { useCanvasStore } from '../stores/useCanvasStore';
 import { useToolStore, type ShapePreview } from '../stores/useToolStore';
 import { undoBatchEnd, undoBatchStart, useDrawStore } from '../stores/useDrawStore';
+import { cornerRadiusFor, newShapeColours } from '../canvas/shapeLook';
 import { generateId } from '../utils/ids';
 import { clampCanvasY, clampStageY, liveCeiling } from '../utils/scrollCeiling';
 import type { ShapeNodeData, Stroke } from '../types/data';
@@ -758,10 +759,10 @@ export function useShapeCreation(
           layer: 3,
           data: {
             shapeType: shapeOpts.shapeType,
-            fill: shapeOpts.fill,
-            stroke: shapeOpts.stroke,
+            ...newShapeColours(shapeOpts, preview, nodes),
             strokeWidth: shapeOpts.strokeWidth,
             strokeDash: [...shapeOpts.strokeDash],
+            ...(isLine ? {} : { cornerRadius: cornerRadiusFor(shapeOpts.shapeType) }),
             ...(shapeOpts.opacity < 1 ? { opacity: shapeOpts.opacity } : {}),
             ...arrowData,
           },
