@@ -18,6 +18,7 @@ import type {
   DiagramNodeData,
   ImageNodeData,
   ScrollRecord,
+  ShapeNodeData,
   Stroke,
   TextNodeData,
   WorkspaceSettings,
@@ -34,6 +35,8 @@ import {
   columnOf,
   diagramFrameIds,
   isContentBlock,
+  leadsDrawing,
+  occupied,
   orderedDiagramFrames,
   orderedImageNodes,
   orderedTextNodes,
@@ -51,7 +54,7 @@ import {
 import { renderDrawioSnapshot } from '../diagram/drawioRender';
 import { sniffFormat, normalizeDrawioSource } from '../diagram';
 import { diagramSteps, queueReveal } from '../canvas/reveal';
-import { drawItems } from './drawCommand';
+import { drawItems, drawOrigin } from './drawCommand';
 import { A4_WIDTH, columnWidth } from '../utils/pageLayout';
 import { contentBelongsToScroll, pageUsesColumnFlow, scrollById, strokeBelongsToScrollBand } from '../utils/scrolls';
 import {
@@ -416,7 +419,18 @@ function summariseDiagram(
   nodes: CanvasNode[],
   frame: CanvasNode,
   withSource: boolean,
+  strokes: Stroke[] = [],
 ): DiagramSummary {
+  if (leadsDrawing(frame)) {
+    const { x, y, width, height } = occupied(frame, nodes, strokes);
+    return {
+      id: frame.id,
+      title: '',
+      format: 'drawing',
+      memberCount: nodes.filter((n) => n.groupId === frame.id).length,
+      bounds: { x, y, width, height },
+    };
+  }
   const source = diagramSourceOf(frame);
   return {
     id: frame.id,
@@ -1012,7 +1026,7 @@ function readPage(params: Record<string, unknown>): PageContent {
         if (!scrollId) return true;
         return scrollIdForColumn(page, columnOf(frame, page.scrolls)) === scrollId;
       })
-      .map((frame) => summariseDiagram(page.nodes, frame, withSource));
+      .map((frame) => summariseDiagram(page.nodes, frame, withSource, page.strokes));
   }
 
   let images: ImageSummary[] = [];
@@ -1382,7 +1396,7 @@ async function moveBlock(params: Record<string, unknown>): Promise<MoveBlockResu
   const preview = livePageLike(found.page);
   const owner = owningDiagramFrame(found.page.nodes, found.node);
   if (owner) refuseDiagramMember(found.node, owner, 'move');
-  if (found.node.type !== 'text' && found.node.type !== 'diagram') {
+  if (found.node.type !== 'text' && found.node.type !== 'diagram' && !leadsDrawing(found.node)) {
     refuseNonContentBlock(found.node, found.page.nodes, 'move');
   }
   if (!isFlowItem(found.node, diagramFrameIds(found.page.nodes), !!preview.columnFlow)) {
@@ -1834,7 +1848,8 @@ function deleteDiagramCmd(params: Record<string, unknown>): DeleteDiagramResult 
       const node = page.nodes.find((n) => n.id === diagramId);
       if (!node) continue;
 
-      if (node.type !== 'diagram') {
+      const drawing = leadsDrawing(node);
+      if (node.type !== 'diagram' && !drawing) {
         throw new BridgeCommandError(
           'UNSUPPORTED',
           `"${diagramId}" is a ${node.type} node, not a diagram. Use delete_block to remove it.`,
@@ -1854,6 +1869,11 @@ function deleteDiagramCmd(params: Record<string, unknown>): DeleteDiagramResult 
           strokes: applyStrokeDisplacements(live.strokes ?? [], closed.displaced),
         });
         useWorkspaceStore.getState().markDirty();
+      }
+      if (drawing) {
+        // No frame to cascade from: take the group out shape by shape.
+        useDrawStore.setState({ strokes: useDrawStore.getState().strokes.filter((s) => s.groupId !== diagramId) });
+        for (const member of members) useCanvasStore.getState().deleteNode(member.id);
       }
       useCanvasStore.getState().deleteNode(diagramId);
       useHistoryStore.getState().batchEnd();
@@ -2047,7 +2067,8 @@ function readDiagramCmd(params: Record<string, unknown>): DiagramDetail {
   if (!found) {
     throw new BridgeCommandError('NOT_FOUND', `No diagram with id "${diagramId}"`);
   }
-  if (found.node.type !== 'diagram') {
+  const drawing = leadsDrawing(found.node);
+  if (found.node.type !== 'diagram' && !drawing) {
     throw new BridgeCommandError(
       'UNSUPPORTED',
       `"${diagramId}" is a ${found.node.type} node, not a diagram.`,
@@ -2057,7 +2078,10 @@ function readDiagramCmd(params: Record<string, unknown>): DiagramDetail {
   const memberLimit = optionalPositiveInt(params, 'member_limit') ?? READ_DIAGRAM_DEFAULT_MEMBER_LIMIT;
   const memberCursor = optionalString(params, 'member_cursor');
 
-  const allMembers = diagramMembers(found.page.nodes, diagramId).map((m) => ({
+  const memberNodes = drawing
+    ? found.page.nodes.filter((n) => n.groupId === diagramId)
+    : diagramMembers(found.page.nodes, diagramId);
+  const allMembers = memberNodes.map((m) => ({
     id: m.id,
     type: m.type,
     x: m.x,
@@ -2065,6 +2089,7 @@ function readDiagramCmd(params: Record<string, unknown>): DiagramDetail {
     w: m.width,
     h: m.height,
     ...(m.type === 'text' ? { label: (m.data as TextNodeData).text } : {}),
+    ...(drawing && (m.data as ShapeNodeData).label ? { label: (m.data as ShapeNodeData).label!.text } : {}),
   }));
   const windowed = windowByCursor(
     allMembers,
@@ -2076,18 +2101,15 @@ function readDiagramCmd(params: Record<string, unknown>): DiagramDetail {
       'Pass the last member id from the previous read_diagram.',
   );
 
-  const source = diagramSourceOf(found.node);
+  const source = drawing ? '' : diagramSourceOf(found.node);
+  const summary = summariseDiagram(found.page.nodes, found.node, false, found.page.strokes);
   const result: DiagramDetail = {
-    id: found.node.id,
-    title: diagramTitleOf(found.node),
-    format: sniffFormat(source),
+    id: summary.id,
+    title: summary.title,
+    format: summary.format,
     source,
-    bounds: {
-      x: found.node.x,
-      y: found.node.y,
-      width: found.node.width,
-      height: found.node.height,
-    },
+    bounds: summary.bounds,
+    ...(isSnapshotDiagram(found.node) ? {} : { drawOrigin: drawOrigin(found.node, found.page.nodes, found.page.strokes) }),
     ...(isSnapshotDiagram(found.node) ? { renderMode: 'snapshot' as const } : {}),
     memberCount: allMembers.length,
     members: windowed.items,

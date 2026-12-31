@@ -13,7 +13,7 @@ import { generateId } from '../utils/ids';
 import { FRAME_PAD, FRAME_TITLE_H } from '../diagram/canvasOps';
 import { INK, MUTED, TINT } from '../diagram/tokens';
 import { MARKDOWN_PADDING } from '../utils/renderMarkdown';
-import { blockHeight } from './blocks';
+import { blockHeight, leadsDrawing, occupied } from './blocks';
 import { BridgeCommandError, type DrawResult } from './protocol';
 
 const PALETTE: Record<string, { fill: string; stroke: string }> = {
@@ -31,8 +31,21 @@ const FONT = 'Inter, system-ui, sans-serif';
 
 type Item = Record<string, unknown>;
 
-/** Names and position of the drawings made since the app opened, so a later call can go on. */
-const drawings = new Map<string, { names: Map<string, string>; origin: Point; anchor?: { id: string; dx: number; dy: number } }>();
+/**
+ * What this session knows of each drawing: the agent's names, and where the
+ * drawing's corner is relative to the node it hangs on (the person may drag it).
+ * Lost on reload; a drawing then goes on from its own bounds and node ids.
+ */
+const drawings = new Map<string, { names: Map<string, string>; dx: number; dy: number }>();
+
+/** The page position `draw` counts x and y from, for a frame or a drawing's leading shape. */
+export function drawOrigin(node: CanvasNode, nodes: readonly CanvasNode[], strokes?: readonly Stroke[]): Point {
+  if (node.type === 'diagram') return { x: node.x + FRAME_PAD, y: node.y + FRAME_TITLE_H + FRAME_PAD };
+  const known = drawings.get(node.id);
+  if (known) return { x: node.x - known.dx, y: node.y - known.dy };
+  const { x, y } = occupied(node, nodes, strokes);
+  return { x, y };
+}
 
 function bad(index: number, message: string): never {
   throw new BridgeCommandError('BAD_PARAMS', `items[${index}]: ${message}`);
@@ -94,28 +107,27 @@ export function drawItems(rawItems: unknown, drawingId: string | undefined, free
     throw new BridgeCommandError('BAD_PARAMS', `"items" must be a list of 1 to ${MAX_ITEMS} items`);
   }
   const canvas = useCanvasStore.getState();
-  const frame = canvas.nodes.find((n) => n.id === drawingId && n.type === 'diagram');
+  const target = drawingId ? canvas.nodes.find((n) => n.id === drawingId) : undefined;
+  if (drawingId && !(target && (target.type === 'diagram' || leadsDrawing(target)))) {
+    throw new BridgeCommandError('NOT_FOUND', `No drawing or diagram with id "${drawingId}" on this page. Leave drawingId out to start a new drawing.`);
+  }
+  const frame = target?.type === 'diagram' ? target : undefined;
   if (frame && (frame.data as DiagramNodeData).render) {
     throw new BridgeCommandError('UNSUPPORTED', 'This diagram is a rendered picture with no shapes of its own. Draw beside it instead.');
   }
-  const known = drawingId ? drawings.get(drawingId) : undefined;
-  if (drawingId && !frame && !known) {
-    throw new BridgeCommandError('NOT_FOUND', `No drawing or diagram with id "${drawingId}". Leave drawingId out to start a new drawing.`);
-  }
+  const origin = target ? drawOrigin(target, canvas.nodes, useDrawStore.getState().strokes) : freeSpot;
+  const names = new Map(drawings.get(drawingId ?? '')?.names);
   const groupId = drawingId ?? generateId();
-  const names = new Map(known?.names);
-  // The person may have dragged the drawing since: follow its first shape.
-  const anchorNode = known?.anchor && canvas.nodes.find((n) => n.id === known.anchor!.id);
-  const origin = frame
-    ? { x: frame.x + FRAME_PAD, y: frame.y + FRAME_TITLE_H + FRAME_PAD }
-    : anchorNode
-      ? { x: anchorNode.x - known!.anchor!.dx, y: anchorNode.y - known!.anchor!.dy }
-      : known?.origin ?? freeSpot;
 
   const nodes: CanvasNode[] = [];
   const strokes: Stroke[] = [];
   const steps: string[][] = [];
-  const add = (node: CanvasNode) => { nodes.push({ ...node, groupId }); return node.id; };
+  const add = (node: CanvasNode) => {
+    // A new drawing hangs on its first shape, which carries the group's id (see leadsDrawing).
+    const id = !target && nodes.length === 0 ? groupId : node.id;
+    nodes.push({ ...node, id, groupId });
+    return id;
+  };
   const find = (ref: string, index: number) => {
     const id = names.get(ref) ?? ref;
     return nodes.find((n) => n.id === id) ?? canvas.nodes.find((n) => n.id === id)
@@ -194,6 +206,10 @@ export function drawItems(rawItems: unknown, drawingId: string | undefined, free
     steps.push(step);
   });
 
+  if (!target && nodes.length === 0) {
+    throw new BridgeCommandError('BAD_PARAMS', 'A new drawing needs at least one shape, arrow or text besides ink.');
+  }
+
   // Everything parsed: commit as one undo.
   undoBatchStart();
   try {
@@ -210,11 +226,7 @@ export function drawItems(rawItems: unknown, drawingId: string | undefined, free
     undoBatchEnd();
   }
 
-  const first = nodes.find((n) => !(n.type === 'shape' && ['arrow', 'line'].includes((n.data as ShapeNodeData).shapeType)));
-  drawings.set(groupId, {
-    names,
-    origin,
-    anchor: (anchorNode && known?.anchor) || (first && { id: first.id, dx: first.x - origin.x, dy: first.y - origin.y }),
-  });
+  const lead = target ?? nodes[0];
+  drawings.set(groupId, { names, dx: lead.x - origin.x, dy: lead.y - origin.y });
   return { result: { drawingId: groupId, drawn: steps.length, ids: steps.map((s) => s[0]) }, steps };
 }

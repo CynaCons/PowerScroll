@@ -12,7 +12,7 @@
  * against the previous block's not-yet-corrected height and overlap them.
  */
 
-import type { CanvasNode, ScrollRecord, TextNodeData } from '../types/data';
+import type { CanvasNode, ScrollRecord, Stroke, TextNodeData } from '../types/data';
 import { A4_WIDTH, MIN_TEXT_HEIGHT, columnAt, columnLeft, columnWidth } from '../utils/pageLayout';
 import { defaultTextOptions } from '../utils/defaults';
 import { generateId } from '../utils/ids';
@@ -121,11 +121,48 @@ export function createBlockNode(
   };
 }
 
-/** Ids of diagram frames — the groups whose text is chrome, not content. */
+/**
+ * A free drawing (`draw`, REQ-AGENT-085) has no frame. Its first shape stands in
+ * for one: that shape's id is the group id, exactly as a diagram frame's is, so
+ * the rest of the drawing rides with it and its words are not page content.
+ */
+export function leadsDrawing(node: CanvasNode): boolean {
+  return node.type !== 'diagram' && node.groupId === node.id;
+}
+
+/** Ids of diagram frames and free drawings: the groups whose text is chrome, not content. */
 export function diagramFrameIds(nodes: CanvasNode[]): Set<string> {
   const ids = new Set<string>();
-  for (const n of nodes) if (n.type === 'diagram') ids.add(n.id);
+  for (const n of nodes) if (n.type === 'diagram' || leadsDrawing(n)) ids.add(n.id);
   return ids;
+}
+
+/**
+ * The room a node takes in its scroll. For the shape leading a free drawing
+ * that is the whole drawing; for anything else, the node as it is.
+ */
+export function occupied(node: CanvasNode, nodes: readonly CanvasNode[], strokes: readonly Stroke[] = []): CanvasNode {
+  if (!leadsDrawing(node)) return node;
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  const cover = (x: number, y: number) => {
+    x0 = Math.min(x0, x);
+    y0 = Math.min(y0, y);
+    x1 = Math.max(x1, x);
+    y1 = Math.max(y1, y);
+  };
+  for (const n of nodes) {
+    if (n.groupId !== node.id) continue;
+    cover(n.x, n.y);
+    cover(n.x + n.width, n.y + n.height);
+  }
+  for (const s of strokes) {
+    if (s.groupId !== node.id) continue;
+    for (let i = 0; i < s.points.length; i += 2) cover(s.points[i], s.points[i + 1]);
+  }
+  return { ...node, x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
 }
 
 /**
@@ -162,11 +199,11 @@ export function orderedTextNodes(nodes: CanvasNode[]): CanvasNode[] {
 }
 
 /**
- * Diagram frames in the same reading order as blocks. Members stay out of
+ * Diagram frames and free drawings in the same reading order as blocks. Members stay out of
  * this list — they are reached via `read_diagram`.
  */
 export function orderedDiagramFrames(nodes: CanvasNode[]): CanvasNode[] {
-  return nodes.filter((n) => n.type === 'diagram').sort(compareReadingOrder);
+  return nodes.filter((n) => n.type === 'diagram' || leadsDrawing(n)).sort(compareReadingOrder);
 }
 
 /**

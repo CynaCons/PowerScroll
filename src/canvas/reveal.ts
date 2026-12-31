@@ -11,33 +11,16 @@
  */
 import { useCallback, useLayoutEffect, useRef, type RefObject } from 'react';
 import type Konva from 'konva';
-import { create } from 'zustand';
 import { useCanvasStore } from '../stores/useCanvasStore';
 import { useDrawStore } from '../stores/useDrawStore';
-import type { CanvasNode, ShapeNodeData, Stroke } from '../types/data';
+import type { CanvasNode, ShapeNodeData } from '../types/data';
 
-/** `trace` also runs lines, arrows and ink from start to end as they fade in. */
-export type RevealStyle = 'fade' | 'trace';
-
-interface RevealState {
-  fadeMs: number;
-  gapMs: number;
-  style: RevealStyle;
-  /** Steps still waiting for their turn. */
-  waiting: number;
-  configure: (patch: Partial<Pick<RevealState, 'fadeMs' | 'gapMs' | 'style'>>) => void;
-}
-
-/** A long queue speeds up so its backlog never takes longer than this many normal steps. */
+/** Past this many waiting steps the pauses shrink, so a big drawing does not take minutes. */
 const MAX_BACKLOG = 40;
 
-export const useRevealStore = create<RevealState>((set) => ({
-  fadeMs: 450,
-  gapMs: 220,
-  style: 'fade',
-  waiting: 0,
-  configure: (patch) => set(patch),
-}));
+/** How long one shape takes to fade in, and the pause before the next one starts. The feel the owner approved (REQ-AGENT-083). */
+const FADE_MS = 450;
+const GAP_MS = 220;
 
 type Apply = (progress: number) => void;
 
@@ -54,7 +37,6 @@ function paint(id: string, progress: number): void {
 
 function tick(now: number): void {
   frame = 0;
-  const { fadeMs, gapMs } = useRevealStore.getState();
   const instant = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (queue.length > 0 && now >= nextAt) {
@@ -72,12 +54,11 @@ function tick(now: number): void {
         started = true;
       }
     }
-    nextAt = now + gapMs * Math.min(1, MAX_BACKLOG / Math.max(1, queue.length));
-    useRevealStore.setState({ waiting: queue.length });
+    nextAt = now + GAP_MS * Math.min(1, MAX_BACKLOG / Math.max(1, queue.length));
   }
 
   for (const [id, start] of running) {
-    const t = instant || fadeMs <= 0 ? 1 : Math.min(1, (now - start) / fadeMs);
+    const t = instant ? 1 : Math.min(1, (now - start) / FADE_MS);
     if (t >= 1) running.delete(id);
     paint(id, t);
   }
@@ -99,18 +80,7 @@ export function queueReveal(steps: string[][]): void {
       paint(id, 0);
     }
   }
-  useRevealStore.setState({ waiting: queue.length });
   schedule();
-}
-
-/** Show everything now. */
-export function finishReveal(): void {
-  const ids = [...held, ...running.keys()];
-  queue.length = 0;
-  held.clear();
-  running.clear();
-  ids.forEach((id) => paint(id, 1));
-  useRevealStore.setState({ waiting: 0 });
 }
 
 function register(id: string, apply: Apply): () => void {
@@ -128,54 +98,12 @@ function register(id: string, apply: Apply): () => void {
 
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
-/** The first `fraction` of a polyline's length. */
-function headOf(points: number[], fraction: number): number[] {
-  let total = 0;
-  for (let i = 2; i < points.length; i += 2) total += Math.hypot(points[i] - points[i - 2], points[i + 1] - points[i - 1]);
-  let left = total * fraction;
-  const out = [points[0], points[1]];
-  for (let i = 2; i < points.length; i += 2) {
-    const dx = points[i] - points[i - 2];
-    const dy = points[i + 1] - points[i - 1];
-    const length = Math.hypot(dx, dy);
-    if (length >= left) {
-      const k = length === 0 ? 0 : left / length;
-      out.push(points[i - 2] + dx * k, points[i - 1] + dy * k);
-      return out;
-    }
-    out.push(points[i], points[i + 1]);
-    left -= length;
-  }
-  return out;
-}
-
-/** Fade (and, in trace style, draw out) a Konva group that holds one node or stroke, up to `opacity`. */
+/** Fade in a Konva group that holds one node or stroke, up to `opacity`. */
 export function useRevealGroup(id: string, ref: RefObject<Konva.Group>, opacity = 1): void {
-  useLayoutEffect(() => {
-    // What a traced line should end as, and what this module last gave it: if the
-    // two differ from what it holds, someone else moved the line meanwhile.
-    const traced = new Map<Konva.Line, { full: number[]; set: number[] }>();
-    return register(id, (progress) => {
-      const group = ref.current;
-      if (!group) return;
-      group.opacity(opacity * easeOut(progress));
-      const trace = useRevealStore.getState().style === 'trace';
-      if (!trace && traced.size === 0) return;
-      for (const line of group.find<Konva.Line>((n: Konva.Node) => {
-        const kind = n.getClassName();
-        return kind === 'Arrow' || (kind === 'Line' && !(n as Konva.Line).closed());
-      })) {
-        const seen = traced.get(line);
-        const full = seen && line.points() === seen.set ? seen.full : line.points();
-        const set = progress >= 1 ? full : headOf(full, easeOut(progress));
-        line.points(set);
-        if (progress >= 1) traced.delete(line);
-        else traced.set(line, { full, set });
-      }
-      // The ink should be plain while it is being drawn, not a ghost of itself.
-      if (trace && traced.size > 0) group.opacity(opacity * Math.min(1, progress * 5));
-    });
-  }, [id, ref, opacity]);
+  useLayoutEffect(
+    () => register(id, (progress) => { ref.current?.opacity(opacity * easeOut(progress)); }),
+    [id, ref, opacity],
+  );
 }
 
 /** The same fade for a node's HTML overlay, which Konva's opacity does not reach. */
@@ -223,7 +151,7 @@ function smallestAround(boxes: { index: number; box: Box }[], x: number, y: numb
  * The order a generated diagram is drawn in, the way a person would: a box with
  * the words inside it, and an arrow as soon as both its ends are there.
  */
-export function diagramSteps(nodes: CanvasNode[], strokes: Stroke[] = []): string[][] {
+export function diagramSteps(nodes: CanvasNode[]): string[][] {
   const linear = (n: CanvasNode) =>
     n.type === 'shape' && ['arrow', 'line'].includes((n.data as ShapeNodeData).shapeType);
   const frames = nodes.filter((n) => n.type === 'diagram');
@@ -258,5 +186,5 @@ export function diagramSteps(nodes: CanvasNode[], strokes: Stroke[] = []): strin
     linkSteps.forEach((link, j) => { if (after[j] === i) steps.push(link); });
   });
   linkSteps.forEach((link, j) => { if (after[j] < 0) steps.push(link); });
-  return [...steps, ...loose, ...strokes.map((s) => [s.id])];
+  return [...steps, ...loose];
 }

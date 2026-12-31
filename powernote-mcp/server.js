@@ -646,7 +646,9 @@ const TOOLS = [
       'diagrams[]. An unknown id is NOT_FOUND. A non-diagram id is UNSUPPORTED naming the type. ' +
       "A draw.io diagram rendered as an exact snapshot (renderMode 'snapshot', v0.64+) " +
       'returns members: [] and memberCount 0 BY DESIGN — its structure lives entirely in ' +
-      'the source XML, which is what you read and edit.',
+      'the source XML, which is what you read and edit. ' +
+      'A free drawing made with draw has format "drawing" and an empty source. drawOrigin is ' +
+      'the page position draw counts x and y from when you add to this diagram or drawing.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1103,7 +1105,10 @@ const TOOLS = [
       'behind each other. Coordinates are pixels from the drawing\'s own top-left corner; a new ' +
       'drawing lands below what is already in the scroll. Pass the returned drawingId to add to ' +
       'the same drawing, or a diagramId from read_page diagrams[] to draw into that diagram. ' +
-      'Send a few shapes per call as you think, rather than one big call at the end. ' +
+      'Send a few shapes per call as you think, rather than one big call at the end: the person ' +
+      'sees the first ones while you work out the rest. A new drawing needs at least one item that ' +
+      'is not ink. It is listed in read_page diagrams[] with format "drawing"; read_diagram gives ' +
+      'its shapes and drawOrigin (what x and y count from), move_block and delete_diagram work on it. ' +
       'For a plain flowchart where you do not care about placement, use create_diagram_mermaid.',
     inputSchema: {
       type: 'object',
@@ -2344,7 +2349,7 @@ async function writeReadImageFile(result, params) {
 }
 
 const server = new Server(
-  { name: 'powerscroll-mcp', version: '0.74.0' },
+  { name: 'powerscroll-mcp', version: '0.75.0' },
   { capabilities: { tools: {} } },
 );
 

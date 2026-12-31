@@ -23,6 +23,8 @@ import {
   columnX,
   diagramFrameIds,
   isContentBlock,
+  leadsDrawing,
+  occupied,
 } from './blocks';
 
 export type PageLike = {
@@ -83,9 +85,9 @@ function openingDy(node: { height?: number }): number {
   return blockHeightOf(node) + BLOCK_GAP;
 }
 
-/** Top-level occupant: not a diagram label / mark. The frame itself is top-level. */
+/** Top-level occupant: not a diagram label / mark. The frame, or the shape leading a drawing, is top-level. */
 export function isTopLevelOccupant(node: CanvasNode, diagramIds: Set<string>): boolean {
-  if (node.type === 'diagram') return true;
+  if (node.type === 'diagram' || leadsDrawing(node)) return true;
   if (node.groupId && diagramIds.has(node.groupId)) return false;
   return true;
 }
@@ -109,10 +111,13 @@ function contentBlocksInColumn(
   column: number,
   scrolls: readonly ScrollRecord[] | undefined,
   columnFlow: boolean,
+  strokes?: readonly Stroke[],
 ): CanvasNode[] {
   const diagrams = diagramFrameIds(nodes as CanvasNode[]);
   return nodes
-    .filter((n) => isFlowItem(n, diagrams, columnFlow) && columnOf(n, scrolls) === column)
+    .filter((n) => isFlowItem(n, diagrams, columnFlow))
+    .map((n) => occupied(n, nodes, strokes))
+    .filter((n) => columnOf(n, scrolls) === column)
     .sort((a, b) => {
       // Same 20px band as orderedTextNodes / compareReadingOrder so `index`
       // matches what read_page reports for the column.
@@ -224,9 +229,10 @@ function displaceContentBelow(
   const columnFlow = !!page.columnFlow;
   const diagrams = diagramFrameIds(page.nodes as CanvasNode[]);
   const out: Displacement[] = [];
-  for (const n of page.nodes) {
-    if (opts.exceptId && n.id === opts.exceptId) continue;
-    if (!isFlowItem(n, diagrams, columnFlow)) continue;
+  for (const node of page.nodes) {
+    if (opts.exceptId && node.id === opts.exceptId) continue;
+    if (!isFlowItem(node, diagrams, columnFlow)) continue;
+    const n = occupied(node, page.nodes, page.strokes);
     if (columnOf(n, page.scrolls) !== column) continue;
     if (opts.exclusive ? n.y <= fromY : n.y < fromY) continue;
     out.push({ id: n.id, dy });
@@ -279,7 +285,7 @@ export function insertBlockAt(
   const { scroll } = resolved;
   const column = scroll.column;
   const columnFlow = !!page.columnFlow;
-  const columnBlocks = contentBlocksInColumn(page.nodes, column, page.scrolls, columnFlow);
+  const columnBlocks = contentBlocksInColumn(page.nodes, column, page.scrolls, columnFlow, page.strokes);
   const dy = openingDy(node);
 
   let y: number;
@@ -309,7 +315,8 @@ export function insertBlockAt(
     }
   } else {
     const afterId = afterBlockIdOrIndex;
-    const anchor = page.nodes.find((n) => n.id === afterId);
+    const found = page.nodes.find((n) => n.id === afterId);
+    const anchor = found && occupied(found, page.nodes, page.strokes);
     if (!anchor) {
       return {
         ok: false,
@@ -349,7 +356,8 @@ export function removeBlockGap(
   page: PageLike,
   blockId: string,
 ): RemoveBlockPlan | ReflowError {
-  const node = page.nodes.find((n) => n.id === blockId);
+  const found = page.nodes.find((n) => n.id === blockId);
+  const node = found && occupied(found, page.nodes, page.strokes);
   if (!node) {
     return { ok: false, code: 'NOT_FOUND', message: `No block with id "${blockId}"` };
   }
@@ -412,7 +420,8 @@ export function planMoveBlock(
   dest: { scrollId?: string; after?: string; index?: number },
   ceiling: number | null = null,
 ): MoveBlockPlan | ReflowError {
-  const node = page.nodes.find((n) => n.id === blockId);
+  const found = page.nodes.find((n) => n.id === blockId);
+  const node = found && occupied(found, page.nodes, page.strokes);
   if (!node) {
     return { ok: false, code: 'NOT_FOUND', message: `No block with id "${blockId}"` };
   }
@@ -425,6 +434,7 @@ export function planMoveBlock(
     };
   }
 
+  const ridden = diagrams.has(blockId);
   const fromColumn = columnOf(node, page.scrolls);
   const sourceScroll = page.scrolls?.find((s) => s.column === fromColumn);
   const targetScrollId = dest.scrollId ?? sourceScroll?.id;
@@ -458,11 +468,11 @@ export function planMoveBlock(
   // displacement — then the ride below applies frameDy again.
   const without = afterClose.filter((n) => {
     if (n.id === blockId) return false;
-    if (node.type === 'diagram' && n.groupId === blockId) return false;
+    if (ridden && n.groupId === blockId) return false;
     return true;
   });
   const strokesWithout = strokesAfterClose.filter((s) => {
-    if (node.type === 'diagram' && s.groupId === blockId) return false;
+    if (ridden && s.groupId === blockId) return false;
     return true;
   });
   const insert = insertBlockAt(
@@ -484,14 +494,14 @@ export function planMoveBlock(
   const dx = insert.x - node.x;
   const frameDy = insert.y - node.y;
   const nextNodes = afterOpen.map((n) => {
-    if (n.id === blockId) return { ...n, x: insert.x, y: insert.y };
-    if (node.type === 'diagram' && n.groupId === blockId) {
+    if (n.id === blockId) return { ...n, x: n.x + dx, y: n.y + frameDy };
+    if (ridden && n.groupId === blockId) {
       return { ...n, x: n.x + dx, y: n.y + frameDy };
     }
     return n;
   });
   const nextStrokes = strokesAfterOpen.map((s) => {
-    if (node.type === 'diagram' && s.groupId === blockId) {
+    if (ridden && s.groupId === blockId) {
       const points = s.points.map((v, i) => v + (i % 2 === 0 ? dx : frameDy));
       return { ...s, points };
     }

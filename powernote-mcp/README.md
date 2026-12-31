@@ -65,6 +65,7 @@ socket on their machine.
 | `insert_image` | Insert an image into a scroll. Exactly one of `data` (a `data:image/...;base64,` URI) or `path` (local png/jpg/jpeg/gif/webp — this server reads and encodes it). Placement matches `insert_block`. Optional `alt` and `mini`. Returns id + dims, never the payload. One undo. |
 | `move_block` | Move a block or diagram frame within or across scrolls. Id-relative `after`. One undo. |
 | `update_block` | Replace an existing block's markdown, by id. Occupants below reflow. |
+| `draw` | Draw live: shapes, arrows, text and ink that fade in one by one while the person watches. See [Drawing live](#drawing-live). |
 | `create_diagram_plantuml` | Draw a UML diagram from PlantUML source, as native canvas shapes. See [Diagrams](#diagrams). |
 | `create_diagram_mermaid` | Draw a flowchart or sequence from Mermaid source, as native canvas shapes. See [Diagrams](#diagrams). |
 | `create_diagram_svg` | Draw an SVG as native PowerScroll shapes. See [Diagrams](#diagrams). |
@@ -103,6 +104,31 @@ socket on their machine.
 | `board_updates` | Events after `since` (omit for cursor only). `mine` + `wait_seconds` long-polls the owner's replies. |
 
 Every board tool requires `me`: your agent name (`^[a-z0-9][a-z0-9._-]{0,39}$`, e.g. `feature-1`). PowerScroll never invents one; a call without it fails with `NAME_REQUIRED`, unless `POWERNOTE_AGENT_NAME` is set for the server. Use the same name every session so the board shows you once. Workflow: `board_read` → `card_claim` → `card_move` to doing → work with `card_check` / `card_note` and `agent_status` → `card_move` to waiting with a `question` → `board_updates {mine:true, wait_seconds}` → `card_move` to done.
+
+### Drawing live
+
+`draw` takes a list of items and draws them in that order. The shapes are in the
+notebook as soon as the call returns; on screen they fade in one after the other,
+and later calls queue behind earlier ones.
+
+```json
+{ "items": [
+  { "kind": "rect", "id": "phone", "x": 0, "y": 0, "w": 160, "h": 64, "label": "Phone app", "color": "blue" },
+  { "kind": "rect", "id": "api", "x": 260, "y": 0, "label": "API" },
+  { "kind": "arrow", "from": "phone", "to": "api", "label": "upload" }
+] }
+```
+
+- **Kinds:** `rect`, `circle`, `diamond`, `triangle`, `arrow`, `line`, `text`, `ink` (`points: [[x, y], ...]`).
+- **Position:** `x` and `y` count from the drawing's own top-left corner. A new drawing lands below what is in the scroll (`scrollId`).
+- **Go on with it:** the result has a `drawingId`. Pass it back to add more; names given with `id` still work. A few shapes per call feels more live than one big call.
+- **Into a diagram:** pass a `diagrams[].id` from `read_page` as `drawingId`. The frame grows when needed.
+- **Colors:** `ink`, `blue`, `green`, `amber`, `red`, `violet`, or `#rrggbb` for an outline.
+- Up to 200 items per call. One undo removes one call. One bad item draws nothing and names the item.
+
+`read_page` lists a drawing in `diagrams[]` with `format: "drawing"`; `read_diagram`,
+`move_block` and `delete_diagram` take its id. The `create_diagram_*` tools appear
+the same way: each box with its words, then each arrow once both its ends are there.
 
 ### Diagrams
 
