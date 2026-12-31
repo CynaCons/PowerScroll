@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useToolStore } from '../../stores/useToolStore';
 import { useCanvasStore } from '../../stores/useCanvasStore';
 import { TextToolbar } from './TextToolbar';
@@ -10,6 +11,68 @@ import './BottomToolbar.css';
 
 // Remember the last creation tool so we can show its toolbar in select mode
 let lastToolbarTool: string | null = null;
+
+/** Below this the gap under the visible area is browser chrome, not a keyboard. */
+const KEYBOARD_MIN_HEIGHT = 120;
+
+/** Height the on-screen keyboard covers at the bottom of the page. Phones slide it over the page without a resize. */
+function useKeyboardInset(): number {
+  const [inset, setInset] = useState(0);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const update = () => {
+      const covered = window.innerHeight - vv.height - vv.offsetTop;
+      setInset(Math.abs(vv.scale - 1) < 0.01 && covered > KEYBOARD_MIN_HEIGHT ? Math.round(covered) : 0);
+    };
+    update();
+    vv.addEventListener('resize', update);
+    vv.addEventListener('scroll', update);
+    return () => {
+      vv.removeEventListener('resize', update);
+      vv.removeEventListener('scroll', update);
+    };
+  }, []);
+  return inset;
+}
+
+/** The scrolling strip that carries the bars; `data-more` says on which side controls are cut off. */
+function ToolbarStrip({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState<'none' | 'start' | 'end' | 'both'>('none');
+  const keyboardInset = useKeyboardInset();
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      const start = el.scrollLeft > 2;
+      const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+      setMore(start && end ? 'both' : start ? 'start' : end ? 'end' : 'none');
+    };
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    for (const child of el.children) observer.observe(child);
+    return () => {
+      el.removeEventListener('scroll', update);
+      observer.disconnect();
+    };
+  }, [children]);
+
+  return (
+    <div
+      ref={ref}
+      className="bottom-toolbar"
+      data-testid="bottom-toolbar"
+      data-more={more}
+      style={{ '--keyboard-inset': `${keyboardInset}px` } as React.CSSProperties}
+    >
+      {children}
+    </div>
+  );
+}
 
 export function BottomToolbar() {
   const activeTool = useToolStore((s) => s.activeTool);
@@ -62,18 +125,18 @@ export function BottomToolbar() {
   if (!isTextContext && !isImageContext && !isDrawContext && !isShapeContext) {
     if (!group) return null;
     return (
-      <div className="bottom-toolbar" data-testid="bottom-toolbar">
+      <ToolbarStrip>
         {group}
-      </div>
+      </ToolbarStrip>
     );
   }
 
   if (isDrawContext && !selectedShapeNode && !selectedImageNode && !selectedTextNode) {
     return (
-      <div className="bottom-toolbar" data-testid="bottom-toolbar">
+      <ToolbarStrip>
         <DrawToolbar />
         {group}
-      </div>
+      </ToolbarStrip>
     );
   }
 
@@ -100,19 +163,19 @@ export function BottomToolbar() {
     };
 
     return (
-      <div className="bottom-toolbar" data-testid="bottom-toolbar">
+      <ToolbarStrip>
         <ShapeToolbar options={currentShapeOptions} onChange={handleShapeChange} hasSelectedShape={!!selectedShapeNode} />
         {group}
-      </div>
+      </ToolbarStrip>
     );
   }
 
   if (isImageContext) {
     return (
-      <div className="bottom-toolbar" data-testid="bottom-toolbar">
+      <ToolbarStrip>
         <ImageToolbar node={selectedImageNode ?? undefined} />
         {group}
-      </div>
+      </ToolbarStrip>
     );
   }
 
@@ -137,9 +200,9 @@ export function BottomToolbar() {
   };
 
   return (
-    <div className="bottom-toolbar" data-testid="bottom-toolbar">
+    <ToolbarStrip>
       <TextToolbar options={currentOptions} onChange={handleChange} selectedTextNodes={selectedTextNodes} />
       {group}
-    </div>
+    </ToolbarStrip>
   );
 }

@@ -67,9 +67,13 @@ export function PopoverPortal({ open, anchorRef, onClose, className, testId, chi
     // mounted) — re-measure once more after paint so centering is exact.
     const raf = requestAnimationFrame(place);
     window.addEventListener('resize', place);
+    // The toolbar moves when the on-screen keyboard comes or goes; follow it a frame later.
+    const follow = () => requestAnimationFrame(place);
+    window.visualViewport?.addEventListener('resize', follow);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', place);
+      window.visualViewport?.removeEventListener('resize', follow);
     };
   }, [open, anchorRef]);
 

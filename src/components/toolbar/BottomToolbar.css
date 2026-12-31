@@ -32,24 +32,6 @@
   display: none;
 }
 
-/* ── Touch devices ───────────────────────────────── */
-/* Fingers need ~44px targets (Apple HIG / Android touch guidance); the
-   32px mouse-sized buttons are precise but unhittable with a thumb. */
-@media (pointer: coarse) {
-  .bottom-toolbar {
-    bottom: max(16px, env(safe-area-inset-bottom, 0px));
-  }
-
-  .bottom-toolbar button {
-    min-height: 44px;
-    min-width: 44px;
-  }
-
-  .group-toolbar__btn {
-    height: 44px;
-  }
-}
-
 /* ── Group Toolbar ───────────────────────────────── */
 .group-toolbar {
   display: flex;
@@ -337,4 +319,117 @@
   display: flex;
   align-items: center;
   gap: 2px;
+}
+
+/* ── Touch devices (REQ-TOOL-012) ────────────────── */
+/* Small to look at, easy to hit: the bar is drawn 36px high, but every button
+   is a full 48px tall and catches taps in the clear strip above and below the
+   drawn bar. Material asks for 48dp targets and allows them to be larger than
+   what is drawn. Kept last so it wins over the mouse sizes above. */
+@media (pointer: coarse) {
+  .bottom-toolbar {
+    /* 6px of clear strip + 4px = the drawn bar sits 10px off the edge.
+       --keyboard-inset lifts it over the on-screen keyboard (REQ-TOOL-013). */
+    bottom: calc(4px + max(var(--keyboard-inset, 0px), env(safe-area-inset-bottom, 0px)));
+    padding: 0 4px;
+    gap: 6px;
+  }
+
+  .bottom-toolbar .text-toolbar,
+  .bottom-toolbar .group-toolbar {
+    position: relative;
+    isolation: isolate;
+    flex-shrink: 0;
+    height: 48px;
+    gap: 0;
+    padding: 0 4px;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  /* The bar as drawn */
+  .bottom-toolbar .text-toolbar::before,
+  .bottom-toolbar .group-toolbar::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 6px 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  }
+
+  .bottom-toolbar .group-toolbar--editing::before {
+    background: #1e293b;
+    border-color: #1e293b;
+  }
+
+  .bottom-toolbar .text-toolbar__btn,
+  .bottom-toolbar .toolbar-popover-trigger,
+  .bottom-toolbar .group-toolbar__btn {
+    position: relative;
+    isolation: isolate;
+    justify-content: center;
+    flex-shrink: 0;
+    width: auto;
+    height: 48px;
+    min-width: 40px;
+    padding: 0 6px;
+  }
+
+  .bottom-toolbar .group-toolbar__btn {
+    padding: 0 10px;
+  }
+
+  /* The highlight follows the drawn bar, not the tall target. */
+  .bottom-toolbar .text-toolbar__btn,
+  .bottom-toolbar .text-toolbar__btn:hover,
+  .bottom-toolbar .toolbar-popover-trigger,
+  .bottom-toolbar .toolbar-popover-trigger:hover,
+  .bottom-toolbar .group-toolbar__btn,
+  .bottom-toolbar .group-toolbar__btn:hover {
+    background: none;
+  }
+
+  .bottom-toolbar .text-toolbar__btn--active::before,
+  .bottom-toolbar .group-toolbar__btn--primary::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 9px 3px;
+    border-radius: 8px;
+    background: var(--color-active);
+  }
+
+  .bottom-toolbar .group-toolbar--editing .group-toolbar__btn--primary::before {
+    background: #2563eb;
+  }
+
+  .bottom-toolbar .text-toolbar__divider {
+    height: 16px;
+    margin: 0 2px;
+  }
+
+  .bottom-toolbar .image-toolbar__url-input {
+    /* iOS zooms the page into any field below 16px. */
+    font-size: 16px;
+  }
+
+  /* Number keys mean nothing without a keyboard. */
+  .bottom-toolbar .shape-toolbar__key {
+    display: none;
+  }
+
+  /* More controls than fit: the cut edge fades, so it reads as scrollable. */
+  .bottom-toolbar[data-more='end'] {
+    mask-image: linear-gradient(to left, transparent, #000 28px);
+  }
+  .bottom-toolbar[data-more='start'] {
+    mask-image: linear-gradient(to right, transparent, #000 28px);
+  }
+  .bottom-toolbar[data-more='both'] {
+    mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  }
 }
