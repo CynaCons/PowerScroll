@@ -299,7 +299,7 @@ arrows) and drops the `.drawio` file here.
 | REQ-DIAG-154 | Double-clicking a snapshot frame shall open the source dialog (not group isolation). The dialog's Redraw shall be async with a visible pending state, shall re-resolve the frame after the render and abort if it was deleted, and shall clear `render` when a non-draw.io source is drawn over a snapshot | Must | T177 |
 | REQ-DIAG-155 | *(v0.65)* A context-menu "Convert to editable nodes" on a snapshot frame shall transpile the stored source into member nodes, delete `render`, and be one undo | Must | T185 |
 | REQ-DIAG-156 | Page and notebook search shall match diagram frames on their title and stored source text, so a snapshot diagram's labels (which live in the XML) remain findable | Should | T177 |
-| REQ-DIAG-157 | Generated diagrams shall use the default shape look (REQ-SHAPE-036). A socket shall be centred on its ball; words shall be centred in their box; a decision shall be a diamond wide enough for its words, with the guard beside the arrow; an arrow into another lane shall turn once instead of running at a slant | Must | T276 |
+| REQ-DIAG-157 | Generated diagrams shall use the default shape look (REQ-SHAPE-036). A socket shall be centred on its ball; words shall be centred in their box; a decision shall be a diamond wide enough for its words, with the guard beside the arrow; an arrow into another lane shall turn once instead of running at a slant | Must | T277 |
 
 ### Activity and swimlane diagrams (v0.35.1)
 

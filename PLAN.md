@@ -2147,7 +2147,7 @@ Showcase v0.74.0–v0.75.1 (whiteboard feedback round 2, real before/after captu
 - [x] No fill when a default shape is drawn over an image or around other shapes [agent: claude-opus-5-6]
 - [x] Agent arrows meet triangles on their outline and run straight when shapes nearly line up [agent: claude-opus-5-6]
 - [x] Diagram faults found on the way: displaced sockets, off-centre words, decision words outside the diamond, guard on the arrow, slanted cross-lane arrows [agent: claude-opus-5-6]
-- [x] REQ-SHAPE-036..038, REQ-AGENT-087, REQ-DIAG-157, T276 [agent: claude-opus-5-6]
+- [x] REQ-SHAPE-036..038, REQ-AGENT-087, REQ-DIAG-157, T277 [agent: claude-opus-5-6]
 - [x] Release v0.106.0 (2026-12-31) [agent: claude-opus-5-6]
 
 ## Future (Backlog)
