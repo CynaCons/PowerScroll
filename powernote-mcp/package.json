@@ -1,6 +1,6 @@
 {
   "name": "powerscroll-mcp",
-  "version": "0.74.1",
+  "version": "0.75.0",
   "mcpName": "io.github.CynaCons/powerscroll",
   "type": "module",
   "description": "MCP server for reading and editing a live PowerScroll visual notebook",

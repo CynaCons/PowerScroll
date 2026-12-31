@@ -32,6 +32,7 @@ export type BridgeCommandName =
   | 'insert_image'
   | 'move_block'
   | 'create_diagram'
+  | 'draw'
   | 'fit_diagram'
   | 'get_block'
   | 'update_block'
@@ -262,8 +263,10 @@ export interface SourceOmitted {
 /** Index entry for one diagram on a page. No members, no source by default. */
 export interface DiagramSummary {
   id: string;
+  /** Empty for a free drawing, which has no title band. */
   title: string;
-  format: DiagramSourceFormat;
+  /** 'drawing': made with `draw`, no frame and no source. Its id is a drawingId. */
+  format: DiagramSourceFormat | 'drawing';
   /**
    * 'snapshot': an exact image rendered by the draw.io viewer extension —
    * memberCount is 0 by design, the source remains the editable truth.
@@ -302,9 +305,11 @@ export interface SourceTruncation {
 export interface DiagramDetail {
   id: string;
   title: string;
-  format: DiagramSourceFormat;
+  format: DiagramSourceFormat | 'drawing';
   source: string;
   bounds: DiagramBounds;
+  /** Page position that `draw` counts x and y from when it adds to this diagram. */
+  drawOrigin?: { x: number; y: number };
   /** See DiagramSummary.renderMode — snapshot diagrams return members: []. */
   renderMode?: 'snapshot' | 'nodes';
   memberCount: number;
@@ -394,6 +399,16 @@ export interface GetBlocksResult {
   remaining: string[];
   /** Says what to do with `remaining`, when there is any. */
   notice?: string;
+}
+
+/** `draw`: pass `drawingId` back to go on with the same drawing. */
+export interface DrawResult {
+  sectionId: string;
+  pageId: string;
+  drawingId: string;
+  drawn: number;
+  /** One node or stroke id per item, in order. */
+  ids: string[];
 }
 
 export interface FitDiagramResult {

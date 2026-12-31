@@ -328,6 +328,7 @@ export function TextNode({ node, isSelected, onSelect, stageScale, autoEdit, gre
       )}
 
       {!bars && (<CanvasHtml
+        revealId={node.id}
         divProps={{
           style: { pointerEvents: 'none', zIndex: 1 },
           className: 'powernote-html-overlay',

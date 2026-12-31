@@ -39,6 +39,9 @@ has no board tools.
 - `append_block` (bottom of a scroll) is the main way to write; `insert_block`
   after an id; `update_block` to replace; `move_block` to reorder. One Markdown
   block per idea: headings, lists, tables, checkboxes, code and `$math$` all render.
+- `draw` draws live while the person watches: shapes, arrows, text and ink fade in
+  one by one. Send a few items per call and pass the returned `drawingId` to go on,
+  or a diagram's id to draw into it.
 - Diagrams: `create_diagram_mermaid` (flowchart, sequence) and
   `create_diagram_plantuml` draw native, editable shapes. Keep flowcharts to a
   simple chain of a few nodes.

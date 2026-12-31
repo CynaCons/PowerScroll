@@ -153,7 +153,7 @@
         <tbody>
           <tr><td>Read</td><td><code>list_pages</code> <code>read_page</code> <code>get_block</code> <code>read_diagram</code> <code>list_scrolls</code></td><td>The visible notebook, block by block, with positions and scroll membership.</td></tr>
           <tr><td>Write</td><td><code>append_block</code> <code>update_block</code> <code>move_block</code> <code>insert_image</code> <code>create_page</code> <code>create_scroll</code></td><td>Ordinary canvas objects that you can drag, edit and undo like your own.</td></tr>
-          <tr><td>Diagrams</td><td><code>create_diagram_plantuml</code> <code>create_diagram_mermaid</code> <code>create_diagram_svg</code> <code>create_diagram_drawio</code></td><td>Native editable diagrams, built from source into shapes and labels on the canvas.</td></tr>
+          <tr><td>Diagrams</td><td><code>draw</code> <code>create_diagram_plantuml</code> <code>create_diagram_mermaid</code> <code>create_diagram_svg</code> <code>create_diagram_drawio</code></td><td>Native editable shapes that fade in one by one while you watch, drawn freely or built from diagram source.</td></tr>
           <tr><td>Board</td><td><code>board_read</code> <code>board_updates</code> <code>card_claim</code> <code>card_move</code> <code>card_check</code> <code>card_note</code></td><td>Cards on a board page: claim one, work its checklist, leave notes, ask the owner a question.</td></tr>
           <tr><td>File</td><td><code>save_notebook</code> <code>rename_notebook</code> <code>check_update</code></td><td>The same save path you use. One agent holds the write lease at a time; reads never block.</td></tr>
         </tbody>

@@ -10,6 +10,7 @@ import { createPenCursor } from '../../utils/penCursor';
 import { sortNodesForPaint } from '../../utils/zOrder';
 import { useDrawStore } from '../../stores/useDrawStore';
 import { CanvasNode } from './CanvasNode';
+import { useRevealGroup } from '../../canvas/reveal';
 import { SelectionTransformer } from './SelectionTransformer';
 import { ContextMenu } from './ContextMenu';
 import { SnapGuides, type SnapGuide } from './SnapGuides';
@@ -54,8 +55,11 @@ type PaintedNodeProps = React.ComponentProps<typeof CanvasNode> & { dimmed: bool
  * (REQ-CANVAS-046).
  */
 const PaintedNode = memo(function PaintedNode({ dimmed, ...props }: PaintedNodeProps) {
+  const wrapper = useRef<Konva.Group>(null);
+  const opacity = dimmed ? 0.35 : 1;
+  useRevealGroup(props.node.id, wrapper, opacity);
   return (
-    <KonvaGroup opacity={dimmed ? 0.35 : 1} listening={!dimmed} cullId={props.node.id}>
+    <KonvaGroup ref={wrapper} opacity={opacity} listening={!dimmed} cullId={props.node.id}>
       <CanvasNode {...props} />
     </KonvaGroup>
   );

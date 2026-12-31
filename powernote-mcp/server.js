@@ -681,7 +681,9 @@ const TOOLS = [
       'diagrams[]. An unknown id is NOT_FOUND. A non-diagram id is UNSUPPORTED naming the type. ' +
       "A draw.io diagram rendered as an exact snapshot (renderMode 'snapshot', v0.64+) " +
       'returns members: [] and memberCount 0 BY DESIGN — its structure lives entirely in ' +
-      'the source XML, which is what you read and edit.',
+      'the source XML, which is what you read and edit. ' +
+      'A free drawing made with draw has format "drawing" and an empty source. drawOrigin is ' +
+      'the page position draw counts x and y from when you add to this diagram or drawing.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1128,6 +1130,62 @@ const TOOLS = [
       'may take the lock before your next call -- so treat the LOCKED error as the ' +
       'real signal and this as a way to understand it.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+  },
+  {
+    name: 'draw',
+    description:
+      'Draw live on the canvas while the person watches: shapes, arrows, text and freehand ink, ' +
+      'each fading in one after the other in the order you list them. Everything is in the ' +
+      'notebook as soon as the call returns; only the appearance is queued, and calls queue ' +
+      'behind each other. Coordinates are pixels from the drawing\'s own top-left corner; a new ' +
+      'drawing lands below what is already in the scroll. Pass the returned drawingId to add to ' +
+      'the same drawing, or a diagramId from read_page diagrams[] to draw into that diagram. ' +
+      'Send a few shapes per call as you think, rather than one big call at the end: the person ' +
+      'sees the first ones while you work out the rest. A new drawing needs at least one item that ' +
+      'is not ink. It is listed in read_page diagrams[] with format "drawing"; read_diagram gives ' +
+      'its shapes and drawOrigin (what x and y count from), move_block and delete_diagram work on it. ' +
+      'For a plain flowchart where you do not care about placement, use create_diagram_mermaid.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        items: {
+          type: 'array',
+          minItems: 1,
+          maxItems: 200,
+          description: 'Drawn in this order.',
+          items: {
+            type: 'object',
+            properties: {
+              kind: { type: 'string', enum: ['rect', 'circle', 'diamond', 'triangle', 'arrow', 'line', 'text', 'ink'] },
+              id: { type: 'string', description: 'Your own name for it, so arrows can point at it.' },
+              x: { type: 'number' },
+              y: { type: 'number' },
+              w: { type: 'number', description: 'Shapes: default 160. Text: wraps at this width.' },
+              h: { type: 'number', description: 'Shapes: default 64.' },
+              label: { type: 'string', description: 'Words inside a shape, or beside an arrow.' },
+              text: { type: 'string', description: 'For kind text. Markdown works.' },
+              size: { type: 'number', description: 'Font size, default 14.' },
+              bold: { type: 'boolean' },
+              from: { type: 'string', description: 'Arrow or line start: an id. It stays attached when moved.' },
+              to: { type: 'string', description: 'Arrow or line end: an id.' },
+              x2: { type: 'number', description: 'Arrow or line end, when there is no "to".' },
+              y2: { type: 'number' },
+              dashed: { type: 'boolean' },
+              points: { type: 'array', items: { type: 'array', items: { type: 'number' } }, description: 'Ink: [[x, y], ...]; 12 to 60 points make a smooth curve.' },
+              width: { type: 'number', description: 'Ink width, default 3.' },
+              color: { type: 'string', description: 'ink, blue, green, amber, red, violet, or #rrggbb (outline only).' },
+            },
+            required: ['kind'],
+            additionalProperties: false,
+          },
+        },
+        drawingId: { type: 'string', description: 'Add to this drawing or diagram. Omit to start a new drawing.' },
+        pageId: { type: 'string', description: 'Page to draw on. Defaults to the page currently open.' },
+        scrollId: { type: 'string', description: 'Scroll a new drawing lands in. Defaults to the leftmost.' },
+      },
+      required: ['items'],
+      additionalProperties: false,
+    },
   },
   {
     name: 'create_diagram_svg',
@@ -2326,7 +2384,7 @@ async function writeReadImageFile(result, params) {
 }
 
 const server = new Server(
-  { name: 'powerscroll-mcp', version: '0.74.1' },
+  { name: 'powerscroll-mcp', version: '0.75.0' },
   { capabilities: { tools: {} } },
 );
 
