@@ -4,17 +4,17 @@ This file records externally observed deployment state. Update it after every
 release or distribution change. It is a ledger, not a substitute for querying
 the live services before a new release.
 
-**Last verified:** 2026-12-31, after v0.105.0
+**Last verified:** 2026-12-31, after v0.105.1
 
 ## Current public state
 
 | Surface | Deployed state | Verification |
 |---|---|---|
-| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.105.0` at `0dbcc73` | [Repository](https://github.com/CynaCons/PowerScroll) |
-| Application release | `v0.105.0`, published 2026-12-31 (release.yml dispatch, tag created by Actions), non-draft, latest; app reports `0.105.0` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.105.0) |
-| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `0dbcc73` (run 52965071189 succeeded 2026-12-31, v0.105.0; the demo is still PR #85's richer demo notebook with Product brief, Incident review, SVG diagrams and a plan with subtasks, on top of PR #86's busy Lanes board); live HTML not fetched (cloud proxy) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
+| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.105.1` at `ad8fdab` | [Repository](https://github.com/CynaCons/PowerScroll) |
+| Application release | `v0.105.1`, published 2026-12-31 (release.yml dispatch, tag created by Actions), non-draft, latest; app reports `0.105.1` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.105.1) |
+| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `ad8fdab` (run 52967004677 succeeded 2026-12-31, v0.105.1; the demo is still PR #85's richer demo notebook with Product brief, Incident review, SVG diagrams and a plan with subtasks, on top of PR #86's busy Lanes board); live HTML not fetched (cloud proxy) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
 | npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.75.1 (0.75.0 adds `draw`; 0.74.1 refuses web pages; 0.74.0 adds batch forms: `card_get` `cards`, `card_batch`, `get_block` `blockIds`; 0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
-| Official MCP Registry | `io.github.CynaCons/powerscroll@0.75.1`, active, latest, published 2026-12-31 (by the v0.104.1 release run 52964025306). It points at `powerscroll.mcpb` on release `v0.104.1`; v0.105.0 did not change the MCP server, so the entry stays | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
+| Official MCP Registry | `io.github.CynaCons/powerscroll@0.75.1`, active, latest, published 2026-12-31 (by the v0.104.1 release run 52964025306). It points at `powerscroll.mcpb` on release `v0.104.1`; v0.105.0 and v0.105.1 did not change the MCP server, so the entry stays | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
 
 The surfaces diverge on purpose at this snapshot: the app ships the board UI
 and its bridge commands, but agents only get the board tools once
@@ -24,15 +24,23 @@ them, and the release carries the 0.70.0 tarball as an asset.
 
 ## GitHub release assets
 
-The `v0.105.0` release contains (digests reported by the GitHub API; the HTML
+The `v0.105.1` release contains (digests reported by the GitHub API; the HTML
 digest equals the committed and locally tested `dist-template/index.html`):
 
 | Asset | Size | SHA-256 | Meaning |
 |---|---:|---|---|
-| `PowerScroll.html` | 3,251,196 bytes | `1c3627da7c8cf5c876521875aeb07f207ff8b91e8af59492d102df519621426a` | Primary self-contained notebook application |
-| `PowerNote.html` | 3,251,196 bytes | `1c3627da7c8cf5c876521875aeb07f207ff8b91e8af59492d102df519621426a` | Byte-identical compatibility alias for legacy updates |
+| `PowerScroll.html` | 3,251,998 bytes | `9f3bb209803053a8e11492cc2e0aa02f5eb7b5aa30dbc06b9f7db1ee3e8875cb` | Primary self-contained notebook application |
+| `PowerNote.html` | 3,251,998 bytes | `9f3bb209803053a8e11492cc2e0aa02f5eb7b5aa30dbc06b9f7db1ee3e8875cb` | Byte-identical compatibility alias for legacy updates |
 | `powerscroll-mcp.tgz` | 38,073 bytes | `c7f9411ecf3fd45167deed35d8a0f657383cffb09675f5e4601cc307e0bcea5f` | MCP package snapshot, version `0.75.1`; not on npm yet (npm serves `0.67.1`) |
-| `powerscroll.mcpb` | 4,056,602 bytes | `9b240fcf2ef12e787f8d42bf7f16b961a321106111454ecced19ee98a2a72206` | MCP bundle, version `0.75.1` rebuilt for this release. The MCP Registry entry points at the one on release `v0.104.1` (`fbb94aaea8b135631fc3c97c8d7ccad187b26f33f1f8a370cb652c63a531a3d1`). Never replace that one: the entry holds its hash |
+| `powerscroll.mcpb` | 4,056,602 bytes | `444dc3f928d62e84921e869e4be96ccd30529ad4d6532df08b5959733c86fcf3` | MCP bundle, version `0.75.1` rebuilt for this release. The MCP Registry entry points at the one on release `v0.104.1` (`fbb94aaea8b135631fc3c97c8d7ccad187b26f33f1f8a370cb652c63a531a3d1`). Never replace that one: the entry holds its hash |
+
+## Verified for v0.105.1
+
+- Follow-up to v0.105.0: on a screen shorter than the left bar the tools scroll
+  and Settings stays in view (REQ-TOOL-015, T277). PR #104 merged at `ad8fdab`;
+  release.yml dispatch run 52967002187. MCP server unchanged at 0.75.1.
+- Release HTML digest equals the committed `dist-template/index.html`.
+- Full campaign 1,122/1,122; CI passed.
 
 ## Verified for v0.105.0
 
