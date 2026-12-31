@@ -4,17 +4,17 @@ This file records externally observed deployment state. Update it after every
 release or distribution change. It is a ledger, not a substitute for querying
 the live services before a new release.
 
-**Last verified:** 2026-12-31, after v0.105.1
+**Last verified:** 2026-12-31, after v0.106.0
 
 ## Current public state
 
 | Surface | Deployed state | Verification |
 |---|---|---|
-| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.105.1` at `ad8fdab` | [Repository](https://github.com/CynaCons/PowerScroll) |
-| Application release | `v0.105.1`, published 2026-12-31 (release.yml dispatch, tag created by Actions), non-draft, latest; app reports `0.105.1` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.105.1) |
-| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `ad8fdab` (run 52967004677 succeeded 2026-12-31, v0.105.1; the demo is still PR #85's richer demo notebook with Product brief, Incident review, SVG diagrams and a plan with subtasks, on top of PR #86's busy Lanes board); live HTML not fetched (cloud proxy) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
+| Source repository | `CynaCons/PowerScroll`; app release source is tag `v0.106.0` at `a58d9d0` | [Repository](https://github.com/CynaCons/PowerScroll) |
+| Application release | `v0.106.0`, published 2026-12-31 (release.yml dispatch, tag created by Actions), non-draft, latest; app reports `0.106.0` | [GitHub release](https://github.com/CynaCons/PowerScroll/releases/tag/v0.106.0) |
+| GitHub Pages | Public, HTTPS, workflow-deployed from `main` at `a58d9d0` (run 52968376025 succeeded 2026-12-31, v0.106.0; the demo is still PR #85's richer demo notebook with Product brief, Incident review, SVG diagrams and a plan with subtasks, on top of PR #86's busy Lanes board); live HTML not fetched (cloud proxy) | [Storefront](https://cynacons.github.io/PowerScroll/) · [App](https://cynacons.github.io/PowerScroll/app/) |
 | npm | `powerscroll-mcp@0.67.1`; `latest` = `0.67.1`. **0.70.0 to 0.75.1 (0.75.0 adds `draw`; 0.74.1 refuses web pages; 0.74.0 adds batch forms: `card_get` `cards`, `card_batch`, `get_block` `blockIds`; 0.73.0 adds `assignee` to `card_create`; 0.71.0 adds the checklist tools: `card_checklist_update/_remove/_move/_set`, nested items) are committed but NOT published**: npm is not signed in on the release machine (`npm whoami` 401 on 2026-10-23; `npm view` still `0.67.1` on 2026-10-28). Local checkouts (`node powernote-mcp/server.js`) have them | [npm package](https://www.npmjs.com/package/powerscroll-mcp) |
-| Official MCP Registry | `io.github.CynaCons/powerscroll@0.75.1`, active, latest, published 2026-12-31 (by the v0.104.1 release run 52964025306). It points at `powerscroll.mcpb` on release `v0.104.1`; v0.105.0 and v0.105.1 did not change the MCP server, so the entry stays | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
+| Official MCP Registry | `io.github.CynaCons/powerscroll@0.75.1`, active, latest, published 2026-12-31 (by the v0.104.1 release run 52964025306). It points at `powerscroll.mcpb` on release `v0.104.1`; v0.105.0 to v0.106.0 did not change the MCP server, so the entry stays | [Registry search](https://registry.modelcontextprotocol.io/?q=powerscroll) |
 
 The surfaces diverge on purpose at this snapshot: the app ships the board UI
 and its bridge commands, but agents only get the board tools once
@@ -24,15 +24,28 @@ them, and the release carries the 0.70.0 tarball as an asset.
 
 ## GitHub release assets
 
-The `v0.105.1` release contains (digests reported by the GitHub API; the HTML
+The `v0.106.0` release contains (digests reported by the GitHub API; the HTML
 digest equals the committed and locally tested `dist-template/index.html`):
 
 | Asset | Size | SHA-256 | Meaning |
 |---|---:|---|---|
-| `PowerScroll.html` | 3,251,998 bytes | `9f3bb209803053a8e11492cc2e0aa02f5eb7b5aa30dbc06b9f7db1ee3e8875cb` | Primary self-contained notebook application |
-| `PowerNote.html` | 3,251,998 bytes | `9f3bb209803053a8e11492cc2e0aa02f5eb7b5aa30dbc06b9f7db1ee3e8875cb` | Byte-identical compatibility alias for legacy updates |
+| `PowerScroll.html` | 3,255,422 bytes | `f15688cbd28a3daef7c42e316884decf76afd9417b8b0f40c597dc69a95c444b` | Primary self-contained notebook application |
+| `PowerNote.html` | 3,255,422 bytes | `f15688cbd28a3daef7c42e316884decf76afd9417b8b0f40c597dc69a95c444b` | Byte-identical compatibility alias for legacy updates |
 | `powerscroll-mcp.tgz` | 38,073 bytes | `c7f9411ecf3fd45167deed35d8a0f657383cffb09675f5e4601cc307e0bcea5f` | MCP package snapshot, version `0.75.1`; not on npm yet (npm serves `0.67.1`) |
-| `powerscroll.mcpb` | 4,056,602 bytes | `444dc3f928d62e84921e869e4be96ccd30529ad4d6532df08b5959733c86fcf3` | MCP bundle, version `0.75.1` rebuilt for this release. The MCP Registry entry points at the one on release `v0.104.1` (`fbb94aaea8b135631fc3c97c8d7ccad187b26f33f1f8a370cb652c63a531a3d1`). Never replace that one: the entry holds its hash |
+| `powerscroll.mcpb` | 4,056,602 bytes | `b36753c1d649044da1f1beec414864756deb39466e53005c8e9ad9efa9454189` | MCP bundle, version `0.75.1` rebuilt for this release. The MCP Registry entry points at the one on release `v0.104.1` (`fbb94aaea8b135631fc3c97c8d7ccad187b26f33f1f8a370cb652c63a531a3d1`). Never replace that one: the entry holds its hash |
+
+## Verified for v0.106.0
+
+- Owner request 2026-12-31 ("our default shapes are not very nice at all"): a
+  new default look for shapes drawn by hand, by agents and in generated
+  diagrams (REQ-SHAPE-036..038, REQ-AGENT-087, REQ-DIAG-157, T278). PR #103
+  merged at `a58d9d0`; release.yml dispatch run 52968373543. MCP server
+  unchanged at 0.75.1.
+- Release HTML digest equals the committed `dist-template/index.html`.
+- Full campaign 1,124/1,124 before merging v0.105.1 into the branch; after it
+  shape, toolbar, settings and live drawing specs 105/105, typecheck and a
+  smoke run of the built file. CI passed.
+- Showcase: https://claude.ai/artifact/XcUHK39K86iH1NF9r6QoRV
 
 ## Verified for v0.105.1
 
