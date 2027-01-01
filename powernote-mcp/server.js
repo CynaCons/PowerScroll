@@ -2384,7 +2384,7 @@ async function writeReadImageFile(result, params) {
 }
 
 const server = new Server(
-  { name: 'powerscroll-mcp', version: '0.75.1' },
+  { name: 'powerscroll-mcp', version: '0.75.2' },
   { capabilities: { tools: {} } },
 );
 

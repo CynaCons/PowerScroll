@@ -54,7 +54,8 @@ test.describe('200 - Storefront', () => {
     page.on('pageerror', (err) => errors.push(String(err)));
     await page.goto(SITE_URL);
 
-    await expect(page).toHaveTitle(/PowerScroll/);
+    await expect(page).toHaveTitle('PowerScroll: a visual notebook you share with AI agents');
+    await expect(page.locator('.pt-familybar-name')).toHaveText('Power Tools for AI agents');
     expect(await page.locator('meta[name="description"]').getAttribute('content')).toContain('notebook');
     expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe('https://cynacons.github.io/PowerScroll/');
     expect(await page.locator('meta[property="og:image"]').getAttribute('content')).toMatch(/social-preview\.png$/);

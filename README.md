@@ -2,10 +2,10 @@
   <img src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/marks/scroll.svg" width="72" height="72" alt="">
 </p>
 
-<h1 align="center">PowerScroll</h1>
+<h1 align="center">PowerScroll: a visual notebook you share with AI agents</h1>
 
 <p align="center">
-  <b>A local-first visual notebook in one editable HTML file, with an MCP bridge for AI agents.</b><br>
+  <b>Local-first, in one editable HTML file, with an MCP bridge for your agents.</b><br>
   Notes, diagrams, ink, a plan and an Agent Board, saved together in a file you own.
 </p>
 
@@ -127,7 +127,7 @@ back one ready spawn per card; each worker ticks its plan task when it succeeds.
 
 <sub>Captured from the real app: PowerSpawn's board reporting created and closed these cards.</sub>
 
-## Part of the Power tools
+## Part of Power Tools for AI agents
 
 PowerScroll is one of nine local-first tools for working with coding agents. Each works on its
 own; together they cover the request, plan, work, talk, review and
@@ -135,7 +135,7 @@ agreement.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/power-tools-dark.svg">
-  <img alt="How the Power tools fit: PowerFlow works out what you mean and guides the work from your words to the answer. PowerPlan holds the plan in PLAN.md and kicks it off to the Agent Board, in a PowerScroll notebook or standalone PowerBoard, and ticks flow back. PowerSpawn starts the agents and puts each one on the board. PowerChannel carries agent conversations, PowerRoadmap presents the plan as a Gantt chart, and PowerConsensus has agents agree on one document, and PowerGit is where you review what the agents changed." src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/power-tools-light.svg" width="100%">
+  <img alt="How Power Tools for AI agents fit together: PowerFlow works out what you mean and guides the work from your words to the answer. PowerPlan holds the plan in PLAN.md and kicks it off to the Agent Board, in a PowerScroll notebook or standalone PowerBoard, and ticks flow back. PowerSpawn starts the agents and puts each one on the board. PowerChannel carries agent conversations, PowerRoadmap presents the plan as a Gantt chart, and PowerConsensus has agents agree on one document, and PowerGit is where you review what the agents changed." src="https://raw.githubusercontent.com/CynaCons/PowerScroll/main/site/family/power-tools-light.svg" width="100%">
 </picture>
 
 | Tool | What it is | With PowerScroll |
