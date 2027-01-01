@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.CynaCons/powerscroll",
-  "title": "PowerScroll",
+  "title": "PowerScroll: a visual notebook you share with AI agents",
   "description": "Read and edit a live PowerScroll notebook: notes, diagrams, plans and agent boards",
   "websiteUrl": "https://cynacons.github.io/PowerScroll/",
   "icons": [
@@ -17,12 +17,12 @@
     "url": "https://github.com/CynaCons/PowerScroll",
     "source": "github"
   },
-  "version": "0.75.1",
+  "version": "0.75.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "powerscroll-mcp",
-      "version": "0.75.1",
+      "version": "0.75.2",
       "transport": {
         "type": "stdio"
       }

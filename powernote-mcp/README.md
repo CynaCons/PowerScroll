@@ -1,4 +1,4 @@
-# PowerScroll MCP
+# PowerScroll MCP: AI agents in your visual notebook
 
 Lets an agent read and edit a **running PowerScroll notebook**. Existing
 PowerNote notebooks use the same compatible bridge protocol.

@@ -1,9 +1,9 @@
 {
   "name": "powerscroll-mcp",
-  "version": "0.75.1",
+  "version": "0.75.2",
   "mcpName": "io.github.CynaCons/powerscroll",
   "type": "module",
-  "description": "MCP server for reading and editing a live PowerScroll visual notebook",
+  "description": "PowerScroll, a visual notebook you share with AI agents: the MCP server that reads and edits it live",
   "main": "server.js",
   "bin": {
     "powerscroll-mcp": "server.js"
