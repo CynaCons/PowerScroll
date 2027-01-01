@@ -14,6 +14,7 @@
   <a href="https://github.com/CynaCons/PowerScroll/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/CynaCons/PowerScroll/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://modelcontextprotocol.io"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-14181A"></a>
   <a href="https://github.com/CynaCons/PowerScroll/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-14181A"></a>
+  <a href="https://glama.ai/mcp/servers/CynaCons/PowerScroll"><img alt="Glama listing and score" src="https://glama.ai/mcp/servers/CynaCons/PowerScroll/badges/score.svg"></a>
 </p>
 
 <p align="center">
